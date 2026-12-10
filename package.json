@@ -1,0 +1,80 @@
+{
+  "name": "hq-rac",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "@/*": [
+      "./src/*"
+    ]
+  },
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "generate-routes": "vite build",
+    "b": "bun run gen:presets && bun run gen:preview && bun run build:registry && shadcn build && bun run gen:llms",
+    "build": "vite build",
+    "build:registry": "bun scripts/build-registry.ts",
+    "preview": "vite preview",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "gen:llms": "bun scripts/generate-llms.ts",
+    "gen:presets": "bun scripts/generate-theme-presets.ts",
+    "gen:preview": "bun scripts/generate-preview.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@tabler/icons-react": "^3.55.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-router-devtools": "1.167.5",
+    "@tanstack/react-start": "1.170.1",
+    "nitro": "3.0.260610-beta",
+    "react": "^19.2.0",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.2.0",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.1.18",
+    "textarea-caret": "^3.1.0",
+    "tw-animate-css": "^1.3.6",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@content-collections/core": "^0.15.5",
+    "@content-collections/mdx": "^0.2.2",
+    "@content-collections/vite": "^0.3.2",
+    "@rolldown/plugin-babel": "^0.2.3",
+    "@tailwindcss/typography": "^0.5.16",
+    "@tanstack/devtools-vite": "0.8.7",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/textarea-caret": "^3.0.4",
+    "@vitejs/plugin-react": "^6.0.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "cn": "^0.5.2",
+    "eslint-plugin-tailwind-canonical-classes": "^1.6.1",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "rehype-pretty-code": "^0.14.6",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "tailwind-variants": "^4.1.0",
+    "tailwindcss-react-aria-components": "^2.2.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0",
+    "zod": "^4.6.7"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ]
+  },
+  "intent": {
+    "skills": [
+      "*"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "jsx-a11y", "import", "typescript"],
+  "jsPlugins": [
+    {
+      "name": "tailwind-canonical-classes",
+      "specifier": "eslint-plugin-tailwind-canonical-classes"
+    }
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "tailwind-canonical-classes/tailwind-canonical-classes": [
+      "error",
+      {
+        "cssPath": "src/styles.css",
+        "calleeFunctions": ["clsx", "cn", "cva", "tv", "cx", "twMerge", "composeRenderProps", "className"]
+      }
+    ],
+    "jsx-a11y/no-autofocus": "off",
+    "typescript/restrict-template-expressions": "off",
+    "react/forbid-component-props": "off",
+    "react/forbid-dom-props": "off",
+    "react/no-object-type-as-default-prop": "off",
+    "no-unused-expressions": "error",
+    "eslint/no-unused-vars": [
+      "warn",
+      {
+        "fix": {
+          "variables": "off",
+          "imports": "safe-fix"
+        }
+      }
+    ]
+  },
+  "env": {
+    "builtin": true
+  }
+}

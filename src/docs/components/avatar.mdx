@@ -1,0 +1,124 @@
+---
+title: Avatar
+description: The Avatar component is used to represent a user, and displays the profile picture, initials or fallback icon.
+published: true
+references: ['https://base-ui.com/react/components/avatar']
+---
+
+<Demo component='avatar/avatar-demo' />
+
+## Installation
+
+<Install component='avatar' />
+
+## Usage
+
+```tsx showLineNumbers
+import { Avatar } from '@/components/ui/avatar'
+```
+
+```tsx showLineNumbers
+<Avatar>
+    <Avatar.Image src='https://github.com/shadcn.png' />
+    <Avatar.Fallback>CN</Avatar.Fallback>
+</Avatar>
+```
+
+## Composition
+
+Use the following composition to build an `Avatar`:
+
+```text
+Avatar
+├── Avatar.Image
+├── Avatar.Fallback
+└── Avatar.Badge
+```
+
+Use the following composition to build an `Avatar.Group`:
+
+```text
+Avatar.Group
+├── Avatar
+│   ├── Avatar.Image
+│   ├── Avatar.Fallback
+│   └── Avatar.Badge
+├── Avatar
+│   ├── Avatar.Image
+│   ├── Avatar.Fallback
+│   └── Avatar.Badge
+└── Avatar.GroupCount
+```
+
+## Examples
+
+### Basic
+
+A basic avatar component with an image and a fallback.
+
+<Demo component='avatar/avatar-basic' />
+
+### Badge
+
+Use the `Avatar.Badge` component to add a badge to the avatar. The badge is positioned at the bottom right of the avatar.
+
+<Demo component='avatar/avatar-badge' />
+
+Use the `className` prop to add custom styles to the badge such as custom colors, sizes, etc.
+
+```tsx showLineNumbers
+<Avatar src='https://github.com/shadcn.png' alt='@shadcn' fallback='CN'>
+    <Avatar.Badge className='bg-green-600 dark:bg-green-800' />
+</Avatar>
+```
+
+### Badge with Icon
+
+You can also use an icon inside `<Avatar.Badge>`.
+
+<Demo component='avatar/avatar-badge-icon' />
+
+### Avatar Group
+
+Use the `AvatarGroup` component to add a group of avatars.
+
+<Demo component='avatar/avatar-group' />
+
+### Avatar Group Count
+
+Use `<AvatarGroupCount>` to add a count to the group.
+
+<Demo component='avatar/avatar-group-count' />
+
+### Avatar Group with Icon
+
+You can also use an icon inside `<AvatarGroupCount>`.
+
+<Demo component='avatar/avatar-group-count-icon' />
+
+### Sizes
+
+Use the `size` prop to change the size of the avatar.
+
+<Demo component='avatar/avatar-size' />
+
+### Dropdown
+
+You can use the `Avatar` component as a trigger for a dropdown menu.
+
+<Demo component='avatar/avatar-dropdown' />
+
+## API Reference
+
+### Avatar
+
+The `Avatar` component is the root component that wraps the avatar image and fallback.
+
+| Prop        | Type                        | Default       |
+| ----------- | --------------------------- | ------------- |
+| `size`      | `"default" \| "sm" \| "lg"` | `"default"`   |
+| `className` | `string`                    | -             |
+| `src`       | `string`                    | -             |
+| `alt`       | `string`                    | -             |
+| `className` | `string`                    | -             |
+| `fallback`  | `string`                    | `<IconUser/>` |

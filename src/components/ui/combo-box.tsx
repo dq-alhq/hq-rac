@@ -1,0 +1,112 @@
+'use client'
+import { IconChevronDown } from '@tabler/icons-react'
+import React from 'react'
+import {
+  ComboBox as AriaComboBox,
+  type ComboBoxProps as AriaComboBoxProps,
+  ComboBoxValue,
+  ListBox,
+  type ListBoxItemProps,
+  type ValidationResult,
+} from 'react-aria-components/ComboBox'
+
+import { Description, FieldError, Group, Input, Label } from './field'
+import { FieldButton } from './field'
+import { DropdownItem, DropdownSection, type DropdownSectionProps } from './list-box'
+import { PopoverContent } from './popover'
+import { Tag, TagGroup } from './tag-group'
+import { cx } from './utils'
+
+export interface ComboBoxProps<T, M extends 'single' | 'multiple'> extends Omit<AriaComboBoxProps<T, M>, 'children'> {
+  label?: string
+  description?: string | null
+  errorMessage?: string | ((validation: ValidationResult) => string)
+  placeholder?: string
+  children: React.ReactNode | ((item: T) => React.ReactNode)
+}
+
+function ComboBox<T, M extends 'single' | 'multiple' = 'single'>({
+  label,
+  description,
+  errorMessage,
+  children,
+  items,
+  ...props
+}: ComboBoxProps<T, M>) {
+  return (
+    <AriaComboBox
+      {...props}
+      menuTrigger={props.menuTrigger ?? 'focus'}
+      className={cx(props.className, 'group flex flex-col gap-1')}
+    >
+      {label && <Label>{label}</Label>}
+      <Group className={props.selectionMode === 'multiple' ? 'h-auto min-h-9 items-end py-1.25' : ''}>
+        {props.selectionMode === 'multiple' ? (
+          <>
+            <ComboBoxValue<T> className='flex w-full flex-wrap items-center'>
+              {({ state }) => (
+                <>
+                  <TagGroup
+                    aria-label='Items'
+                    className={state?.selectedItems.length > 0 ? 'inline-flex pl-1.5' : 'hidden'}
+                    items={state.selectedItems.filter((item) => item.key != null)}
+                    onRemove={(keys) => {
+                      if (Array.isArray(state.value)) {
+                        state.setValue(state.value.filter((k) => !keys.has(k)))
+                      }
+                    }}
+                  >
+                    {(item) => (
+                      <Tag id={item.key} textValue={item.textValue}>
+                        {item.textValue}
+                      </Tag>
+                    )}
+                  </TagGroup>
+                  <Input
+                    className='-my-1.5'
+                    onKeyDown={(e) => {
+                      if (
+                        e.key === 'Backspace' &&
+                        e.currentTarget.value === '' &&
+                        Array.isArray(state?.value) &&
+                        state.value.length > 0
+                      ) {
+                        e.preventDefault()
+                        state.setValue(state.value.slice(0, -1))
+                      }
+                    }}
+                  />
+                </>
+              )}
+            </ComboBoxValue>
+          </>
+        ) : (
+          <Input className='ps-2.5 pe-1' />
+        )}
+        <FieldButton>
+          <IconChevronDown aria-hidden />
+        </FieldButton>
+      </Group>
+      {description && <Description>{description}</Description>}
+      <FieldError>{errorMessage}</FieldError>
+      <PopoverContent className='w-(--trigger-width)'>
+        <ListBox items={items} className='box-border p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)]'>
+          {children}
+        </ListBox>
+      </PopoverContent>
+    </AriaComboBox>
+  )
+}
+
+function ComboBoxItem(props: ListBoxItemProps) {
+  return <DropdownItem {...props} />
+}
+
+function ComboBoxSection<T>(props: DropdownSectionProps<T>) {
+  return <DropdownSection {...props} />
+}
+
+ComboBox.Item = ComboBoxItem
+ComboBox.Section = ComboBoxSection
+
+export { ComboBox, ComboBoxItem, ComboBoxSection }

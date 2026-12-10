@@ -1,0 +1,68 @@
+---
+title: Popover
+description: A popover is an overlay element positioned relative to a trigger.
+references: ['https://base-ui.com/react/components/popover']
+published: true
+---
+
+<Demo component='popover/popover-demo' />
+
+## Installation
+
+<Install component='popover' />
+
+## Usage
+
+```tsx showLineNumbers
+import { Popover } from '@/components/ui/popover'
+```
+
+```tsx showLineNumbers
+<Popover>
+    <Popover.Trigger render={<Button variant='outline' />}>Open Popover.</Popover.Trigger>
+    <Popover.Content>
+        <Popover.Header>
+            <Popover.Title>Title</Popover.Title>
+            <Popover.Description>Description text here.</Popover.Description>
+        </Popover.Header>
+    </Popover.Content>
+</Popover>
+```
+
+## Composition
+
+Use the following composition to build a `Popover`:
+
+```text
+Popover
+├── Popover.Trigger
+└── Popover.Content
+    ├── Popover.Header
+    |    ├── Popover.Title
+    |    └── Popover.Description
+    └── Popover.Footer
+```
+
+## Examples
+
+### Basic
+
+A simple popover with a header, title, and description.
+
+<Demo component='popover/popover-basic' />
+
+### Side
+
+Use the `placement` prop on `PopoverContent` to control the side.
+
+<Demo component='popover/popover-alignments' />
+
+### With Form
+
+A popover with form fields inside.
+
+<Demo component='popover/popover-form' />
+
+## API Reference
+
+See the [Base UI Popover](https://base-ui.com/react/components/popover) documentation.
