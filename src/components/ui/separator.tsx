@@ -1,9 +1,9 @@
 'use client'
-import { Separator as RACSeparator, type SeparatorProps } from 'react-aria-components/Separator'
-import { tv } from 'tailwind-variants'
 
-const styles = tv({
-  base: 'border-none bg-neutral-300 dark:bg-neutral-600 forced-colors:bg-[ButtonBorder]',
+import { cva } from 'class-variance-authority'
+import { Separator as AriaSeparator, type SeparatorProps } from 'react-aria-components/Separator'
+
+const separatorStyles = cva('border-none bg-border forced-colors:bg-[ButtonBorder]', {
   variants: {
     orientation: {
       horizontal: 'h-px w-full',
@@ -16,5 +16,10 @@ const styles = tv({
 })
 
 export function Separator(props: SeparatorProps) {
-  return <RACSeparator {...props} className={styles({ orientation: props.orientation, className: props.className })} />
+  return (
+    <AriaSeparator
+      {...props}
+      className={separatorStyles({ orientation: props.orientation, className: props.className })}
+    />
+  )
 }

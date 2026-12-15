@@ -1,6 +1,8 @@
 'use client'
+
 import { IconCheck, IconMinus } from '@tabler/icons-react'
-import React from 'react'
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
 import { type ReactNode } from 'react'
 import {
   CheckboxField,
@@ -13,11 +15,8 @@ import {
   type CheckboxGroupProps as AriaCheckboxGroupProps,
 } from 'react-aria-components/CheckboxGroup'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
-import { tv } from 'tailwind-variants'
 
 import { Description, FieldError, Label } from './field'
-import { cx } from './utils'
-import { focusRing } from './utils'
 
 export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'children'> {
   label?: string
@@ -32,10 +31,10 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
     <AriaCheckboxGroup
       data-orientation={props.orientation ?? 'vertical'}
       {...props}
-      className={cx(props.className, 'group flex flex-col gap-1')}
+      className={composeRenderProps(props.className, (className) => cn('group flex flex-col gap-1', className))}
     >
       <Label>{props.label}</Label>
-      <div className='flex gap-2 group-orientation-horizontal:gap-4 group-orientation-vertical:flex-col'>
+      <div className='flex gap-2 group-data-orientation-horizontal:gap-4 group-data-orientation-vertical:flex-col'>
         {props.children}
       </div>
       {props.description && <Description>{props.description}</Description>}
@@ -44,38 +43,41 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   )
 }
 
-const checkboxStyles = tv({
-  base: 'group/checkbox relative flex items-center gap-2 text-sm [-webkit-tap-highlight-color:transparent]',
-  variants: {
-    isDisabled: {
-      false:
-        'text-foreground invalid:text-destructive forced-colors:text-[ButtonText] forced-colors:invalid:text-[Mark]',
-      true: 'pointer-events-none opacity-50',
+const checkboxStyles = cva(
+  'group/checkbox relative flex items-center gap-2 text-sm [-webkit-tap-highlight-color:transparent]',
+  {
+    variants: {
+      isDisabled: {
+        false:
+          'text-foreground data-invalid:text-destructive forced-colors:text-[ButtonText] forced-colors:data-invalid:text-[Mark]',
+        true: 'pointer-events-none opacity-50',
+      },
     },
   },
-})
-const boxStyles = tv({
-  extend: focusRing,
-  base: 'box-border flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius)-5px)] border transition',
-  variants: {
-    isSelected: {
-      false:
-        'border-input bg-transparent group-hover/checkbox:border-ring group-hover/checkbox:bg-accent/10 dark:border-input dark:bg-input/30 dark:group-hover/checkbox:bg-accent/30',
-      true: 'border-accent bg-accent forced-colors:[--color:Highlight]!',
-    },
-    isInvalid: {
-      true: 'border-destructive dark:border-destructive forced-colors:[--color:Mark]!',
-    },
-    isDisabled: {
-      true: 'opacity-50 forced-colors:[--color:GrayText]!',
+)
+const boxStyles = cva(
+  'box-border flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius)-5px)] border transition',
+  {
+    variants: {
+      isSelected: {
+        false:
+          'border-input bg-transparent group-hover/checkbox:border-ring group-hover/checkbox:bg-accent/10 dark:border-input dark:bg-input/30 dark:group-hover/checkbox:bg-accent/30',
+        true: 'border-accent bg-accent forced-colors:[--color:Highlight]!',
+      },
+      isInvalid: {
+        true: 'border-destructive dark:border-destructive forced-colors:[--color:Mark]!',
+      },
+      isDisabled: {
+        true: 'opacity-50 forced-colors:[--color:GrayText]!',
+      },
     },
   },
-})
+)
 
 const iconStyles = 'size-3.5 text-accent-foreground pointer-events-none'
 
 interface CheckboxProps extends CheckboxFieldProps {
-  children?: React.ReactNode
+  children?: ReactNode
   description?: string
   errorMessage?: string | ((validation: ValidationResult) => string)
 }

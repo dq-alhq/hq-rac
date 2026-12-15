@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "badge-variants",
+  "title": "badge-variants",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/badge"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/badge/badge-variants.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\"\n\nexport default () => {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <Badge variant=\"primary\">Primary</Badge>\n      <Badge variant=\"secondary\">Secondary</Badge>\n      <Badge variant=\"destructive\">Destructive</Badge>\n      <Badge variant=\"success\">Success</Badge>\n      <Badge variant=\"warning\">Warning</Badge>\n      <Badge variant=\"info\">Info</Badge>\n      <Badge variant=\"outline\">Outline</Badge>\n      <Badge variant=\"ghost\">Ghost</Badge>\n      <Badge variant=\"link\">Link</Badge>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

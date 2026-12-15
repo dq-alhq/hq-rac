@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "alert-colors",
+  "title": "alert-colors",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/alert"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/alert/alert-colors.tsx",
+      "content": "import { IconAlertTriangle, IconCircleCheck, IconInfoCircle } from '@tabler/icons-react'\n\nimport { Alert } from '@/components/ui/alert'\n\nexport default () => {\n  return (\n    <div className='grid w-full max-w-md items-start gap-4'>\n      <Alert variant='success'>\n        <IconCircleCheck />\n        <Alert.Title>Account updated successfully</Alert.Title>\n        <Alert.Description>\n          Your profile information has been saved. Changes will be reflected immediately.\n        </Alert.Description>\n      </Alert>\n      <Alert variant='warning'>\n        <IconAlertTriangle />\n        <Alert.Title>Your subscription will expire in 3 days.</Alert.Title>\n        <Alert.Description>\n          Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.\n        </Alert.Description>\n      </Alert>\n      <Alert variant='info'>\n        <IconInfoCircle />\n        <Alert.Title>New feature available</Alert.Title>\n        <Alert.Description>\n          We&apos;ve added dark mode support. You can enable it in your account settings.\n        </Alert.Description>\n      </Alert>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

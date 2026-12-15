@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "list-box-autocomplete",
+  "title": "list-box-autocomplete",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/autocomplete",
+    "http://localhost:3000/r/list-box",
+    "http://localhost:3000/r/search-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/autocomplete/list-box-autocomplete.tsx",
+      "content": "import { Autocomplete } from '@/components/ui/autocomplete'\nimport { ListBox } from '@/components/ui/list-box'\nimport { SearchField } from '@/components/ui/search-field'\n\nexport default () => {\n  return (\n    <Autocomplete>\n      <SearchField\n        className='*:data-[slot=field-group]:rounded-b-none'\n        aria-label='Search tags'\n        placeholder='Search tags'\n      />\n      <ListBox\n        aria-label='Tags'\n        className='rounded-t-none border-t-0'\n        selectionMode='multiple'\n        renderEmptyState={() => 'No results.'}\n      >\n        <ListBox.Item>News</ListBox.Item>\n        <ListBox.Item>Travel</ListBox.Item>\n        <ListBox.Item>Shopping</ListBox.Item>\n        <ListBox.Item>Business</ListBox.Item>\n        <ListBox.Item>Entertainment</ListBox.Item>\n        <ListBox.Item>Food</ListBox.Item>\n        <ListBox.Item>Technology</ListBox.Item>\n        <ListBox.Item>Health</ListBox.Item>\n        <ListBox.Item>Science</ListBox.Item>\n      </ListBox>\n    </Autocomplete>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

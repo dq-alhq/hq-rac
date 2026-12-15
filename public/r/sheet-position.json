@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "sheet-position",
+  "title": "sheet-position",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/sheet"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/sheet/sheet-position.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Sheet } from '@/components/ui/sheet'\n\nconst positions = ['', 'top', '', 'start', 'center', 'end', '', 'bottom', ''] as const\n\nexport default () => {\n  return (\n    <>\n      <div className='grid size-fit grid-cols-3 gap-0.5'>\n        {positions.map((position, index) =>\n          position ? (\n            <Sheet key={index}>\n              <Button size='icon-sm' />\n              <Sheet.Content position={position}>\n                <Sheet.Header>\n                  <Sheet.Title>{position}</Sheet.Title>\n                  <Sheet.Description>The sheet. is positioned at {position}.</Sheet.Description>\n                </Sheet.Header>\n                <Sheet.Body>\n                  <Sheet key={index}>\n                    <Button>Open Second Sheet</Button>\n                    <Sheet.Content position={position}>\n                      <Sheet.Header>\n                        <Sheet.Title>{position}</Sheet.Title>\n                        <Sheet.Description>The sheet. is positioned at {position}.</Sheet.Description>\n                      </Sheet.Header>\n                      <Sheet.Footer>\n                        <Button slot='close' variant='secondary'>\n                          Close\n                        </Button>\n                      </Sheet.Footer>\n                    </Sheet.Content>\n                  </Sheet>\n                </Sheet.Body>\n                <Sheet.Footer>\n                  <Button slot='close' variant='secondary'>\n                    Close\n                  </Button>\n                </Sheet.Footer>\n              </Sheet.Content>\n            </Sheet>\n          ) : (\n            <div key={index} />\n          ),\n        )}\n      </div>\n    </>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

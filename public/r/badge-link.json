@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "badge-link",
+  "title": "badge-link",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/badge"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/badge/badge-link.tsx",
+      "content": "import { IconExternalLink } from '@tabler/icons-react'\n\nimport { Badge } from '@/components/ui/badge'\n\nexport default function BadgeAsLink() {\n  return (\n    <Badge render={(props) => <a {...props} href='#link' />}>\n      Open Link <IconExternalLink />\n    </Badge>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

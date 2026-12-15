@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "breadcrumbs-basic",
+  "title": "breadcrumbs-basic",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/breadcrumbs"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/breadcrumbs/breadcrumbs-basic.tsx",
+      "content": "import { Breadcrumbs } from '@/components/ui/breadcrumbs'\n\nexport default () => {\n  const product = {\n    name: 'Product Name',\n    slug: 'product-name',\n  }\n  return (\n    <Breadcrumbs>\n      <Breadcrumbs.Item href='#'>/</Breadcrumbs.Item>\n      <Breadcrumbs.Item href='#products'>Products</Breadcrumbs.Item>\n      <Breadcrumbs.Item href={`#products/${product.slug}#${product.slug}#details`}>{product.name}</Breadcrumbs.Item>\n      <Breadcrumbs.Item>Details</Breadcrumbs.Item>\n    </Breadcrumbs>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

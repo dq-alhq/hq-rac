@@ -2,25 +2,23 @@
 title: Avatar
 description: The Avatar component is used to represent a user, and displays the profile picture, initials or fallback icon.
 published: true
-references: ['https://base-ui.com/react/components/avatar']
 ---
-
 <Demo component='avatar/avatar-demo' />
 
 ## Installation
-
 <Install component='avatar' />
+
 
 ## Usage
 
 ```tsx showLineNumbers
-import { Avatar } from '@/components/ui/avatar'
+import { Avatar } from "@/components/ui/avatar"
 ```
 
 ```tsx showLineNumbers
 <Avatar>
-    <Avatar.Image src='https://github.com/shadcn.png' />
-    <Avatar.Fallback>CN</Avatar.Fallback>
+  <Avatar.Image src="https://github.com/shadcn.png" />
+  <Avatar.Fallback>CN</Avatar.Fallback>
 </Avatar>
 ```
 
@@ -67,8 +65,8 @@ Use the `Avatar.Badge` component to add a badge to the avatar. The badge is posi
 Use the `className` prop to add custom styles to the badge such as custom colors, sizes, etc.
 
 ```tsx showLineNumbers
-<Avatar src='https://github.com/shadcn.png' alt='@shadcn' fallback='CN'>
-    <Avatar.Badge className='bg-green-600 dark:bg-green-800' />
+<Avatar src="https://github.com/shadcn.png" alt="@shadcn" fallback="CN">
+  <Avatar.Badge className="bg-green-600 dark:bg-green-800" />
 </Avatar>
 ```
 
@@ -80,19 +78,19 @@ You can also use an icon inside `<Avatar.Badge>`.
 
 ### Avatar Group
 
-Use the `AvatarGroup` component to add a group of avatars.
+Use the `Avatar.Group` component to add a group of avatars.
 
 <Demo component='avatar/avatar-group' />
 
 ### Avatar Group Count
 
-Use `<AvatarGroupCount>` to add a count to the group.
+Use `<Avatar.GroupCount>` to add a count to the group.
 
 <Demo component='avatar/avatar-group-count' />
 
 ### Avatar Group with Icon
 
-You can also use an icon inside `<AvatarGroupCount>`.
+You can also use an icon inside `<Avatar.GroupCount>`.
 
 <Demo component='avatar/avatar-group-count-icon' />
 
@@ -102,11 +100,11 @@ Use the `size` prop to change the size of the avatar.
 
 <Demo component='avatar/avatar-size' />
 
-### Dropdown
+### Menu
 
-You can use the `Avatar` component as a trigger for a dropdown menu.
+You can use the `Avatar` component as a trigger for a menu.
 
-<Demo component='avatar/avatar-dropdown' />
+<Demo component='avatar/avatar-menu' />
 
 ## API Reference
 
@@ -114,11 +112,49 @@ You can use the `Avatar` component as a trigger for a dropdown menu.
 
 The `Avatar` component is the root component that wraps the avatar image and fallback.
 
-| Prop        | Type                        | Default       |
-| ----------- | --------------------------- | ------------- |
-| `size`      | `"default" \| "sm" \| "lg"` | `"default"`   |
-| `className` | `string`                    | -             |
-| `src`       | `string`                    | -             |
-| `alt`       | `string`                    | -             |
-| `className` | `string`                    | -             |
-| `fallback`  | `string`                    | `<IconUser/>` |
+| Prop        | Type                        | Default     |
+| ----------- | --------------------------- | ----------- |
+| `size`      | `"default" \| "sm" \| "lg"` | `"default"` |
+| `className` | `string`                    | -           |
+
+### AvatarImage
+
+The `Avatar.Image` component displays the avatar image.
+
+| Prop        | Type     | Default |
+| ----------- | -------- | ------- |
+| `src`       | `string` | -       |
+| `alt`       | `string` | -       |
+| `className` | `string` | -       |
+
+### AvatarFallback
+
+The `Avatar.Fallback` component displays a fallback when the image fails to load.
+
+| Prop        | Type     | Default |
+| ----------- | -------- | ------- |
+| `className` | `string` | -       |
+
+### AvatarBadge
+
+The `Avatar.Badge` component displays a badge indicator on the avatar, typically positioned at the bottom right.
+
+| Prop        | Type     | Default |
+| ----------- | -------- | ------- |
+| `className` | `string` | -       |
+
+### AvatarGroup
+
+The `Avatar.Group` component displays a group of avatars with overlapping styling.
+
+| Prop        | Type     | Default |
+| ----------- | -------- | ------- |
+| `className` | `string` | -       |
+
+### AvatarGroupCount
+
+The `Avatar.GroupCount` component displays a count indicator in an avatar group, typically showing the number of additional avatars.
+
+| Prop        | Type     | Default |
+| ----------- | -------- | ------- |
+| `className` | `string` | -       |

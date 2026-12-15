@@ -1,26 +1,22 @@
-'use client'
+import { cn } from 'cn'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 import { ToggleButtonGroupContext } from 'react-aria-components/ToggleButtonGroup'
-import { Toolbar as RACToolbar, type ToolbarProps } from 'react-aria-components/Toolbar'
-import { tv } from 'tailwind-variants'
+import { Toolbar as AriaToolbar, type ToolbarProps } from 'react-aria-components/Toolbar'
 
-const styles = tv({
-  base: 'flex flex-wrap gap-2',
-  variants: {
-    orientation: {
-      horizontal: 'flex-row items-center',
-      vertical: 'flex-col items-start',
-    },
-  },
-})
-
-export function Toolbar(props: ToolbarProps) {
+export function Toolbar({ orientation, className, ...props }: ToolbarProps) {
   return (
-    <ToggleButtonGroupContext.Provider value={{ orientation: props.orientation }}>
-      <RACToolbar
+    <ToggleButtonGroupContext.Provider value={{ orientation: orientation }}>
+      <AriaToolbar
         {...props}
-        className={composeRenderProps(props.className, (className, renderProps) =>
-          styles({ ...renderProps, className }),
+        data-slot='toolbar'
+        className={composeRenderProps(className, (className, { orientation }) =>
+          cn(
+            'group/toolbar inline-flex scrollbar-none flex-row [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
+            orientation === 'horizontal'
+              ? 'scrollbar-none flex-row items-center divide-x divide-border [-ms-overflow-style:none] **:text-center *:not-first-of-type:**:data-[slot=control]:rounded-s-none *:not-first-of-type:**:data-[slot=control]:border-s-transparent *:not-last-of-type:**:data-[slot=control]:rounded-e-none *:not-last-of-type:**:data-[slot=control]:border-e-transparent [&::-webkit-scrollbar]:hidden'
+              : 'flex-col items-start',
+            className,
+          ),
         )}
       />
     </ToggleButtonGroupContext.Provider>

@@ -1,5 +1,8 @@
 'use client'
-import React from 'react'
+
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
+import { type ReactNode } from 'react'
 import { Button } from 'react-aria-components/Button'
 import { ColorArea as AriaColorArea, type ColorAreaProps as AriaColorAreaProps } from 'react-aria-components/ColorArea'
 import {
@@ -31,13 +34,9 @@ import {
   ColorWheelTrack,
 } from 'react-aria-components/ColorWheel'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
-import { DialogTrigger } from 'react-aria-components/Dialog'
-import { tv } from 'tailwind-variants'
 
-import { DialogContent } from './dialog'
-import { Description, FieldError, Input, Label, fieldStyles } from './field'
-import { PopoverContent } from './popover'
-import { cx, focusRing } from './utils'
+import { Description, FieldError, Input, Label } from './field'
+import { Popover, PopoverContent } from './popover'
 
 export interface ColorWheelProps extends Omit<AriaColorWheelProps, 'outerRadius' | 'innerRadius'> {}
 
@@ -45,7 +44,7 @@ export function ColorWheel(props: ColorWheelProps) {
   return (
     <AriaColorWheel {...props} outerRadius={100} innerRadius={74}>
       <ColorWheelTrack
-        className='disabled:bg-neutral-300 dark:disabled:bg-neutral-800 forced-colors:disabled:bg-[GrayText]'
+        className='disabled:bg-muted-foreground forced-colors:disabled:bg-[GrayText]'
         style={({ defaultStyle, isDisabled }) => ({
           ...defaultStyle,
           background: isDisabled
@@ -58,17 +57,16 @@ export function ColorWheel(props: ColorWheelProps) {
   )
 }
 
-const thumbStyles = tv({
-  base: 'top-[50%] left-[50%] box-border h-4.5 w-4.5 rounded-full border-2 border-white',
+const thumbStyles = cva('top-[50%] left-[50%] box-border size-4.5 rounded-full border-2 border-ring', {
   variants: {
     isFocusVisible: {
-      true: 'h-8 w-8',
+      true: 'size-8',
     },
     isDragging: {
-      true: 'bg-neutral-700 dark:bg-neutral-300 forced-colors:bg-[ButtonBorder]',
+      true: 'ring-3 ring-ring/50 forced-colors:bg-[ButtonBorder]',
     },
     isDisabled: {
-      true: 'border-neutral-300 bg-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 forced-colors:border-[GrayText] forced-colors:bg-[GrayText]',
+      true: 'opacity-50 forced-colors:border-[GrayText] forced-colors:bg-[GrayText]',
     },
   },
 })
@@ -91,7 +89,9 @@ export function ColorSwatch(props: ColorSwatchProps) {
   return (
     <AriaColorSwatch
       {...props}
-      className={cx(props.className, 'box-border h-8 w-8 rounded-md border border-black/10')}
+      className={composeRenderProps(props.className, (className) =>
+        cn('box-border size-8 rounded-md border border-black/10', className),
+      )}
       style={({ color }) => ({
         background: `linear-gradient(${color}, ${color}),
           repeating-conic-gradient(#CCC 0% 25%, white 0% 50%) 50% / 16px 16px`,
@@ -100,8 +100,7 @@ export function ColorSwatch(props: ColorSwatchProps) {
   )
 }
 
-const pickerStyles = tv({
-  base: 'flex gap-1',
+const pickerStyles = cva('flex gap-1', {
   variants: {
     layout: {
       stack: 'flex-col',
@@ -123,14 +122,15 @@ export function ColorSwatchPicker({ children, ...props }: Omit<ColorSwatchPicker
   )
 }
 
-const itemStyles = tv({
-  extend: focusRing,
-  base: 'relative rounded-xs [-webkit-tap-highlight-color:transparent]',
-})
-
 export function ColorSwatchPickerItem(props: ColorSwatchPickerItemProps) {
   return (
-    <AriaColorSwatchPickerItem {...props} className={itemStyles}>
+    <AriaColorSwatchPickerItem
+      {...props}
+      className={cn(
+        'relative rounded-xs [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring/50',
+        props.className,
+      )}
+    >
       {({ isSelected }) => (
         <>
           <ColorSwatch />
@@ -143,15 +143,14 @@ export function ColorSwatchPickerItem(props: ColorSwatchPickerItemProps) {
   )
 }
 
-const trackStyles = tv({
-  base: 'group col-span-2 rounded-md',
+const trackStyles = cva('group col-span-2 rounded-md', {
   variants: {
     orientation: {
       horizontal: 'h-6 w-full',
       vertical: 'h-50 w-6',
     },
     isDisabled: {
-      true: 'bg-neutral-300 dark:bg-neutral-800 forced-colors:bg-[GrayText]',
+      true: 'opacity-50 forced-colors:bg-[GrayText]',
     },
   },
 })
@@ -164,13 +163,15 @@ export function ColorSlider({ label, ...props }: ColorSliderProps) {
   return (
     <AriaColorSlider
       {...props}
-      className={cx(
-        props.className,
-        'grid-cols-[1fr_auto] flex-col items-center gap-2 font-sans orientation-horizontal:grid orientation-horizontal:w-56 orientation-vertical:flex',
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          'grid-cols-[1fr_auto] flex-col items-center gap-2 data-[orientation=horizontal]:grid data-[orientation=horizontal]:max-w-full data-[orientation=vertical]:flex',
+          className,
+        ),
       )}
     >
       <Label>{label}</Label>
-      <SliderOutput className='text-sm font-medium text-neutral-500 dark:text-neutral-400 orientation-vertical:hidden' />
+      <SliderOutput className='text-sm font-medium text-muted-foreground data-[orientation=vertical]:hidden' />
       <SliderTrack
         className={trackStyles}
         style={({ defaultStyle, isDisabled }) => ({
@@ -186,49 +187,32 @@ export function ColorSlider({ label, ...props }: ColorSliderProps) {
   )
 }
 
-const buttonStyles = tv({
-  extend: focusRing,
-  base: 'flex cursor-default items-center gap-2 rounded-xs border-0 bg-transparent font-sans text-sm text-neutral-800 [-webkit-tap-highlight-color:transparent] dark:text-neutral-200',
-})
-
 export interface ColorPickerProps extends Omit<AriaColorPickerProps, 'children'> {
   label?: string
-  children?: React.ReactNode
+  children?: ReactNode
 }
 
 export function ColorPicker({ label, children, ...props }: ColorPickerProps) {
   return (
     <AriaColorPicker {...props}>
-      <DialogTrigger>
-        <Button className={buttonStyles}>
+      <Popover>
+        <Button className='flex cursor-default items-center gap-2 rounded-xs border-0 bg-transparent text-sm text-foreground [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring/50'>
           <ColorSwatch />
           <span>{label}</span>
         </Button>
         <PopoverContent placement='bottom start'>
-          <DialogContent className='flex flex-col gap-2'>
-            {children || (
-              <>
-                <ColorArea colorSpace='hsb' xChannel='saturation' yChannel='brightness' />
-                <ColorSlider colorSpace='hsb' channel='hue' />
-                <ColorField label='Hex' />
-              </>
-            )}
-          </DialogContent>
+          {children || (
+            <>
+              <ColorArea colorSpace='hsb' xChannel='saturation' yChannel='brightness' />
+              <ColorSlider colorSpace='hsb' channel='hue' />
+              <ColorField label='Hex' />
+            </>
+          )}
         </PopoverContent>
-      </DialogTrigger>
+      </Popover>
     </AriaColorPicker>
   )
 }
-
-const inputStyles = tv({
-  extend: focusRing,
-  base: 'box-border min-h-9 rounded-lg border px-3 py-0 font-sans text-sm transition [-webkit-tap-highlight-color:transparent]',
-  variants: {
-    isFocused: fieldStyles.variants.isFocusWithin,
-    isInvalid: fieldStyles.variants.isInvalid,
-    isDisabled: fieldStyles.variants.isDisabled,
-  },
-})
 
 export interface ColorFieldProps extends AriaColorFieldProps {
   label?: string
@@ -238,9 +222,17 @@ export interface ColorFieldProps extends AriaColorFieldProps {
 
 export function ColorField({ label, description, errorMessage, ...props }: ColorFieldProps) {
   return (
-    <AriaColorField {...props} className={cx(props.className, 'flex flex-col gap-1 font-sans')}>
+    <AriaColorField
+      {...props}
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+          className,
+        ),
+      )}
+    >
       {label && <Label>{label}</Label>}
-      <Input className={inputStyles} />
+      <Input />
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
     </AriaColorField>
@@ -253,9 +245,8 @@ export function ColorArea(props: ColorAreaProps) {
   return (
     <AriaColorArea
       {...props}
-      className={cx(
-        props.className,
-        'aspect-square w-full max-w-56 rounded-lg bg-neutral-300 dark:bg-neutral-800 forced-colors:bg-[GrayText]',
+      className={composeRenderProps(props.className, (className) =>
+        cn('aspect-square w-full max-w-56 rounded-lg bg-muted forced-colors:bg-[GrayText]', className),
       )}
       style={({ defaultStyle, isDisabled }) => ({
         ...defaultStyle,

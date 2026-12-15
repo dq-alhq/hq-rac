@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-selection-actions",
+  "title": "table-selection-actions",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-selection-actions.tsx",
+      "content": "import type { Selection } from 'react-aria-components/Table'\n\nimport { useState } from 'react'\n\nimport { Table } from '@/components/ui/table'\n\nexport default () => {\n  const [selected, setSelected] = useState<Selection>(new Set())\n\n  return (\n    <div className='flex flex-col gap-4'>\n      <Table\n        aria-label='Favorite pokemon'\n        selectionMode='multiple'\n        selectedKeys={selected}\n        onSelectionChange={setSelected}\n        onRowAction={(key) => alert(`Clicked ${key}`)}\n      >\n        <Table.Header>\n          <Table.Column isRowHeader>Name</Table.Column>\n          <Table.Column>Type</Table.Column>\n          <Table.Column>Level</Table.Column>\n        </Table.Header>\n        <Table.Body>\n          <Table.Row id='charizard'>\n            <Table.Cell>Charizard</Table.Cell>\n            <Table.Cell>Fire, Flying</Table.Cell>\n            <Table.Cell>67</Table.Cell>\n          </Table.Row>\n          <Table.Row id='blastoise'>\n            <Table.Cell>Blastoise</Table.Cell>\n            <Table.Cell>Water</Table.Cell>\n            <Table.Cell>56</Table.Cell>\n          </Table.Row>\n          <Table.Row id='venusaur' isDisabled>\n            <Table.Cell>Venusaur</Table.Cell>\n            <Table.Cell>Grass, Poison</Table.Cell>\n            <Table.Cell>83</Table.Cell>\n          </Table.Row>\n          <Table.Row id='pikachu'>\n            <Table.Cell>Pikachu</Table.Cell>\n            <Table.Cell>Electric</Table.Cell>\n            <Table.Cell>100</Table.Cell>\n          </Table.Row>\n        </Table.Body>\n      </Table>\n      <p>Current selection: {selected === 'all' ? 'all' : [...selected].join(', ')}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

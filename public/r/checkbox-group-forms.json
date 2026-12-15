@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "checkbox-group-forms",
+  "title": "checkbox-group-forms",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/checkbox",
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/checkbox/checkbox-group-forms.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form>\n      <CheckboxGroup isRequired name='email-notifications' label='Email Notification Preferences'>\n        <Checkbox value='product' description='Get notified about new features and improvements'>\n          Product Updates\n        </Checkbox>\n        <Checkbox value='security' description='Important notifications about your account safety'>\n          Security Alerts\n        </Checkbox>\n        <Checkbox value='marketing' description='Receive promotions, offers, and newsletters'>\n          Marketing Emails\n        </Checkbox>\n      </CheckboxGroup>\n      <Button type='submit'>Submit</Button>\n    </Form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

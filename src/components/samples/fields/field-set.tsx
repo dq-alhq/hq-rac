@@ -1,8 +1,9 @@
-import { IconCalendar, IconMail } from '@tabler/icons-react'
+import { IconCalendar, IconMail, IconUser } from '@tabler/icons-react'
 
 import { ComboBox } from '@/components/ui/combo-box'
 import { DateField, DatePicker, DateRangePicker, TimeField } from '@/components/ui/date-field'
 import { Description, FieldSet, Legend } from '@/components/ui/field'
+import { NumberField } from '@/components/ui/number-field'
 import { SearchField } from '@/components/ui/search-field'
 import { Select } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
@@ -15,9 +16,10 @@ export default () => {
     <FieldSet>
       <Legend>Register</Legend>
       <Description>Fill in the form below to register.</Description>
-      <TextField label='Username' placeholder='Enter your username' />
       <TextField prefix={<IconMail />} label='Email' placeholder='Enter your email' type='email' />
       <PasswordField label='Password' placeholder='Enter your password' />
+      <TextField prefix={<IconUser />} label='Username' placeholder='Enter your username' />
+      <NumberField prefix={<IconUser />} label='Age' placeholder='Enter your age' minValue={0} maxValue={120} />
       <TextAreaField label='Bio' placeholder='Tell us about yourself' />
       <SearchField label='Search' placeholder='Search...' />
       <TextField label='Website' placeholder='Enter your website' prefix='https://' suffix='.com' />

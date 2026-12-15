@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "dialog-demo",
+  "title": "dialog-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/dialog",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/text-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/dialog/dialog-demo.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Dialog, DialogContent } from '@/components/ui/dialog'\nimport { FieldGroup, Form } from '@/components/ui/field'\nimport { TextField } from '@/components/ui/text-field'\n\nexport default () => {\n  return (\n    <Dialog>\n      <Button>Sign up…</Button>\n      <DialogContent>\n        <Form>\n          <Dialog.Header>\n            <Dialog.Title>Subscribe to our newsletter</Dialog.Title>\n            <Dialog.Description>\n              Enter your information to subscribe to our newsletter and receive updates about new features and\n              announcements.\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>\n            <FieldGroup>\n              <TextField isRequired autoFocus label='Name' placeholder='Enter your full name' />\n              <TextField isRequired type='email' label='Email' placeholder='Enter your email' />\n            </FieldGroup>\n          </Dialog.Body>\n          <Dialog.Footer>\n            <Button slot='close' variant='secondary'>\n              Cancel\n            </Button>\n            <Button type='submit'>Subscribe</Button>\n          </Dialog.Footer>\n        </Form>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

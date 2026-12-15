@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drop-zone",
+  "title": "drop-zone",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/drop-zone.tsx",
+      "content": "'use client'\n\nimport { cva } from 'class-variance-authority'\nimport { composeRenderProps } from 'react-aria-components/composeRenderProps'\nimport { type DropZoneProps, DropZone as AriaDropZone, Text } from 'react-aria-components/DropZone'\n\nconst dropZone = cva(\n  'flex min-h-24 items-center justify-center rounded-lg border border-dashed p-6 text-center text-sm text-balance transition',\n  {\n    variants: {\n      isFocusVisible: {\n        true: 'outline-2 -outline-offset-1 outline-ring/50 forced-colors:outline-[Highlight]',\n      },\n      isDropTarget: {\n        true: 'bg-accent/10 outline-2 -outline-offset-1 outline-ring/50 forced-colors:outline-[Highlight]',\n      },\n    },\n  },\n)\n\nexport function DropZone(props: DropZoneProps) {\n  return (\n    <AriaDropZone\n      {...props}\n      className={composeRenderProps(props.className, (className, renderProps) =>\n        dropZone({ ...renderProps, className }),\n      )}\n    />\n  )\n}\n\nexport { Text }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

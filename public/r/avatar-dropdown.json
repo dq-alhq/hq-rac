@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "avatar-dropdown",
+  "title": "avatar-dropdown",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/avatar/avatar-dropdown.tsx",
+      "content": "import { Avatar } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu } from \"@/components/ui/dropdown-menu\"\n\nexport default () => {\n  return (\n    <DropdownMenu>\n      <DropdownMenu.Trigger render={<Button className=\"rounded-full\" size=\"icon\" variant=\"ghost\" />}>\n        <Avatar>\n          <Avatar.Image alt=\"shadcn\" src=\"https://github.com/shadcn.png\" />\n          <Avatar.Fallback>CN</Avatar.Fallback>\n        </Avatar>\n      </DropdownMenu.Trigger>\n      <DropdownMenu.Content className=\"w-32\">\n        <DropdownMenu.Group>\n          <DropdownMenu.Item>Profile</DropdownMenu.Item>\n          <DropdownMenu.Item>Billing</DropdownMenu.Item>\n          <DropdownMenu.Item>Settings</DropdownMenu.Item>\n        </DropdownMenu.Group>\n        <DropdownMenu.Separator />\n        <DropdownMenu.Group>\n          <DropdownMenu.Item variant=\"destructive\">Log out</DropdownMenu.Item>\n        </DropdownMenu.Group>\n      </DropdownMenu.Content>\n    </DropdownMenu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "accordion-in-card",
+  "title": "accordion-in-card",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/accordion",
+    "http://localhost:3000/r/card"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/accordion/accordion-in-card.tsx",
+      "content": "import { Accordion } from '@/components/ui/accordion'\nimport { Card } from '@/components/ui/card'\n\nconst items = [\n  {\n    value: 'plans',\n    trigger: 'What subscription plans do you offer?',\n    content:\n      'We offer three subscription tiers: Starter ($9/month), Professional ($29/month), and Enterprise ($99/month). Each plan includes increasing storage limits, API access, priority support, and team collaboration features.',\n  },\n  {\n    value: 'billing',\n    trigger: 'How does billing work?',\n    content:\n      \"Billing occurs automatically at the start of each billing cycle. We accept all major credit cards, PayPal, and ACH transfers for enterprise customers. You'll receive an invoice via email after each payment.\",\n  },\n  {\n    value: 'cancel',\n    trigger: 'How do I cancel my subscription?',\n    content:\n      'You can cancel your subscription anytime from your account settings. There are no cancellation fees or penalties. Your access will continue until the end of your current billing period.',\n  },\n]\n\nexport default () => {\n  return (\n    <Card className='w-full max-w-sm'>\n      <Card.Header>\n        <Card.Title>Subscription & Billing</Card.Title>\n        <Card.Description>Common questions about your account, plans, payments and cancellations.</Card.Description>\n      </Card.Header>\n      <Card.Content>\n        <Accordion defaultExpandedKeys={['plans']}>\n          {items.map((item) => (\n            <Accordion.Item id={item.value} key={item.value}>\n              <Accordion.Trigger>{item.trigger}</Accordion.Trigger>\n              <Accordion.Content>{item.content}</Accordion.Content>\n            </Accordion.Item>\n          ))}\n        </Accordion>\n      </Card.Content>\n    </Card>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "breadcrumbs-content",
+  "title": "breadcrumbs-content",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/breadcrumbs"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/breadcrumbs/breadcrumbs-content.tsx",
+      "content": "import type { Key } from 'react-aria-components/Breadcrumbs'\n\nimport { useState } from 'react'\n\nimport { Breadcrumbs } from '@/components/ui/breadcrumbs'\n\nexport default () => {\n  const [breadcrumbs, setBreadcrumbs] = useState([\n    { id: 1, label: 'Home' },\n    { id: 2, label: 'Trendy' },\n    { id: 3, label: 'March 2022 Assets' },\n  ])\n\n  const navigate = (id: Key) => {\n    const i = breadcrumbs.findIndex((item) => item.id === id)\n    setBreadcrumbs(breadcrumbs.slice(0, i + 1))\n  }\n\n  return (\n    <Breadcrumbs items={breadcrumbs} onAction={navigate}>\n      {(item) => <Breadcrumbs.Item>{item.label}</Breadcrumbs.Item>}\n    </Breadcrumbs>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

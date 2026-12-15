@@ -1,6 +1,8 @@
 'use client'
+
 import { IconCheck, IconChevronRight } from '@tabler/icons-react'
-import React from 'react'
+import { cn } from 'cn'
+import { Children, type ComponentProps, type ReactElement } from 'react'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 import {
   Menu as AriaMenuContent,
@@ -29,14 +31,15 @@ import { SearchField } from './search-field'
 
 interface MenuProps extends AriaMenuTriggerProps {
   placement?: PopoverContentProps['placement']
+  className?: PopoverContentProps['className']
 }
 
 function Menu(props: MenuProps) {
-  const [trigger, menu] = React.Children.toArray(props.children) as [React.ReactElement, React.ReactElement]
+  const [trigger, menu] = Children.toArray(props.children) as [ReactElement, ReactElement]
   return (
     <AriaMenu {...props}>
       {trigger}
-      <PopoverContent placement={props.placement} data-slot='popover' className='min-w-37.5'>
+      <PopoverContent placement={props.placement} data-slot='popover' className={cn('min-w-37.5', props.className)}>
         {menu}
       </PopoverContent>
     </AriaMenu>
@@ -55,18 +58,18 @@ function MenuContent<T>(props: MenuContentProps<T> & { isSearchable?: boolean })
       <AriaMenuContent
         renderEmptyState={() => 'No items found...'}
         {...props}
-        className='overflow-auto p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)] empty:pb-2 empty:text-center empty:text-sm empty:text-muted-foreground'
+        className='overflow-auto p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)] data-empty:pb-2 data-empty:text-center data-empty:text-sm data-empty:text-muted-foreground'
       />
     </Autocomplete>
   ) : (
     <AriaMenuContent
       {...props}
-      className='overflow-auto p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)] empty:pb-2 empty:text-center empty:text-sm empty:text-muted-foreground'
+      className='overflow-auto p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)] data-empty:pb-2 data-empty:text-center data-empty:text-sm data-empty:text-muted-foreground'
     />
   )
 }
 
-function MenuItem(props: MenuItemProps & { shortcut?: string }) {
+function MenuItem(props: MenuItemProps & { shortcut?: string; variant?: 'default' | 'destructive' }) {
   const textValue =
     props.textValue ||
     (typeof props.children === 'string'
@@ -75,7 +78,12 @@ function MenuItem(props: MenuItemProps & { shortcut?: string }) {
         ? props.children.find((child): child is string => typeof child === 'string')
         : undefined)
   return (
-    <AriaMenuItem textValue={textValue} {...props} className={dropdownItemStyles}>
+    <AriaMenuItem
+      data-variant={props.variant ?? 'default'}
+      textValue={textValue}
+      {...props}
+      className={dropdownItemStyles}
+    >
       {composeRenderProps(props.children, (children, { selectionMode, isSelected, hasSubmenu }) => (
         <>
           <div className="grid text-left has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-1.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4">
@@ -85,8 +93,10 @@ function MenuItem(props: MenuItemProps & { shortcut?: string }) {
             {selectionMode !== 'none' && (
               <span className='flex w-4 items-center'>{isSelected && <IconCheck aria-hidden />}</span>
             )}
-            {props.shortcut && <Keyboard className='text-xs text-muted-foreground'>{props.shortcut}</Keyboard>}
-            {hasSubmenu && <IconChevronRight aria-hidden className='' />}
+            {props.shortcut && (
+              <Keyboard className='text-xs tracking-widest text-muted-foreground'>{props.shortcut}</Keyboard>
+            )}
+            {hasSubmenu && <IconChevronRight aria-hidden />}
           </div>
         </>
       ))}
@@ -105,7 +115,7 @@ interface MenuSectionProps<T> extends AriaMenuSectionProps<T> {
 
 function MenuSection<T>(props: MenuSectionProps<T>) {
   return (
-    <AriaMenuSection {...props} className="after:block after:h-1.25 after:content-[''] first:-mt-1.25">
+    <AriaMenuSection {...props} className='first:-mt-1.25'>
       {props.title && (
         <Header className='sticky truncate bg-popover/60 px-1.5 py-1 text-xs font-medium text-muted-foreground backdrop-blur-md supports-[-moz-appearance:none]:bg-popover'>
           {props.title}
@@ -116,8 +126,18 @@ function MenuSection<T>(props: MenuSectionProps<T>) {
   )
 }
 
+function MenuHeader(props: ComponentProps<typeof Header>) {
+  return (
+    <Header
+      className={cn('px-2.5 py-1 text-xs font-medium text-muted-foreground', props.className)}
+      data-slot='menu-header'
+      {...props}
+    />
+  )
+}
+
 function SubMenu(props: SubMenuProps) {
-  const [trigger, menu] = React.Children.toArray(props.children) as [React.ReactElement, React.ReactElement]
+  const [trigger, menu] = Children.toArray(props.children) as [ReactElement, ReactElement]
   return (
     <AriaSubMenu {...props}>
       {trigger}
@@ -137,6 +157,7 @@ function MenuLoadMoreItem(props: MenuLoadMoreItemProps) {
   )
 }
 
+Menu.Header = MenuHeader
 Menu.Content = MenuContent
 Menu.Item = MenuItem
 Menu.Separator = MenuSeparator

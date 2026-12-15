@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "date-range-picker-demo",
+  "title": "date-range-picker-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/date-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/date-field/date-range-picker-demo.tsx",
+      "content": "import { DateRangePicker } from '@/components/ui/date-field'\n\nexport default () => {\n  return <DateRangePicker label='Date' />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

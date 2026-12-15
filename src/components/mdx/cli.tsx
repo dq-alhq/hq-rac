@@ -1,14 +1,12 @@
-'use client'
-
 import { IconBrandNpm, IconBrandPnpm, IconYarn } from '@tabler/icons-react'
 import { cn } from 'cn'
 import { useState } from 'react'
 
+import { IconBrandBun } from '@/components/icons'
+import { Menu } from '@/components/ui/menu'
 import { siteConfig } from '@/config/site'
 import { copyToClipboard } from '@/lib/utils'
 
-import { IconBrandBun } from '../icons'
-import { Menu } from '../ui/menu'
 import { CopyButton } from './copy-button'
 
 interface CLIProps {
@@ -91,17 +89,16 @@ export function CLI({ items, command = 'add', registered, className }: CLIProps)
   return (
     <div
       className={cn(
-        'flex w-full items-center justify-between rounded-lg border bg-white p-1 shadow-sm sm:text-sm dark:bg-[#24292e]',
+        'flex w-full items-center justify-between rounded-lg border bg-muted p-1 shadow-sm sm:text-sm',
         className,
       )}
-      data-theme={''}
     >
       <p className='scrollbar-none overflow-x-auto pl-2 font-mono whitespace-nowrap [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'>
-        <span className='text-[#005CC5] dark:text-[#79B8FF]'>{getPm(pm)}</span>
-        <span className='text-[#D73A49] dark:text-[#F97583]'>{getCommandLine(pm)}</span>
+        <span className='text-[#1E66F5] dark:text-[#8AADF4]'>{getPm(pm)}</span>
+        <span className='text-[#40A02B] dark:text-[#A6DA95]'>{getCommandLine(pm)}</span>
       </p>
       <Menu placement='bottom end'>
-        <CopyButton isCopied={copied} size={'sm'} />
+        <CopyButton isCopied={copied} />
         <Menu.Content>
           <Menu.Item onClick={() => onAction('npm')}>
             <IconBrandNpm />

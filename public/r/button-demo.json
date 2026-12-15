@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "button-demo",
+  "title": "button-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/button/button-demo.tsx",
+      "content": "import { Button } from '@/components/ui/button'\n\nexport default () => {\n  return <Button>Button</Button>\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

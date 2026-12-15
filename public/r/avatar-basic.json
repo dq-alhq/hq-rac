@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "avatar-basic",
+  "title": "avatar-basic",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/avatar/avatar-basic.tsx",
+      "content": "import { Avatar } from '@/components/ui/avatar'\n\nexport default () => {\n  return (\n    <Avatar>\n      <Avatar.Image alt='@shadcn' className='grayscale' src='https://github.com/shadcn.png' />\n      <Avatar.Fallback>CN</Avatar.Fallback>\n    </Avatar>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

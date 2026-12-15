@@ -1,4 +1,5 @@
 'use client'
+
 import { useEffect } from 'react'
 import { type AutocompleteProps as AriaAutocompleteProps } from 'react-aria-components/Autocomplete'
 import { type MenuProps as AriaMenuProps } from 'react-aria-components/Menu'

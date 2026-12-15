@@ -1,5 +1,8 @@
 'use client'
+
 import { IconLoader2, IconSearch, IconX } from '@tabler/icons-react'
+import { cn } from 'cn'
+import { composeRenderProps } from 'react-aria-components'
 import {
   SearchField as AriaSearchField,
   type SearchFieldProps as AriaSearchFieldProps,
@@ -8,7 +11,7 @@ import {
 
 import { Description, FieldError, FieldText, Group, Input, Label } from './field'
 import { FieldButton } from './field'
-import { cx } from './utils'
+
 export interface SearchFieldProps extends AriaSearchFieldProps {
   label?: string
   description?: string
@@ -21,9 +24,11 @@ export function SearchField({ label, description, errorMessage, placeholder, isP
   return (
     <AriaSearchField
       {...props}
-      className={cx(
-        props.className,
-        'group flex flex-col gap-1 not-invalid:has-hover:**:data-[slot=field-group]:border-ring invalid:*:data-[slot=label]:text-destructive',
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          'group flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+          className,
+        ),
       )}
     >
       {label && <Label>{label}</Label>}

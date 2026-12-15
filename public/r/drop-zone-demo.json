@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "drop-zone-demo",
+  "title": "drop-zone-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/drop-zone"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/drop-zone/drop-zone-demo.tsx",
+      "content": "import { useState } from 'react'\nimport React from 'react'\n\nimport { DropZone, Text } from '@/components/ui/drop-zone'\n\nexport default () => {\n  const [content, setContent] = useState<string | React.ReactElement | null>(null)\n  return (\n    <DropZone\n      // Determine whether dragged content should be accepted.\n      getDropOperation={(types) =>\n        ['text/plain', 'image/jpeg', 'image/png', 'image/gif'].some((t) => types.has(t)) ? 'copy' : 'cancel'\n      }\n      onDrop={async (event) => {\n        // Find the first accepted item.\n        const item = event.items.find(\n          (item) =>\n            (item.kind === 'text' && item.types.has('text/plain')) ||\n            (item.kind === 'file' && item.type.startsWith('image/')),\n        )\n\n        if (item?.kind === 'text') {\n          const text = await item.getText('text/plain')\n          setContent(text)\n        } else if (item?.kind === 'file') {\n          const file = await item.getFile()\n          const url = URL.createObjectURL(file)\n          setContent(<img src={url} alt={item.name} style={{ maxHeight: 100, maxWidth: '100%' }} />)\n        }\n      }}\n    >\n      <Text slot='label'>{content || 'Drop or paste text or images here'}</Text>\n    </DropZone>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

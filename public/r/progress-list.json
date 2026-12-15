@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "progress-list",
+  "title": "progress-list",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/progress"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/progress/progress-list.tsx",
+      "content": "import { ProgressList } from '@/components/ui/progress'\n\nexport default () => {\n  return (\n    <ProgressList aria-label='Checkout' selectedKey='payment'>\n      <ProgressList.Item id='cart'>Cart</ProgressList.Item>\n      <ProgressList.Item id='shipping'>Shipping</ProgressList.Item>\n      <ProgressList.Item id='payment'>Payment</ProgressList.Item>\n      <ProgressList.Item id='review'>Review</ProgressList.Item>\n    </ProgressList>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

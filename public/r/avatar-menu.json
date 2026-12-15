@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "avatar-menu",
+  "title": "avatar-menu",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/avatar/avatar-menu.tsx",
+      "content": "import { Avatar } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu>\n      <Button className='rounded-full' size='icon' variant='ghost'>\n        <Avatar>\n          <Avatar.Image alt='shadcn' src='https://github.com/shadcn.png' />\n          <Avatar.Fallback>CN</Avatar.Fallback>\n        </Avatar>\n      </Button>\n      <Menu.Content className='w-32'>\n        <Menu.Section>\n          <Menu.Item>Profile</Menu.Item>\n          <Menu.Item>Billing</Menu.Item>\n          <Menu.Item>Settings</Menu.Item>\n        </Menu.Section>\n        <Menu.Separator />\n        <Menu.Section>\n          <Menu.Item variant='destructive'>Log out</Menu.Item>\n        </Menu.Section>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

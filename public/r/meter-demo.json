@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "meter-demo",
+  "title": "meter-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/meter"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/meter/meter-demo.tsx",
+      "content": "import { Meter } from '@/components/ui/meter'\n\nexport default () => {\n  return <Meter value={80} />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

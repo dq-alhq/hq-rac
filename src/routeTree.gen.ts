@@ -10,10 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as SidebarRouteImport } from './routes/sidebar'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppDocsRouteImport } from './routes/_app/docs'
+import { Route as AppThemesRouteImport } from './routes/_app/themes'
+import { Route as BlockSlugRouteImport } from './routes/block/$slug'
+import { Route as AppDocsIndexRouteImport } from './routes/_app/docs/index'
+import { Route as AppDocsSplatRouteImport } from './routes/_app/docs/$'
+import { Route as AppDocsChar123Char125DotmdRouteImport } from './routes/_app/docs/{$}[.]md'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SidebarRoute = SidebarRouteImport.update({
+  id: '/sidebar',
+  path: '/sidebar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -21,28 +33,106 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppDocsRoute = AppDocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppThemesRoute = AppThemesRouteImport.update({
+  id: '/themes',
+  path: '/themes',
+  getParentRoute: () => AppRoute,
+} as any)
+const BlockSlugRoute = BlockSlugRouteImport.update({
+  id: '/block/$slug',
+  path: '/block/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppDocsIndexRoute = AppDocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppDocsRoute,
+} as any)
+const AppDocsSplatRoute = AppDocsSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => AppDocsRoute,
+} as any)
+const AppDocsChar123Char125DotmdRoute =
+  AppDocsChar123Char125DotmdRouteImport.update({
+    id: '/{$}.md',
+    path: '/{$}.md',
+    getParentRoute: () => AppDocsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/sidebar': typeof SidebarRoute
+  '/docs': typeof AppDocsRouteWithChildren
+  '/themes': typeof AppThemesRoute
+  '/block/$slug': typeof BlockSlugRoute
+  '/docs/$': typeof AppDocsSplatRoute
+  '/docs/{$}.md': typeof AppDocsChar123Char125DotmdRoute
+  '/docs/': typeof AppDocsIndexRoute
 }
 export interface FileRoutesByTo {
+  '/sidebar': typeof SidebarRoute
+  '/themes': typeof AppThemesRoute
+  '/block/$slug': typeof BlockSlugRoute
   '/': typeof AppIndexRoute
+  '/docs/$': typeof AppDocsSplatRoute
+  '/docs/{$}.md': typeof AppDocsChar123Char125DotmdRoute
+  '/docs': typeof AppDocsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/sidebar': typeof SidebarRoute
+  '/_app/docs': typeof AppDocsRouteWithChildren
+  '/_app/themes': typeof AppThemesRoute
+  '/block/$slug': typeof BlockSlugRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/docs/$': typeof AppDocsSplatRoute
+  '/_app/docs/{$}.md': typeof AppDocsChar123Char125DotmdRoute
+  '/_app/docs/': typeof AppDocsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/sidebar'
+    | '/docs'
+    | '/themes'
+    | '/block/$slug'
+    | '/docs/$'
+    | '/docs/{$}.md'
+    | '/docs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/_app' | '/_app/'
+  to:
+    | '/sidebar'
+    | '/themes'
+    | '/block/$slug'
+    | '/'
+    | '/docs/$'
+    | '/docs/{$}.md'
+    | '/docs'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/sidebar'
+    | '/_app/docs'
+    | '/_app/themes'
+    | '/block/$slug'
+    | '/_app/'
+    | '/_app/docs/$'
+    | '/_app/docs/{$}.md'
+    | '/_app/docs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
+  SidebarRoute: typeof SidebarRoute
+  BlockSlugRoute: typeof BlockSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -54,6 +144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sidebar': {
+      id: '/sidebar'
+      path: '/sidebar'
+      fullPath: '/sidebar'
+      preLoaderRoute: typeof SidebarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/': {
       id: '/_app/'
       path: '/'
@@ -61,14 +158,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/docs': {
+      id: '/_app/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof AppDocsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/themes': {
+      id: '/_app/themes'
+      path: '/themes'
+      fullPath: '/themes'
+      preLoaderRoute: typeof AppThemesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/block/$slug': {
+      id: '/block/$slug'
+      path: '/block/$slug'
+      fullPath: '/block/$slug'
+      preLoaderRoute: typeof BlockSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/docs/': {
+      id: '/_app/docs/'
+      path: '/'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof AppDocsIndexRouteImport
+      parentRoute: typeof AppDocsRoute
+    }
+    '/_app/docs/$': {
+      id: '/_app/docs/$'
+      path: '/$'
+      fullPath: '/docs/$'
+      preLoaderRoute: typeof AppDocsSplatRouteImport
+      parentRoute: typeof AppDocsRoute
+    }
+    '/_app/docs/{$}.md': {
+      id: '/_app/docs/{$}.md'
+      path: '/{$}.md'
+      fullPath: '/docs/{$}.md'
+      preLoaderRoute: typeof AppDocsChar123Char125DotmdRouteImport
+      parentRoute: typeof AppDocsRoute
+    }
   }
 }
 
+interface AppDocsRouteChildren {
+  AppDocsSplatRoute: typeof AppDocsSplatRoute
+  AppDocsChar123Char125DotmdRoute: typeof AppDocsChar123Char125DotmdRoute
+  AppDocsIndexRoute: typeof AppDocsIndexRoute
+}
+
+const AppDocsRouteChildren: AppDocsRouteChildren = {
+  AppDocsSplatRoute: AppDocsSplatRoute,
+  AppDocsChar123Char125DotmdRoute: AppDocsChar123Char125DotmdRoute,
+  AppDocsIndexRoute: AppDocsIndexRoute,
+}
+
+const AppDocsRouteWithChildren =
+  AppDocsRoute._addFileChildren(AppDocsRouteChildren)
+
 interface AppRouteChildren {
+  AppDocsRoute: typeof AppDocsRouteWithChildren
+  AppThemesRoute: typeof AppThemesRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppDocsRoute: AppDocsRouteWithChildren,
+  AppThemesRoute: AppThemesRoute,
   AppIndexRoute: AppIndexRoute,
 }
 
@@ -76,6 +234,8 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
+  SidebarRoute: SidebarRoute,
+  BlockSlugRoute: BlockSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

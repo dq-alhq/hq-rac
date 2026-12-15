@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-field",
+  "title": "token-field",
+  "dependencies": [
+    "react-aria-components/composeRenderProps",
+    "react-aria-components/TokenField",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "https://hq-racui.vercel.app/r/field",
+    "https://hq-racui.vercel.app/r/utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/token-field.tsx",
+      "content": "'use client'\n\nimport type { Ref } from 'react'\n\nimport { composeRenderProps } from 'react-aria-components/composeRenderProps'\nimport {\n  TokenField as AriaTokenField,\n  TokenInput as AriaTokenInput,\n  Token as AriaToken,\n  type TokenFieldProps as AriaTokenFieldProps,\n  type TokenInputProps,\n  type TokenProps,\n  type TokenFieldValue,\n} from 'react-aria-components/TokenField'\nimport { tv } from 'tailwind-variants'\n\nimport { Description, Label, fieldStyles } from './field'\nimport { cx, focusRing } from './utils'\n\nconst tokenFieldStyles = tv({\n  base: 'flex w-full flex-col gap-1 font-sans',\n})\n\nconst tokenInputStyles = tv({\n  extend: focusRing,\n  base: 'group box-border w-full rounded-lg border bg-white px-3 py-2 font-sans text-sm text-neutral-800 outline-0 transition [-webkit-tap-highlight-color:transparent] disabled:text-neutral-200 disabled:select-none aria-multiline:min-h-25 dark:bg-neutral-900 dark:text-neutral-200 dark:disabled:text-neutral-600 forced-colors:bg-[Field]',\n  variants: {\n    isFocused: fieldStyles.variants.isFocusWithin,\n    isDisabled: fieldStyles.variants.isDisabled,\n  },\n})\n\nconst tokenStyles = tv({\n  extend: focusRing,\n  base: 'mx-0.5 inline-flex h-5 cursor-default items-center rounded-full bg-blue-100 px-2 py-px whitespace-nowrap text-blue-700 transition [-webkit-tap-highlight-color:transparent] group-data-disabled:bg-neutral-100 group-data-disabled:text-neutral-300 selection:bg-transparent dark:bg-blue-400/20 dark:text-blue-300 dark:group-data-disabled:bg-neutral-800 dark:group-data-disabled:text-neutral-600 forced-colors:group-data-disabled:text-[GrayText]',\n  variants: {\n    isSelected: {\n      true: 'bg-blue-600 text-white forced-color-adjust-none dark:bg-blue-600 dark:text-white forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',\n    },\n  },\n})\n\nexport interface TokenFieldProps<T extends TokenFieldValue = TokenFieldValue> extends Omit<\n  AriaTokenFieldProps<T>,\n  'children'\n> {\n  label?: string\n  description?: string\n  inputRef?: Ref<HTMLDivElement>\n  children: TokenInputProps['children']\n}\n\nexport function TokenField<T extends TokenFieldValue = TokenFieldValue>({\n  label,\n  description,\n  className,\n  inputRef,\n  children,\n  ...props\n}: TokenFieldProps<T>) {\n  return (\n    <AriaTokenField {...props} className={cx(className, tokenFieldStyles())}>\n      {label && <Label>{label}</Label>}\n      <AriaTokenInput ref={inputRef} className={tokenInputStyles}>\n        {children}\n      </AriaTokenInput>\n      {description && <Description>{description}</Description>}\n    </AriaTokenField>\n  )\n}\n\nexport function Token(props: TokenProps) {\n  return (\n    <AriaToken\n      {...props}\n      className={composeRenderProps(props.className, (className, renderProps) =>\n        tokenStyles({ ...renderProps, className }),\n      )}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

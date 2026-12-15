@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-empty",
+  "title": "table-empty",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-empty.tsx",
+      "content": "import { Table } from '@/components/ui/table'\n\nexport default () => {\n  return (\n    <Table aria-label='Search results'>\n      <Table.Header>\n        <Table.Column isRowHeader>Name</Table.Column>\n        <Table.Column>Type</Table.Column>\n        <Table.Column>Date Modified</Table.Column>\n      </Table.Header>\n      <Table.Body renderEmptyState={() => 'No results found.'}>{[]}</Table.Body>\n    </Table>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

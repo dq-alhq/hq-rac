@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "command-dialog",
+  "title": "command-dialog",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/command",
+    "http://localhost:3000/r/kbd",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/autocomplete/command-dialog.tsx",
+      "content": "import { useState } from 'react'\nimport { DialogTrigger } from 'react-aria-components/Dialog'\n\nimport { Button } from '@/components/ui/button'\nimport { Command } from '@/components/ui/command'\nimport { Kbd } from '@/components/ui/kbd'\nimport { MenuItem } from '@/components/ui/menu'\n\nexport default () => {\n  let [isOpen, setOpen] = useState(false)\n  return (\n    <DialogTrigger isOpen={isOpen} onOpenChange={setOpen}>\n      <Button>\n        Open Command Palette\n        <Kbd.Group>\n          <Kbd>cmd</Kbd>\n          <Kbd>J</Kbd>\n        </Kbd.Group>\n      </Button>\n      <Command shortcut='j' isOpen={isOpen} onOpenChange={setOpen}>\n        <MenuItem>Create new file...</MenuItem>\n        <MenuItem>Create new folder...</MenuItem>\n        <MenuItem>Assign to...</MenuItem>\n        <MenuItem>Assign to me</MenuItem>\n        <MenuItem>Change status...</MenuItem>\n        <MenuItem>Change priority...</MenuItem>\n        <MenuItem>Add label...</MenuItem>\n        <MenuItem>Remove label...</MenuItem>\n      </Command>\n    </DialogTrigger>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

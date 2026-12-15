@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "progress-bar",
+  "title": "progress-bar",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/progress"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/progress/progress-bar.tsx",
+      "content": "import { ProgressBar } from '@/components/ui/progress'\n\nexport default () => {\n  return <ProgressBar value={80} />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

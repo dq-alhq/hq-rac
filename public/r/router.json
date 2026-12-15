@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "router",
+  "title": "router",
+  "dependencies": [
+    "react-aria/mergeProps"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/samples/navigation-tree/router.tsx",
+      "content": "import { type ReactNode, useState, createContext, use } from 'react'\nimport { mergeProps } from 'react-aria/mergeProps'\n\n// This is a fake router for documentation purposes. In a real app, you would\n// use a routing library like React Router or a framework like Next.js.\nconst NavigateContext = createContext<(href: string) => void>(() => {})\n\nexport function Link(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {\n  let navigate = use(NavigateContext)\n\n  let onClick = (e: React.MouseEvent<HTMLAnchorElement>) => {\n    if (props.href) {\n      e.preventDefault()\n      navigate(props.href)\n    }\n  }\n\n  let onKeyDown = (e: React.KeyboardEvent<HTMLAnchorElement>) => {\n    if (e.key === 'Enter' && props.href) {\n      e.preventDefault()\n      navigate(props.href)\n    }\n  }\n\n  return <a {...mergeProps(props, { onClick, onKeyDown })} />\n}\n\nexport function Router(props: {\n  children: ({ selectedRoute }: { selectedRoute: string }) => ReactNode\n  defaultSelectedRoute: string\n}) {\n  const [selectedRoute, setSelectedRoute] = useState(props.defaultSelectedRoute)\n  return (\n    <NavigateContext.Provider value={setSelectedRoute}>{props.children({ selectedRoute })}</NavigateContext.Provider>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

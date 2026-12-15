@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree",
+  "title": "tree",
+  "dependencies": [
+    "@tabler/icons-react",
+    "class-variance-authority",
+    "cn",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/checkbox"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/tree.tsx",
+      "content": "'use client'\n\nimport { IconChevronRight } from '@tabler/icons-react'\nimport { cva } from 'class-variance-authority'\nimport { cn } from 'cn'\nimport { composeRenderProps } from 'react-aria-components'\nimport {\n  Tree as AriaTree,\n  TreeItem as AriaTreeItem,\n  TreeItemContent as AriaTreeItemContent,\n  Button,\n  type TreeItemProps as AriaTreeItemProps,\n  type TreeProps,\n  type Selection,\n} from 'react-aria-components/Tree'\n\nimport { Checkbox } from './checkbox'\n\nfunction Tree<T>({ children, ...props }: TreeProps<T>) {\n  return (\n    <AriaTree\n      {...props}\n      className={composeRenderProps(props.className, (className) =>\n        cn(\n          className,\n          \"relative max-w-full overflow-auto rounded-lg border [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n        ),\n      )}\n    >\n      {children}\n    </AriaTree>\n  )\n}\n\nconst itemStyles = cva(\n  'group relative flex cursor-default gap-1 border-t border-transparent px-3 py-1 text-sm text-foreground -outline-offset-2 select-none first:rounded-t-lg first:border-t-0 last:rounded-b-lg focus-visible:ring-2 focus-visible:ring-ring/50',\n  {\n    variants: {\n      isDropTarget: {\n        true: 'z-20 border-y-ring',\n      },\n      isSelected: {\n        false: 'pressed:bg-accent/50 hover:bg-muted',\n        true: 'z-20 border-y-ring bg-accent/20 hover:bg-accent/30 dark:bg-accent/40 dark:hover:bg-accent/50',\n      },\n      isDisabled: {\n        true: 'z-10 opacity-50 forced-colors:text-[GrayText]',\n      },\n    },\n  },\n)\n\nexport interface TreeItemProps extends Partial<AriaTreeItemProps> {\n  title: string\n}\n\nfunction TreeItem(props: TreeItemProps) {\n  return (\n    <AriaTreeItem\n      className={composeRenderProps(props.className, (className, renderProps) =>\n        cn(itemStyles({ ...renderProps }), className),\n      )}\n      textValue={props.title}\n      {...props}\n    >\n      <AriaTreeItemContent {...props}>\n        {({ selectionMode, selectionBehavior, hasChildItems, isExpanded }) => (\n          <div className={`flex items-center gap-1`}>\n            <div className='w-[calc(calc(var(--tree-item-level)-1)*(--spacing(5.5)))] shrink-0' />\n            {selectionMode !== 'none' && selectionBehavior === 'toggle' && (\n              <Checkbox slot='selection' className='mr-0.5' />\n            )}\n            {hasChildItems && (\n              <Button\n                slot='chevron'\n                className='flex shrink-0 cursor-default items-center justify-center rounded-lg border-0 bg-transparent p-0 text-start [-webkit-tap-highlight-color:transparent] disabled:opacity-50'\n              >\n                <IconChevronRight\n                  data-expanded={isExpanded}\n                  aria-hidden\n                  className='text-muted-foreground transition-transform duration-200 ease-in-out data-expanded:rotate-90'\n                />\n              </Button>\n            )}\n            {props.title}\n          </div>\n        )}\n      </AriaTreeItemContent>\n      {props.children}\n    </AriaTreeItem>\n  )\n}\n\nTree.Item = TreeItem\n\nexport { Tree, TreeItem }\nexport type { Selection }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

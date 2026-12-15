@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "range-calendar-controlled",
+  "title": "range-calendar-controlled",
+  "dependencies": [
+    "react-aria/useDateFormatter"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/calendar/range-calendar-controlled.tsx",
+      "content": "import { parseDate, getLocalTimeZone } from '@internationalized/date'\nimport { useState } from 'react'\nimport { useDateFormatter } from 'react-aria/useDateFormatter'\n\nimport { RangeCalendar } from '@/components/ui/calendar'\n\nexport default () => {\n  const [range, setRange] = useState({\n    start: parseDate('2025-02-03'),\n    end: parseDate('2025-02-12'),\n  })\n  const formatter = useDateFormatter({ dateStyle: 'long' })\n\n  return (\n    <>\n      <RangeCalendar value={range} onChange={setRange} />\n      <p>\n        Selected range:{' '}\n        {formatter.formatRange(range.start.toDate(getLocalTimeZone()), range.end.toDate(getLocalTimeZone()))}\n      </p>\n    </>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

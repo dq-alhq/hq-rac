@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "badge-spinner",
+  "title": "badge-spinner",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/badge"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/badge/badge-spinner.tsx",
+      "content": "import { IconLoader2 } from '@tabler/icons-react'\n\nimport { Badge } from '@/components/ui/badge'\n\nexport default function BadgeWithSpinner() {\n  return (\n    <div className='flex flex-wrap gap-2'>\n      <Badge variant='destructive'>\n        <IconLoader2 className='animate-spin' />\n        Deleting\n      </Badge>\n      <Badge variant='secondary'>\n        Generating\n        <IconLoader2 className='animate-spin' />\n      </Badge>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

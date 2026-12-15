@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-description",
+  "title": "menu-description",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-description.tsx",
+      "content": "import { IconClipboard, IconCopy, IconCut, IconDots } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Description, Title } from '@/components/ui/field'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu>\n      <Button aria-label='Actions' variant='secondary'>\n        <IconDots />\n      </Button>\n      <Menu.Content>\n        <Menu.Item textValue='Copy' shortcut='⌘C'>\n          <IconCopy />\n          <Title>Copy</Title>\n          <Description>Copy the selected text</Description>\n        </Menu.Item>\n        <Menu.Item textValue='Cut' shortcut='⌘X'>\n          <IconCut />\n          <Title>Cut</Title>\n          <Description>Cut the selected text</Description>\n        </Menu.Item>\n        <Menu.Item textValue='Paste' shortcut='⌘V'>\n          <IconClipboard />\n          <Title>Paste</Title>\n          <Description>Paste the copied text</Description>\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

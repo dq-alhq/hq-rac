@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-sorting",
+  "title": "table-sorting",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-sorting.tsx",
+      "content": "import { useState } from 'react'\nimport { type SortDescriptor } from 'react-aria-components/Table'\n\nimport { Table } from '@/components/ui/table'\n\nconst rows = [\n  { id: 1, name: 'Charizard', type: 'Fire, Flying', level: 67 },\n  { id: 2, name: 'Blastoise', type: 'Water', level: 56 },\n  { id: 3, name: 'Venusaur', type: 'Grass, Poison', level: 83 },\n  { id: 4, name: 'Pikachu', type: 'Electric', level: 100 },\n]\n\nexport default () => {\n  const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({\n    column: 'name',\n    direction: 'ascending',\n  })\n\n  let sortedRows = rows\n  if (sortDescriptor) {\n    const column = sortDescriptor.column as keyof (typeof rows)[0]\n    sortedRows = rows.toSorted((a, b) => {\n      const first = a[column]\n      const second = b[column]\n      let cmp = first < second ? -1 : first > second ? 1 : 0\n      if (sortDescriptor.direction === 'descending') {\n        cmp = -cmp\n      }\n      return cmp\n    })\n  }\n\n  return (\n    <Table aria-label='Favorite pokemon' sortDescriptor={sortDescriptor} onSortChange={setSortDescriptor}>\n      <Table.Header>\n        <Table.Column id='name' isRowHeader allowsSorting>\n          Name\n        </Table.Column>\n        <Table.Column id='type' allowsSorting>\n          Type\n        </Table.Column>\n        <Table.Column id='level' allowsSorting>\n          Level\n        </Table.Column>\n      </Table.Header>\n      <Table.Body items={sortedRows}>\n        {(item) => (\n          <Table.Row>\n            <Table.Cell>{item.name}</Table.Cell>\n            <Table.Cell>{item.type}</Table.Cell>\n            <Table.Cell>{item.level}</Table.Cell>\n          </Table.Row>\n        )}\n      </Table.Body>\n    </Table>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

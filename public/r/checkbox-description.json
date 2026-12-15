@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "checkbox-description",
+  "title": "checkbox-description",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/checkbox"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/checkbox/checkbox-description.tsx",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\n\nexport default () => {\n  return (\n    <div>\n      <Checkbox description='By checking this box, you agree to the terms and conditions'>\n        Accept Terms and Conditions\n      </Checkbox>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

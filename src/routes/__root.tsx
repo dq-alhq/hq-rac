@@ -8,6 +8,7 @@ import { fonts } from '@/lib/fonts.ts'
 import appCss from '../styles.css?url'
 
 const THEME_INIT_SCRIPT = `!function(){try{let e=document.documentElement,t=localStorage.getItem("font"),s=localStorage.getItem("theme");if(s){let a=JSON.parse(s),r=a?.state?.theme;"system"!==r&&r||(r=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),"dark"===r?e.classList.add("dark"):e.classList.remove("dark");let o=a.state.preset[r];if(o)for(let l in o)e.style.setProperty("--"+l,o[l])}if(t){let n=JSON.parse(t)?.state?.fontSans||"Geist Variable",i=JSON.parse(t)?.state?.fontMono||"Geist Mono Variable";e.style.setProperty("--font-sans","'"+n+"'"),e.style.setProperty("--font-mono","'"+i+"'")}}catch(m){}}();`
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [

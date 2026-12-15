@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tag-group-selection-actions",
+  "title": "tag-group-selection-actions",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/tag-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tag-group/tag-group-selection-actions.tsx",
+      "content": "import type { Selection } from 'react-aria-components/TagGroup'\n\nimport { useState } from 'react'\n\nimport { Tag, TagGroup } from '@/components/ui/tag-group'\n\nexport default () => {\n  const [selected, setSelected] = useState<Selection>(new Set())\n\n  return (\n    <div className='flex flex-col gap-4'>\n      <TagGroup\n        label='Amenities'\n        selectionMode='multiple'\n        selectionBehavior='replace'\n        selectedKeys={selected}\n        onAction={(key) => alert(`Clicked ${key}`)}\n        onSelectionChange={setSelected}\n      >\n        <Tag id='laundry'>Laundry</Tag>\n        <Tag id='fitness'>Fitness center</Tag>\n        <Tag id='parking' isDisabled>\n          Parking\n        </Tag>\n        <Tag id='pool'>Swimming pool</Tag>\n        <Tag id='breakfast'>Breakfast</Tag>\n      </TagGroup>\n      <p>Current selection: {selected === 'all' ? 'all' : [...selected].join(', ')}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "title": "collapsible",
+  "dependencies": [
+    "cn",
+    "react-aria-components"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/collapsible.tsx",
+      "content": "'use client'\n\nimport type { ReactNode } from 'react'\n\nimport { cn } from 'cn'\nimport { composeRenderProps } from 'react-aria-components'\nimport {\n  Disclosure as AriaDisclosure,\n  DisclosurePanel as AriaDisclosurePanel,\n  Button,\n  Heading,\n  type DisclosurePanelProps as AriaDisclosurePanelProps,\n  type DisclosureProps as AriaDisclosureProps,\n  type ButtonProps,\n} from 'react-aria-components/Disclosure'\n\nexport interface DisclosureProps extends AriaDisclosureProps {\n  children: ReactNode\n}\n\nfunction Collapsible(props: DisclosureProps) {\n  return (\n    <AriaDisclosure\n      className={composeRenderProps(props.className, (className) =>\n        cn('group/collapsible disabled:**:text-muted-foreground', className),\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CollapsibleTrigger(props: ButtonProps) {\n  return (\n    <Heading>\n      <Button slot='trigger' {...props} />\n    </Heading>\n  )\n}\n\nexport interface DisclosurePanelProps extends AriaDisclosurePanelProps {\n  children: ReactNode\n}\n\nfunction CollapsibleContent(props: DisclosurePanelProps) {\n  return (\n    <AriaDisclosurePanel\n      {...props}\n      className={composeRenderProps(props.className, (className) =>\n        cn('h-(--disclosure-panel-height) overflow-clip duration-200 motion-safe:transition-[height]', className),\n      )}\n    />\n  )\n}\n\nCollapsible.Trigger = CollapsibleTrigger\nCollapsible.Content = CollapsibleContent\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

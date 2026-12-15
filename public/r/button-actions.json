@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "button-actions",
+  "title": "button-actions",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/button/button-actions.tsx",
+      "content": "'use client'\n\nimport { Button } from '@/components/ui/button'\n\nexport default () => {\n  function onPress() {\n    alert('Clicked')\n  }\n\n  return <Button onPress={onPress}>Click Me!</Button>\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

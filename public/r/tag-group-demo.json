@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tag-group-demo",
+  "title": "tag-group-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/tag-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tag-group/tag-group-demo.tsx",
+      "content": "import { Tag, TagGroup } from '@/components/ui/tag-group'\n\nexport default () => {\n  return (\n    <TagGroup label='Categories' selectionMode='multiple'>\n      <Tag>News</Tag>\n      <Tag>Travel</Tag>\n      <Tag>Gaming</Tag>\n      <Tag>Shopping</Tag>\n    </TagGroup>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

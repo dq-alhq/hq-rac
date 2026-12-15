@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "wizard-controlled",
+  "title": "wizard-controlled",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/wizard"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/wizard/wizard-controlled.tsx",
+      "content": "import type { Key } from 'react-aria-components/Wizard'\n\nimport { useState } from 'react'\n\nimport { Wizard } from '@/components/ui/wizard'\n\nexport default () => {\n  const [step, setStep] = useState<Key>('members')\n\n  return (\n    <div className='flex flex-col gap-4'>\n      <Wizard selectedKey={step} onSelectionChange={setStep}>\n        <Wizard.StepList aria-label='Create project'>\n          <Wizard.Step id='details'>Details</Wizard.Step>\n          <Wizard.Step id='members'>Members</Wizard.Step>\n          <Wizard.Step id='review'>Review</Wizard.Step>\n        </Wizard.StepList>\n        <Wizard.Panels>\n          <Wizard.Panel id='details'>Name your project and choose who can see it.</Wizard.Panel>\n          <Wizard.Panel id='members'>Invite people to work on the project with you.</Wizard.Panel>\n          <Wizard.Panel id='review'>Check the details, then create the project.</Wizard.Panel>\n        </Wizard.Panels>\n        <Wizard.Buttons />\n      </Wizard>\n      <p>Current step: {step}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

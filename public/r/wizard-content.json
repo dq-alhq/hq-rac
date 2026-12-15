@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "wizard-content",
+  "title": "wizard-content",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/wizard"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/wizard/wizard-content.tsx",
+      "content": "import { Wizard } from '@/components/ui/wizard'\n\nlet steps = [\n  { id: 'account', label: 'Account', content: 'Choose a username and password.' },\n  { id: 'profile', label: 'Profile', content: 'Add a photo and a short bio.' },\n  { id: 'settings', label: 'Settings', content: 'Choose which notifications you receive.' },\n  { id: 'confirm', label: 'Confirm', content: 'Check your details, then create your account.' },\n]\nexport default () => {\n  return (\n    <Wizard>\n      <Wizard.StepList aria-label='Sign up' items={steps}>\n        {(step) => <Wizard.Step>{step.label}</Wizard.Step>}\n      </Wizard.StepList>\n      <Wizard.Panels items={steps}>{(step) => <Wizard.Panel>{step.content}</Wizard.Panel>}</Wizard.Panels>\n      <Wizard.Buttons />\n    </Wizard>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

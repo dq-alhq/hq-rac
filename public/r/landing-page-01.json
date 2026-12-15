@@ -1,0 +1,78 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "landing-page-01",
+  "dependencies": [
+    "cn",
+    "@tabler/icons-react",
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/skeleton",
+    "http://localhost:3000/r/use-mobile",
+    "http://localhost:3000/r/navbar",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/popover",
+    "http://localhost:3000/r/select",
+    "http://localhost:3000/r/switch",
+    "http://localhost:3000/r/tooltip",
+    "http://localhost:3000/r/avatar",
+    "http://localhost:3000/r/menu",
+    "http://localhost:3000/r/breadcrumbs"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/landing-page-01/page.tsx",
+      "content": "import { Skeleton } from \"@/components/ui/skeleton\"\n\nexport default function NavbarDemo() {\n  return (\n    <div className=\"flex flex-1 flex-col gap-4 p-4\">\n      <div className=\"grid auto-rows-min gap-4 md:grid-cols-3\">\n        <Skeleton className=\"aspect-video\" />\n        <Skeleton className=\"aspect-video\" />\n        <Skeleton className=\"aspect-video\" />\n      </div>\n      <Skeleton className=\"min-h-screen flex-1 md:min-h-full\" />\n    </div>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/dashboard/page.tsx"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/layout.tsx",
+      "content": "// Remove this on Production, the Layout should be Server Component\n'use client'\nimport { type PropsWithChildren, useState } from 'react'\n\nimport { AppNavbar } from '@/components/blocks/landing-page-01/components/app-navbar'\nimport { NavbarControl, type Values } from '@/components/blocks/landing-page-01/components/navbar-control'\nimport { NavbarInset, NavbarProvider } from '@/components/ui/navbar'\n\nexport default function Layout({ children }: PropsWithChildren) {\n  // Remove this on Production, the Layout should be Server Component\n  const [options, setOptions] = useState<Values>({\n    variant: 'default',\n    sticky: false,\n    fluid: false,\n    container: false,\n  })\n  return (\n    <NavbarProvider>\n      {/*Remove this on Production, the Layout should be Server Component*/}\n      <NavbarControl onChange={setOptions} value={options} />\n      <AppNavbar {...options} />\n      <NavbarInset className={options.sticky ? '*:last:min-h-[200vh]' : ''}>{children}</NavbarInset>\n    </NavbarProvider>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/dashboard/layout.tsx"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/components/app-navbar.tsx",
+      "content": "'use client'\nimport type { ComponentProps } from 'react'\n\nimport { ThemeToggle } from '@/components/theme-toggle'\nimport { Navbar } from '@/components/ui/navbar'\n\nimport { AppBreadcrumbs } from './app-breadcrumbs'\nimport { navItems, teams, user } from './data'\nimport { NavDocuments } from './nav-documents'\nimport { NavMain } from './nav-main'\nimport { NavSecondary } from './nav-secondary'\nimport { NavUser } from './nav-user'\nimport { TeamSwitcher } from './team-switcher'\n\nexport function AppNavbar(props: ComponentProps<typeof Navbar>) {\n  return (\n    <Navbar {...props}>\n      <Navbar.Content>\n        <Navbar.Header>\n          <TeamSwitcher teams={teams} />\n        </Navbar.Header>\n        <NavMain items={navItems.navMain} />\n        <NavDocuments items={navItems.documents} />\n        <NavSecondary items={navItems.navSecondary} />\n      </Navbar.Content>\n      <AppBreadcrumbs />\n      <Navbar.Actions>\n        <ThemeToggle variant='ghost' />\n        <NavUser user={user} />\n      </Navbar.Actions>\n    </Navbar>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/components/navbar-control.tsx",
+      "content": "'use client'\n\nimport { IconLayoutSidebar } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Popover } from '@/components/ui/popover'\nimport { Select } from '@/components/ui/select'\nimport { Switch } from '@/components/ui/switch'\nimport { Tooltip } from '@/components/ui/tooltip'\n\nexport interface Values {\n  sticky?: boolean\n  fluid?: boolean\n  container?: boolean\n  variant?: 'default' | 'floating' | 'inset'\n}\n\ninterface Props {\n  value: Values\n  onChange: (value: Values) => void\n}\n\nexport const NavbarControl = ({ value, onChange }: Props) => {\n  return (\n    <Popover>\n      <Tooltip>\n        <Button className='fixed top-28 right-0 z-50 rounded-r-none' size='icon' variant='destructive'>\n          <IconLayoutSidebar />\n        </Button>\n        <Tooltip.Content placement='left top'>For Development only, Remove this on Production</Tooltip.Content>\n      </Tooltip>\n      <Popover.Content placement='left top'>\n        <Popover.Header>\n          <Popover.Title>Sidebar Control</Popover.Title>\n          <Popover.Description>Customize your sidebar</Popover.Description>\n        </Popover.Header>\n        <Select\n          label='Variant'\n          onChange={(e) => onChange({ ...value, variant: String(e) as Values['variant'] })}\n          value={value.variant}\n        >\n          <Select.Item id='default'>Default</Select.Item>\n          <Select.Item id='floating'>Floating</Select.Item>\n          <Select.Item id='inset'>Inset</Select.Item>\n        </Select>\n        <Switch\n          isDisabled={value.variant === 'inset'}\n          isSelected={value.sticky}\n          onChange={(e) => onChange({ ...value, sticky: e })}\n        >\n          Sticky\n        </Switch>\n        <Switch isSelected={value.fluid} onChange={(e) => onChange({ ...value, fluid: e })}>\n          Fluid Navbar\n        </Switch>\n        <Switch isSelected={value.container} onChange={(e) => onChange({ ...value, container: e })}>\n          Container\n        </Switch>\n      </Popover.Content>\n    </Popover>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/components/nav-documents.tsx",
+      "content": "'use client'\n\nimport { Navbar } from '@/components/ui/navbar'\n\nimport type { NavItem } from './data'\n\nexport function NavDocuments({ items }: { items: NavItem[] }) {\n  return (\n    <Navbar.Group className='group-data-[collapsible=icon]:hidden' title='Documents'>\n      <Navbar.Menu>\n        {items.map((item) => (\n          <Navbar.MenuItem key={item.title}>\n            <Navbar.MenuButton href={item.url} isActive={item.isActive}>\n              {item.icon && <item.icon />}\n              <span>{item.title}</span>\n            </Navbar.MenuButton>\n          </Navbar.MenuItem>\n        ))}\n      </Navbar.Menu>\n    </Navbar.Group>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/components/nav-secondary.tsx",
+      "content": "'use client'\n\nimport type { ComponentPropsWithoutRef } from 'react'\n\nimport { Navbar } from '@/components/ui/navbar'\n\nimport type { NavItem } from './data'\n\nexport function NavSecondary({\n  items,\n  ...props\n}: {\n  items: NavItem[]\n} & ComponentPropsWithoutRef<typeof Navbar.Group>) {\n  return (\n    <Navbar.Group {...props}>\n      <Navbar.GroupContent>\n        <Navbar.Menu>\n          {items.map((item) => (\n            <Navbar.MenuItem key={item.title}>\n              <Navbar.MenuButton href={item.url} isActive={item.isActive}>\n                {item.icon && <item.icon />}\n                <span>{item.title}</span>\n              </Navbar.MenuButton>\n            </Navbar.MenuItem>\n          ))}\n        </Navbar.Menu>\n      </Navbar.GroupContent>\n    </Navbar.Group>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/components/nav-user.tsx",
+      "content": "'use client'\n\nimport { IconBell, IconCircleCheck, IconCreditCard, IconLogout, IconSparkles, IconUser } from '@tabler/icons-react'\n\nimport { Avatar } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Menu } from '@/components/ui/menu'\n\nimport type { User } from './data'\n\nexport const NavUser = ({ user }: { user: User }) => {\n  return (\n    <Menu placement='bottom end'>\n      <Button\n        className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'\n        variant='ghost'\n      >\n        <Avatar className='size-8 rounded-md'>\n          <Avatar.Image alt={user.name} src={user.avatar} />\n          <Avatar.Fallback>\n            <IconUser />\n          </Avatar.Fallback>\n        </Avatar>\n      </Button>\n      <Menu.Content className='min-w-56 rounded-lg'>\n        <Menu.Header className='p-0 font-normal'>\n          <div className='flex items-center gap-2 px-1 py-1.5 text-left text-sm'>\n            <Avatar className='size-8 rounded-md'>\n              <Avatar.Image alt={user.name} src={user.avatar} />\n              <Avatar.Fallback>\n                <IconUser />\n              </Avatar.Fallback>\n            </Avatar>\n            <div className='grid flex-1 text-left text-sm leading-tight'>\n              <span className='truncate font-medium'>{user.name}</span>\n              <span className='truncate text-xs'>{user.email}</span>\n            </div>\n          </div>\n        </Menu.Header>\n        <Menu.Separator />\n        <Menu.Section>\n          <Menu.Item>\n            <IconSparkles />\n            Upgrade to Pro\n          </Menu.Item>\n        </Menu.Section>\n        <Menu.Separator />\n        <Menu.Section>\n          <Menu.Item>\n            <IconCircleCheck />\n            Account\n          </Menu.Item>\n          <Menu.Item>\n            <IconCreditCard />\n            Billing\n          </Menu.Item>\n          <Menu.Item>\n            <IconBell />\n            Notifications\n          </Menu.Item>\n        </Menu.Section>\n        <Menu.Separator />\n        <Menu.Item>\n          <IconLogout />\n          Log out\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/components/nav-main.tsx",
+      "content": "'use client'\n\nimport { IconChevronDown } from '@tabler/icons-react'\n\nimport { Menu } from '@/components/ui/menu'\nimport { Navbar } from '@/components/ui/navbar'\n\nimport type { NavItem } from './data'\n\nexport function NavMain({ items }: { items: NavItem[] }) {\n  return (\n    <Navbar.Group>\n      <Navbar.GroupContent>\n        <Navbar.Menu>\n          {items.map((item) =>\n            item?.items ? (\n              <Menu key={item.title}>\n                <Navbar.MenuItem>\n                  <Navbar.MenuButton isActive={item.isActive}>\n                    {item.icon && <item.icon />}\n                    <span>{item.title}</span>\n                    <IconChevronDown className='ml-auto' data-slot='chevron' />\n                  </Navbar.MenuButton>\n                </Navbar.MenuItem>\n                <Menu.Content>\n                  {item.items?.map((subItem) => (\n                    <Menu.Item href={subItem.url} key={subItem.title}>\n                      {subItem.title}\n                    </Menu.Item>\n                  ))}\n                </Menu.Content>\n              </Menu>\n            ) : (\n              <Navbar.MenuItem key={item.title}>\n                <Navbar.MenuButton href={item.url} isActive={item.isActive}>\n                  {item.icon && <item.icon />}\n                  <span>{item.title}</span>\n                </Navbar.MenuButton>\n              </Navbar.MenuItem>\n            ),\n          )}\n        </Navbar.Menu>\n      </Navbar.GroupContent>\n    </Navbar.Group>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/components/app-breadcrumbs.tsx",
+      "content": "'use client'\n\nimport { Breadcrumbs } from '@/components/ui/breadcrumbs'\n\nexport function AppBreadcrumbs() {\n  return (\n    <Breadcrumbs>\n      <Breadcrumbs.Item href='#'>App</Breadcrumbs.Item>\n      <Breadcrumbs.Item href='#'>Block</Breadcrumbs.Item>\n      <Breadcrumbs.Item>Page</Breadcrumbs.Item>\n    </Breadcrumbs>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/blocks/landing-page-01/components/team-switcher.tsx",
+      "content": "'use client'\n\nimport { IconCircle, IconPlus, IconSelector } from '@tabler/icons-react'\nimport { useState } from 'react'\n\nimport { Menu } from '@/components/ui/menu'\nimport { Navbar } from '@/components/ui/navbar'\n\nimport type { Team } from './data'\n\nexport function TeamSwitcher({ teams }: { teams: Team[] }) {\n  const [activeTeam, setActiveTeam] = useState(teams[0])\n\n  if (!activeTeam) {\n    return null\n  }\n\n  return (\n    <Navbar.Menu>\n      <Navbar.MenuItem>\n        <Menu className='min-w-56' placement='bottom start'>\n          <Navbar.MenuButton\n            className='data-expanded:bg-sidebar-accent data-expanded:text-sidebar-accent-foreground'\n            size='lg'\n          >\n            <div className='flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground'>\n              {activeTeam.logo ? <activeTeam.logo className='size-4' /> : <IconCircle className='size-4' />}\n            </div>\n            <div className='grid flex-1 text-left text-sm leading-tight'>\n              <span className='font-medium whitespace-nowrap'>{activeTeam.name}</span>\n              <span className='text-xs whitespace-nowrap'>{activeTeam.plan}</span>\n            </div>\n            <IconSelector className='ml-auto' />\n          </Navbar.MenuButton>\n          <Menu.Content>\n            <Menu.Header>Teams</Menu.Header>\n            {teams.map((team, index) => (\n              <Menu.Item shortcut={`⌘${index + 1}`} key={team.name} onAction={() => setActiveTeam(team)}>\n                <div className='flex items-center gap-2 p-1'>\n                  <div className='flex size-6 items-center justify-center rounded-md border'>\n                    {team.logo ? (\n                      <team.logo className='size-3.5 shrink-0' />\n                    ) : (\n                      <IconCircle className='size-3.5 shrink-0' />\n                    )}\n                  </div>\n                  {team.name}\n                </div>\n              </Menu.Item>\n            ))}\n            <Menu.Separator />\n            <Menu.Item>\n              <div className='flex items-center gap-2 p-1'>\n                <div className='flex size-6 items-center justify-center rounded-md border bg-transparent'>\n                  <IconPlus className='size-4' />\n                </div>\n                <div className='font-medium text-muted-foreground'>Add team</div>\n              </div>\n            </Menu.Item>\n          </Menu.Content>\n        </Menu>\n      </Navbar.MenuItem>\n    </Navbar.Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

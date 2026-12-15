@@ -1,4 +1,8 @@
 'use client'
+
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
+import { useSyncExternalStore } from 'react'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 import {
   Tab as RACTab,
@@ -13,105 +17,103 @@ import {
   type TabProps,
   type TabsProps,
 } from 'react-aria-components/Tabs'
-import { twMerge } from 'tailwind-variants'
-import { tv } from 'tailwind-variants'
 
-import { focusRing } from './utils'
-
-const tabsStyles = tv({
-  base: 'flex max-w-full gap-4 font-sans',
-  variants: {
-    orientation: {
-      horizontal: 'flex-col',
-      vertical: 'flex-row',
-    },
-  },
-})
-
-export function Tabs(props: TabsProps) {
+function Tabs(props: TabsProps) {
   return (
     <RACTabs
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        tabsStyles({ ...renderProps, className }),
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          'group/tabs flex max-w-full gap-4 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:flex-row',
+          className,
+        ),
       )}
     />
   )
 }
 
-const tabListStyles = tv({
-  base: '-m-1 flex max-w-full scrollbar-none overflow-x-auto overflow-y-clip p-1',
+const tabListStyles = cva('group/tab-list -m-1 flex max-w-full scrollbar-none overflow-x-auto overflow-y-clip p-1', {
   variants: {
+    variant: {
+      line: 'data-[orientation=horizontal]:border-b data-[orientation=horizontal]:pb-0 data-[orientation=vertical]:border-s data-[orientation=vertical]:ps-0',
+      default: 'rounded-lg border',
+    },
     orientation: {
-      horizontal: 'flex-row',
-      vertical: 'flex-col items-start',
+      horizontal: 'w-fit flex-row',
+      vertical: 'h-fit flex-col items-start',
     },
   },
 })
 
-export function TabList<T>(props: TabListProps<T>) {
+function TabList<T>(props: TabListProps<T> & { variant?: 'line' | 'default' }) {
   return (
     <RACTabList
       {...props}
+      data-variant={props.variant ?? 'default'}
       className={composeRenderProps(props.className, (className, renderProps) =>
-        tabListStyles({ ...renderProps, className }),
+        tabListStyles({ ...renderProps, variant: props.variant ?? 'default', className }),
       )}
     />
   )
 }
 
-const tabProps = tv({
-  extend: focusRing,
-  base: 'group relative flex cursor-default items-center rounded-full px-3 py-1.5 text-sm font-medium transition forced-color-adjust-none [-webkit-tap-highlight-color:transparent]',
-  variants: {
-    isDisabled: {
-      true: 'text-neutral-200 dark:text-neutral-600 forced-colors:text-[GrayText] selected:bg-neutral-200 selected:text-white dark:selected:bg-neutral-600 dark:selected:text-neutral-500 forced-colors:selected:bg-[GrayText] forced-colors:selected:text-[HighlightText]',
-    },
-  },
-})
-
-export function Tab(props: TabProps) {
+function subscribeToHydration() {
+  return () => {}
+}
+function Tab(props: TabProps) {
+  const isHydrated = useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  )
   return (
     <RACTab
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        tabProps({ ...renderProps, className }),
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          "group relative inline-flex cursor-default items-center gap-x-2 rounded-md px-2 py-0.5 text-sm font-medium text-foreground transition forced-color-adjust-none [-webkit-tap-highlight-color:transparent] group-data-[orientation=horizontal]/tabs:justify-center group-data-[orientation=vertical]/tabs:w-full group-data-[variant=line]/tab-list:pb-1.5 group-data-[orientation=horizontal]/tabs:group-data-[variant=line]/tab-list:rounded-b-none group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tab-list:rounded-s-none group-data-[orientation=horizontal]/tabs:group-[.w-full]/tab-list:w-full focus-visible:ring-2 focus-visible:ring-ring/50 disabled:text-muted-foreground disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          className,
+        ),
       )}
     >
       {composeRenderProps(props.children, (children) => (
         <>
           {children}
-          <SelectionIndicator className='absolute top-0 left-0 z-10 h-full w-full rounded-full bg-white mix-blend-difference group-disabled:-z-1 group-disabled:bg-neutral-400 group-disabled:mix-blend-normal motion-safe:transition-[translate,width,height] group-disabled:dark:bg-neutral-600' />
+          {isHydrated && (
+            <SelectionIndicator className='absolute bottom-0 left-0 z-10 size-full group-disabled:-z-1 group-disabled:bg-muted group-disabled:mix-blend-normal group-data-[variant=default]/tab-list:rounded-md group-data-[variant=default]/tab-list:bg-white group-data-[variant=default]/tab-list:mix-blend-difference group-data-[variant=line]/tab-list:rounded-none group-data-[variant=line]/tab-list:bg-foreground group-data-[orientation=horizontal]/tabs:group-data-[variant=line]/tab-list:h-0.5 group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tab-list:w-0.5 motion-safe:transition-[translate,width,height]' />
+          )}
         </>
       ))}
     </RACTab>
   )
 }
 
-export function TabPanels<T>(props: TabPanelsProps<T>) {
+function TabPanels<T>(props: TabPanelsProps<T>) {
   return (
     <RACTabPanels
       {...props}
-      className={twMerge(
-        'relative h-(--tab-panel-height) overflow-clip motion-safe:transition-[height]',
-        props.className,
-      )}
+      className={cn('relative h-(--tab-panel-height) overflow-clip motion-safe:transition-[height]', props.className)}
     />
   )
 }
 
-const tabPanelStyles = tv({
-  extend: focusRing,
-  base: 'box-border flex-1 p-4 text-sm text-neutral-900 transition dark:text-neutral-100 entering:opacity-0 exiting:absolute exiting:top-0 exiting:left-0 exiting:w-full exiting:opacity-0',
-})
-
-export function TabPanel(props: TabPanelProps) {
+function TabPanel(props: TabPanelProps) {
   return (
     <RACTabPanel
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        tabPanelStyles({ ...renderProps, className }),
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          'box-border flex-1 text-sm text-foreground transition data-entering:opacity-0 data-exiting:absolute data-exiting:top-0 data-exiting:left-0 data-exiting:w-full data-exiting:opacity-0',
+          className,
+        ),
       )}
     />
   )
 }
+
+Tabs.Trigger = Tab
+Tabs.List = TabList
+Tabs.Contents = TabPanels
+Tabs.Content = TabPanel
+
+export { Tabs, TabList, Tab, TabPanels, TabPanel }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toast-timeout",
+  "title": "toast-timeout",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/toast"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toast/toast-timeout.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { toast } from '@/components/ui/toast'\n\nexport default () => {\n  return (\n    <div className='flex flex-wrap gap-2'>\n      <Button variant='outline' onPress={() => toast('Default Toast')}>\n        Default (4s)\n      </Button>\n      <Button variant='outline' onPress={() => toast('Dismiss after 2s', { timeout: 2000 })}>\n        2s\n      </Button>\n      <Button variant='outline' onPress={() => toast('Infinite Toast', { timeout: 0 })}>\n        Infinite\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

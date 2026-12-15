@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "field-set",
+  "title": "field-set",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/combo-box",
+    "http://localhost:3000/r/date-field",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/number-field",
+    "http://localhost:3000/r/search-field",
+    "http://localhost:3000/r/select",
+    "http://localhost:3000/r/switch",
+    "http://localhost:3000/r/text-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/fields/field-set.tsx",
+      "content": "import { IconCalendar, IconMail, IconUser } from '@tabler/icons-react'\n\nimport { ComboBox } from '@/components/ui/combo-box'\nimport { DateField, DatePicker, DateRangePicker, TimeField } from '@/components/ui/date-field'\nimport { Description, FieldSet, Legend } from '@/components/ui/field'\nimport { NumberField } from '@/components/ui/number-field'\nimport { SearchField } from '@/components/ui/search-field'\nimport { Select } from '@/components/ui/select'\nimport { Switch } from '@/components/ui/switch'\nimport { PasswordField, TextAreaField, TextField } from '@/components/ui/text-field'\n\nimport ComboBoxMultiple from '../combo-box/combo-box-multiple'\n\nexport default () => {\n  return (\n    <FieldSet>\n      <Legend>Register</Legend>\n      <Description>Fill in the form below to register.</Description>\n      <TextField prefix={<IconMail />} label='Email' placeholder='Enter your email' type='email' />\n      <PasswordField label='Password' placeholder='Enter your password' />\n      <TextField prefix={<IconUser />} label='Username' placeholder='Enter your username' />\n      <NumberField prefix={<IconUser />} label='Age' placeholder='Enter your age' minValue={0} maxValue={120} />\n      <TextAreaField label='Bio' placeholder='Tell us about yourself' />\n      <SearchField label='Search' placeholder='Search...' />\n      <TextField label='Website' placeholder='Enter your website' prefix='https://' suffix='.com' />\n      <DateField prefix={<IconCalendar />} label='Date of Birth' />\n      <DatePicker label='Select a date' prefix={<IconCalendar />} />\n      <DateRangePicker label='Select a date range' prefix={<IconCalendar />} />\n      <TimeField label='Preferred Time' />\n      <SelectField />\n      <ComboBoxField />\n      <ComboBoxMultiple />\n      <Switch defaultSelected>Subscribe to newsletter</Switch>\n    </FieldSet>\n  )\n}\n\nconst SelectField = () => {\n  return (\n    <Select isSearchable label='Favorite Animal'>\n      <Select.Item>Aardvark</Select.Item>\n      <Select.Item>Cat</Select.Item>\n      <Select.Item>Dog</Select.Item>\n      <Select.Item>Snake</Select.Item>\n    </Select>\n  )\n}\n\nconst ComboBoxField = () => {\n  return (\n    <ComboBox label='Most Favorite Distro' placeholder='Select distro'>\n      <ComboBox.Item>Aardvark</ComboBox.Item>\n      <ComboBox.Item>Cat</ComboBox.Item>\n      <ComboBox.Item>Dog</ComboBox.Item>\n      <ComboBox.Item>Snake</ComboBox.Item>\n    </ComboBox>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

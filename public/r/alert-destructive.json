@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "alert-destructive",
+  "title": "alert-destructive",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/alert"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/alert/alert-destructive.tsx",
+      "content": "import { IconAlertCircle } from '@tabler/icons-react'\n\nimport { Alert } from '@/components/ui/alert'\n\nexport default () => {\n  return (\n    <Alert variant='destructive' className='max-w-md'>\n      <IconAlertCircle />\n      <Alert.Title>Payment failed</Alert.Title>\n      <Alert.Description>\n        Your payment could not be processed. Please check your payment method and try again.\n      </Alert.Description>\n    </Alert>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

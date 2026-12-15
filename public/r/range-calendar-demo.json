@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "range-calendar-demo",
+  "title": "range-calendar-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/calendar/range-calendar-demo.tsx",
+      "content": "import { RangeCalendar } from '@/components/ui/calendar'\n\nexport default () => {\n  return <RangeCalendar />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

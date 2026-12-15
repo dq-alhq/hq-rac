@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "calendar-controlled",
+  "title": "calendar-controlled",
+  "dependencies": [
+    "react-aria/useDateFormatter"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/calendar/calendar-controlled.tsx",
+      "content": "import { parseDate, getLocalTimeZone } from '@internationalized/date'\nimport { useState } from 'react'\nimport { useDateFormatter } from 'react-aria/useDateFormatter'\n\nimport { Calendar } from '@/components/ui/calendar'\n\nexport default () => {\n  const [date, setDate] = useState(parseDate('2026-02-03'))\n  const formatter = useDateFormatter({ dateStyle: 'full' })\n\n  return (\n    <>\n      <Calendar value={date} onChange={setDate} />\n      <p>Selected date: {formatter.format(date.toDate(getLocalTimeZone()))}</p>\n    </>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

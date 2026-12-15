@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toggle-group-multiple",
+  "title": "toggle-group-multiple",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toggle/toggle-group-multiple.tsx",
+      "content": "import { IconBold, IconItalic, IconUnderline } from '@tabler/icons-react'\n\nimport { Toggle, ToggleGroup } from '@/components/ui/toggle'\n\nexport default () => {\n  return (\n    <ToggleGroup selectionMode='multiple' aria-label='Text style'>\n      <Toggle id='bold'>\n        <IconBold />\n      </Toggle>\n      <Toggle id='italic'>\n        <IconItalic />\n      </Toggle>\n      <Toggle id='underline'>\n        <IconUnderline />\n      </Toggle>\n    </ToggleGroup>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-links",
+  "title": "table-links",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-links.tsx",
+      "content": "import { Table } from '@/components/ui/table'\n\nexport default () => {\n  return (\n    <Table aria-label='Bookmarks' selectionMode='multiple'>\n      <Table.Header>\n        <Table.Column isRowHeader>Name</Table.Column>\n        <Table.Column>URL</Table.Column>\n        <Table.Column>Date added</Table.Column>\n      </Table.Header>\n      <Table.Body>\n        <Table.Row id='row-1' href='https://adobe.com/' target='_blank'>\n          <Table.Cell>Adobe</Table.Cell>\n          <Table.Cell>https://adobe.com/</Table.Cell>\n          <Table.Cell>January 28, 2023</Table.Cell>\n        </Table.Row>\n        <Table.Row id='row-2' href='https://google.com/' target='_blank'>\n          <Table.Cell>Google</Table.Cell>\n          <Table.Cell>https://google.com/</Table.Cell>\n          <Table.Cell>April 5, 2023</Table.Cell>\n        </Table.Row>\n        <Table.Row id='row-3' href='https://nytimes.com/' target='_blank'>\n          <Table.Cell>New York Times</Table.Cell>\n          <Table.Cell>https://nytimes.com/</Table.Cell>\n          <Table.Cell>July 12, 2023</Table.Cell>\n        </Table.Row>\n      </Table.Body>\n    </Table>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

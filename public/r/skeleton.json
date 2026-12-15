@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "skeleton",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/skeleton.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cn } from 'cn'\n\nconst Skeleton = ({ className, ...props }: ComponentProps<'div'>) => (\n  <div className={cn('animate-pulse rounded-lg bg-muted', className)} data-slot='skeleton' {...props} />\n)\n\nexport { Skeleton }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

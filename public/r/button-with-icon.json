@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "button-with-icon",
+  "title": "button-with-icon",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/button/button-with-icon.tsx",
+      "content": "import { IconBrandAdobe } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\n\nexport default () => {\n  return (\n    <Button>\n      <IconBrandAdobe />\n      Button\n    </Button>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,6 +1,9 @@
 'use client'
+
+import type { ReactNode } from 'react'
+
 import { IconChevronDown } from '@tabler/icons-react'
-import React from 'react'
+import { cn } from 'cn'
 import {
   ComboBox as AriaComboBox,
   type ComboBoxProps as AriaComboBoxProps,
@@ -15,14 +18,13 @@ import { FieldButton } from './field'
 import { DropdownItem, DropdownSection, type DropdownSectionProps } from './list-box'
 import { PopoverContent } from './popover'
 import { Tag, TagGroup } from './tag-group'
-import { cx } from './utils'
 
 export interface ComboBoxProps<T, M extends 'single' | 'multiple'> extends Omit<AriaComboBoxProps<T, M>, 'children'> {
   label?: string
   description?: string | null
   errorMessage?: string | ((validation: ValidationResult) => string)
   placeholder?: string
-  children: React.ReactNode | ((item: T) => React.ReactNode)
+  children: ReactNode | ((item: T) => ReactNode)
 }
 
 function ComboBox<T, M extends 'single' | 'multiple' = 'single'>({
@@ -37,10 +39,10 @@ function ComboBox<T, M extends 'single' | 'multiple' = 'single'>({
     <AriaComboBox
       {...props}
       menuTrigger={props.menuTrigger ?? 'focus'}
-      className={cx(props.className, 'group flex flex-col gap-1')}
+      className={cn('group flex flex-col gap-1', props.className)}
     >
       {label && <Label>{label}</Label>}
-      <Group className={props.selectionMode === 'multiple' ? 'h-auto min-h-9 items-end py-1.25' : ''}>
+      <Group className={props.selectionMode === 'multiple' ? 'h-auto min-h-8 items-end py-1.25' : ''}>
         {props.selectionMode === 'multiple' ? (
           <>
             <ComboBoxValue<T> className='flex w-full flex-wrap items-center'>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "meter-controlled",
+  "title": "meter-controlled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/meter",
+    "http://localhost:3000/r/slider"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/meter/meter-controlled.tsx",
+      "content": "import { useState } from 'react'\n\nimport { Meter } from '@/components/ui/meter'\nimport { Slider } from '@/components/ui/slider'\n\nexport default () => {\n  const [value, setValue] = useState<number>(90)\n  return (\n    <>\n      <Slider value={value} onChange={setValue} />\n      <Meter value={value} />\n    </>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

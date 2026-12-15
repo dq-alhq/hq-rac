@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "avatar-group",
+  "title": "avatar-group",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/avatar/avatar-group.tsx",
+      "content": "import { Avatar } from \"@/components/ui/avatar\"\n\nexport default () => {\n  return (\n    <Avatar.Group className=\"grayscale\">\n      <Avatar>\n        <Avatar.Image alt=\"@shadcn\" src=\"https://github.com/shadcn.png\" />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt=\"@maxleiter\" src=\"https://github.com/maxleiter.png\" />\n        <Avatar.Fallback>LR</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt=\"@evilrabbit\" src=\"https://github.com/evilrabbit.png\" />\n        <Avatar.Fallback>ER</Avatar.Fallback>\n      </Avatar>\n    </Avatar.Group>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

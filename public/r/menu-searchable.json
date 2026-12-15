@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-searchable",
+  "title": "menu-searchable",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-searchable.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu>\n      <Button>Add tag...</Button>\n      <Menu.Content isSearchable>\n        <Menu.Item>News</Menu.Item>\n        <Menu.Item>Travel</Menu.Item>\n        <Menu.Item>Shopping</Menu.Item>\n        <Menu.Item>Business</Menu.Item>\n        <Menu.Item>Entertainment</Menu.Item>\n        <Menu.Item>Food</Menu.Item>\n        <Menu.Item>Technology</Menu.Item>\n        <Menu.Item>Health</Menu.Item>\n        <Menu.Item>Science</Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

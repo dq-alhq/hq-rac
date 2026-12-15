@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tooltip-placement",
+  "title": "tooltip-placement",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tooltip/tooltip-placement.tsx",
+      "content": "'use client'\n\nimport { Button } from '@/components/ui/button'\nimport { Tooltip } from '@/components/ui/tooltip'\n\nconst placements = [\n  '',\n  'top start',\n  'top',\n  'top end',\n  '',\n  'start top',\n  '',\n  '',\n  '',\n  'end top',\n  'start',\n  '',\n  '',\n  '',\n  'end',\n  'start bottom',\n  '',\n  '',\n  '',\n  'end bottom',\n  '',\n  'bottom start',\n  'bottom',\n  'bottom end',\n] as const\n\nexport default () => {\n  return (\n    <div className='grid size-fit grid-cols-5 gap-0.5'>\n      {placements.map((placement, index) =>\n        placement ? (\n          <Tooltip key={index}>\n            <Button size='icon-sm' />\n            <Tooltip.Content aria-label={`${placement} popover`} placement={placement}>\n              {placement}\n            </Tooltip.Content>\n          </Tooltip>\n        ) : (\n          <div key={index} />\n        ),\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

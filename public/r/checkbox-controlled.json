@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "checkbox-controlled",
+  "title": "checkbox-controlled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/checkbox"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/checkbox/checkbox-controlled.tsx",
+      "content": "import { useState } from 'react'\n\nimport { Checkbox } from '@/components/ui/checkbox'\n\nexport default () => {\n  const [checked, setChecked] = useState<boolean>(false)\n  return (\n    <>\n      <Checkbox isSelected={checked} onChange={setChecked}>\n        Accept Terms and Conditions\n      </Checkbox>\n      <div className='mt-4'>\n        <p>\n          Checkbox is <strong>{checked ? 'checked' : 'unchecked'}</strong>\n        </p>\n      </div>\n    </>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

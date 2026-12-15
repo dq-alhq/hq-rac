@@ -12,7 +12,7 @@ function RouteComponent() {
     <>
       <Toaster />
       <AppNavbar />
-      <main className='mx-auto h-full min-h-[94svh] p-4 sm:p-6 lg:max-w-(--breakpoint-2xl) lg:p-8 xl:border-x'>
+      <main className='mx-auto h-full min-h-[94svh] lg:max-w-(--breakpoint-2xl) xl:border-x'>
         <Outlet />
       </main>
     </>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "calendar-presets",
+  "title": "calendar-presets",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/calendar/calendar-presets.tsx",
+      "content": "'use client'\n\nimport { CalendarDate, getLocalTimeZone, today } from '@internationalized/date'\nimport { useState } from 'react'\n\nimport { Button } from '@/components/ui/button'\nimport { Calendar } from '@/components/ui/calendar'\n\nexport default () => {\n  const [date, setDate] = useState<CalendarDate | undefined>(new CalendarDate(new Date().getFullYear(), 2, 12))\n  const [currentMonth, setCurrentMonth] = useState<CalendarDate>(\n    new CalendarDate(new Date().getFullYear(), new Date().getMonth() + 1, 1),\n  )\n\n  return (\n    <div className='flex divide-x rounded-lg border'>\n      <div className='flex flex-col gap-1 p-2'>\n        {[\n          { label: 'Today', value: 0 },\n          { label: 'Tomorrow', value: 1 },\n          { label: 'In 3 days', value: 3 },\n          { label: 'In a week', value: 7 },\n          { label: 'In 2 weeks', value: 14 },\n          { label: 'In a month', value: 30 },\n        ].map((preset) => (\n          <Button\n            key={preset.value}\n            variant='outline'\n            size='sm'\n            className='flex-1'\n            onPress={() => {\n              const newDate = today(getLocalTimeZone()).add({\n                days: preset.value,\n              })\n              setDate(newDate)\n              setCurrentMonth(newDate)\n            }}\n          >\n            {preset.label}\n          </Button>\n        ))}\n      </div>\n      <div className='p-2'>\n        <Calendar\n          value={date}\n          onChange={setDate}\n          focusedValue={currentMonth}\n          onFocusChange={setCurrentMonth}\n          weeksInMonth={6}\n        />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

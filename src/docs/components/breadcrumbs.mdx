@@ -1,143 +1,56 @@
 ---
 title: Breadcrumbs
 description: Breadcrumbs display a hierarchy of links to the current page or resource in an application.
+references: ['https://react-aria.adobe.com/Breadcrumbs']
 published: true
 ---
-
-<Demo component='breadcrumb/breadcrumb-demo' />
+<Demo component='breadcrumbs/breadcrumbs-demo' />
 
 ## Installation
-
-<Install component='breadcrumb' />
+<Install component='breadcrumbs' />
 
 ## Usage
-
 ```tsx showLineNumbers
-import { Breadcrumb } from '@/components/ui/breadcrumb'
+import { Breadcrumbs } from "@/components/ui/breadcrumbs"
 ```
 
 ```tsx showLineNumbers
-<Breadcrumb>
-    <Breadcrumb.List>
-        <Breadcrumb.Item>
-            <Breadcrumb.Link render={<a href='/' />}>Home</Breadcrumb.Link>
-        </Breadcrumb.Item>
-        <Breadcrumb.Separator />
-        <Breadcrumb.Item>
-            <Breadcrumb.Link render={<a href='/components' />}>Components</Breadcrumb.Link>
-        </Breadcrumb.Item>
-        <Breadcrumb.Separator />
-        <Breadcrumb.Item>
-            <Breadcrumb.Page>Breadcrumb.</Breadcrumb.Page>
-        </Breadcrumb.Item>
-    </Breadcrumb.List>
-</Breadcrumb>
+<Breadcrumbs>
+  <Breadcrumbs.Item href="/">Home</Breadcrumbs.Item>
+  <Breadcrumbs.Item href="/components">Components</Breadcrumbs.Item>
+  <Breadcrumbs.Item>Breadcrumb</Breadcrumbs.Item>
+</Breadcrumbs>
 ```
 
 ## Composition
 
-Use the following composition to build a `Breadcrumb`:
+Use the following composition to build a `Breadcrumbs`:
 
 ```text
-Breadcrumb
-└── Breadcrumb.List
-    ├── Breadcrumb.Item
-    │   └── Breadcrumb.Link
-    ├── Breadcrumb.Separator
-    ├── Breadcrumb.Item
-    │   └── Breadcrumb.Link
-    ├── Breadcrumb.Separator
-    └── Breadcrumb.Item
-        └── Breadcrumb.Page
+Breadcrumbs
+├── Breadcrumbs.Item
+├── Breadcrumbs.Item
+└── Breadcrumbs.Item
 ```
 
 ## Examples
 
 ### Basic
 
-A basic breadcrumb with a home link and a components link.
+A basic breadcrumb.
 
-<Demo component='breadcrumb/breadcrumb-basic' />
+<Demo component="breadcrumbs/breadcrumbs-basic" />
 
-### Custom separator
+### Menu
 
-Use a custom component as `children` for `<Breadcrumb.Separator />` to create a custom separator.
+You can compose `<Breadcrumb.Item />` with a `<Menu />` to create a dropdown menu in the breadcrumb.
 
-<Demo component='breadcrumb/breadcrumb-separator' />
+<Demo component="breadcrumbs/breadcrumbs-menu" />
 
-### Dropdown
+### Collections Content
+`Breadcrumbs` follows the [Collection Components API](https://react-aria.adobe.com/collections), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the items prop, and a function to render the children. The onAction event is called when a user presses a breadcrumb.
 
-You can compose `<Breadcrumb.Item />` with a `<DropdownMenu />` to create a dropdown in the breadcrumb.
-
-<Demo component='breadcrumb/breadcrumb-dropdown' />
-
-### Collapsed
-
-We provide a `<Breadcrumb.Ellipsis />` component to show a collapsed state when the breadcrumb is too long.
-
-<Demo component='breadcrumb/breadcrumb-ellipsis' />
-
-### Link component
-
-To use a custom link component from your routing library, you can use the `render` prop on `<Breadcrumb.Link />`.
-
-<Demo component='breadcrumb/breadcrumb-link' />
+<Demo component="breadcrumbs/breadcrumbs-content" />
 
 ## API Reference
-
-### Breadcrumb
-
-The `Breadcrumb` component is the root navigation element that wraps all breadcrumb components.
-
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
-
-### Breadcrumb.List
-
-The `Breadcrumb.List` component displays the ordered list of breadcrumb items.
-
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
-
-### Breadcrumb.Item
-
-The `Breadcrumb.Item` component wraps individual breadcrumb items.
-
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
-
-### Breadcrumb.Link
-
-The `Breadcrumb.Link` component displays a clickable link in the breadcrumb.
-
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
-
-### Breadcrumb.Page
-
-The `Breadcrumb.Page` component displays the current page in the breadcrumb (non-clickable).
-
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
-
-### Breadcrumb.Separator
-
-The `Breadcrumb.Separator` component displays a separator between breadcrumb items. You can pass custom children to override the default separator icon.
-
-| Prop        | Type              | Default |
-| ----------- | ----------------- | ------- |
-| `children`  | `React.ReactNode` | -       |
-| `className` | `string`          | -       |
-
-### Breadcrumb.Ellipsis
-
-The `Breadcrumb.Ellipsis` component displays an ellipsis indicator for collapsed breadcrumb items.
-
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+See the [Breadcrumbs](https://react-aria.adobe.com/Breadcrumbs) documentation for more information on the `Breadcrumbs` component.

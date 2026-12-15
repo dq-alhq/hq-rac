@@ -1,5 +1,10 @@
 'use client'
+
+import type { ReactNode } from 'react'
+
 import { IconCalendar } from '@tabler/icons-react'
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
 import {
   DateField as AriaDateField,
   type DateFieldProps as AriaDateFieldProps,
@@ -22,39 +27,37 @@ import {
   type TimeFieldProps as AriaTimeFieldProps,
   type TimeValue,
 } from 'react-aria-components/TimeField'
-import { tv } from 'tailwind-variants'
 
 import { Calendar, RangeCalendar } from './calendar'
-import { Description, FieldError, Group, Label } from './field'
-import { FieldButton } from './field'
-import { FieldText } from './field'
+import { Description, FieldButton, FieldError, FieldText, Group, Label } from './field'
 import { PopoverContent } from './popover'
-import { cx } from './utils'
 
-const segmentStyles = tv({
-  base: 'inline rounded-xs p-0.5 whitespace-nowrap caret-transparent forced-color-adjust-none [-webkit-tap-highlight-color:transparent] forced-colors:text-[ButtonText] type-literal:p-0 type-literal:text-muted-foreground group-has-aria-[valuenow]:type-literal:text-foreground',
-  variants: {
-    isPlaceholder: {
-      true: 'text-muted-foreground',
-    },
-    isDisabled: {
-      true: 'cursor-default opacity-50 forced-colors:text-[GrayText]',
-    },
-    isFocused: {
-      true: 'text-accent outline outline-accent forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
-    },
-    isHovered: {
-      true: 'outline outline-accent/50 forced-colors:outline-[Highlight]',
+const segmentStyles = cva(
+  'type-literal:p-0 type-literal:text-muted-foreground group-has-aria-[valuenow]:type-literal:text-foreground inline rounded-xs p-0.5 whitespace-nowrap caret-transparent forced-color-adjust-none [-webkit-tap-highlight-color:transparent] forced-colors:text-[ButtonText]',
+  {
+    variants: {
+      isPlaceholder: {
+        true: 'text-muted-foreground',
+      },
+      isDisabled: {
+        true: 'cursor-default opacity-50 forced-colors:text-[GrayText]',
+      },
+      isFocused: {
+        true: 'text-accent outline outline-accent forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+      },
+      isHovered: {
+        true: 'outline outline-accent/50 forced-colors:outline-[Highlight]',
+      },
     },
   },
-})
+)
 
 function DateInput(props: Omit<DateInputProps, 'children'>) {
   return (
     <AriaDateInput
-      className={cx(
-        props.className,
+      className={cn(
         'h-9 min-w-37.5 cursor-text scrollbar-none overflow-x-auto px-3 text-sm leading-8.5 whitespace-nowrap disabled:cursor-default',
+        props.className,
       )}
       {...props}
     >
@@ -66,17 +69,17 @@ export interface DateFieldProps<T extends DateValue> extends AriaDateFieldProps<
   label?: string
   description?: string
   errorMessage?: string | ((validation: ValidationResult) => string)
-  prefix?: React.ReactNode
-  suffix?: React.ReactNode
+  prefix?: ReactNode
+  suffix?: ReactNode
 }
 
 function DateField<T extends DateValue>({ label, description, errorMessage, ...props }: DateFieldProps<T>) {
   return (
     <AriaDateField
       {...props}
-      className={cx(
+      className={cn(
+        'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
         props.className,
-        'flex flex-col gap-1 not-invalid:has-hover:**:data-[slot=field-group]:border-ring invalid:*:data-[slot=label]:text-destructive',
       )}
     >
       {label && <Label>{label}</Label>}
@@ -95,17 +98,17 @@ export interface TimeFieldProps<T extends TimeValue> extends AriaTimeFieldProps<
   label?: string
   description?: string
   errorMessage?: string | ((validation: ValidationResult) => string)
-  prefix?: React.ReactNode
-  suffix?: React.ReactNode
+  prefix?: ReactNode
+  suffix?: ReactNode
 }
 
 function TimeField<T extends TimeValue>({ label, description, errorMessage, ...props }: TimeFieldProps<T>) {
   return (
     <AriaTimeField
       {...props}
-      className={cx(
+      className={cn(
+        'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
         props.className,
-        'flex flex-col gap-1 not-invalid:has-hover:**:data-[slot=field-group]:border-ring invalid:*:data-[slot=label]:text-destructive',
       )}
     >
       {label && <Label>{label}</Label>}
@@ -124,16 +127,16 @@ export interface DatePickerProps<T extends DateValue> extends AriaDatePickerProp
   label?: string
   description?: string
   errorMessage?: string | ((validation: ValidationResult) => string)
-  prefix?: React.ReactNode
+  prefix?: ReactNode
 }
 
 function DatePicker<T extends DateValue>({ label, description, errorMessage, ...props }: DatePickerProps<T>) {
   return (
     <AriaDatePicker
       {...props}
-      className={cx(
+      className={cn(
+        'group flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
         props.className,
-        'group flex flex-col gap-1 not-invalid:has-hover:**:data-[slot=field-group]:border-ring invalid:*:data-[slot=label]:text-destructive',
       )}
     >
       {label && <Label>{label}</Label>}
@@ -157,16 +160,16 @@ export interface DateRangePickerProps<T extends DateValue> extends AriaDateRange
   label?: string
   description?: string
   errorMessage?: string | ((validation: ValidationResult) => string)
-  prefix?: React.ReactNode
+  prefix?: ReactNode
 }
 
 function DateRangePicker<T extends DateValue>({ label, description, errorMessage, ...props }: DateRangePickerProps<T>) {
   return (
     <AriaDateRangePicker
       {...props}
-      className={cx(
+      className={cn(
+        'group flex max-w-full flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
         props.className,
-        'group flex max-w-full flex-col gap-1 not-invalid:has-hover:**:data-[slot=field-group]:border-ring invalid:*:data-[slot=label]:text-destructive',
       )}
     >
       {label && <Label>{label}</Label>}
@@ -195,4 +198,4 @@ function DateRangePicker<T extends DateValue>({ label, description, errorMessage
   )
 }
 
-export { DateField, TimeField, DatePicker, DateRangePicker }
+export { DateField, DatePicker, DateRangePicker, TimeField }

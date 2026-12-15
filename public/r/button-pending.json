@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "button-pending",
+  "title": "button-pending",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/button/button-pending.tsx",
+      "content": "import { IconDeviceFloppy } from '@tabler/icons-react'\nimport { useState } from 'react'\n\nimport { Button } from '@/components/ui/button'\n\nexport default () => {\n  const [isSaving, setIsSaving] = useState(false)\n  const handleSave = () => {\n    setIsSaving(true)\n    setTimeout(() => {\n      setIsSaving(false)\n    }, 2000)\n  }\n  return (\n    <div className='flex flex-wrap gap-2'>\n      <Button isPending={isSaving} onPress={handleSave}>\n        <IconDeviceFloppy />\n        {isSaving ? 'Saving...' : 'Save'}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

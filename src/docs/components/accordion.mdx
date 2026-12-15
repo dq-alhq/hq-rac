@@ -1,77 +1,43 @@
 ---
-title: Accordion
-description: A vertically stacked set of interactive headings that each reveal a section of content.
-references: ['https://base-ui.com/react/components/accordion']
+title: Accordion (Disclosure Group)
+description: A DisclosureGroup is a grouping of related disclosures, sometimes called an accordion. It supports both single and multiple expanded items.
+references: ['https://react-aria.adobe.com/DisclosureGroup']
 published: true
 ---
 
 <Demo component='accordion/accordion-demo' />
 
 ## Installation
-
 <Install component='accordion' />
-
-## Usage
-
-```tsx showLineNumbers
-import { Accordion } from '@/components/ui/accordion'
-```
-
-```tsx showLineNumbers
-<Accordion defaultValue={['item-1']}>
-    <Accordion.Item value='item-1'>
-        <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
-        <Accordion.Content>Yes. It adheres to the WAI-ARIA design pattern.</Accordion.Content>
-    </Accordion.Item>
-</Accordion>
-```
-
-## Composition
-
-Use the following composition to build an `Accordion`:
-
-```text
-Accordion
-├── Accordion.Item
-│   ├── Accordion.Trigger
-│   └── Accordion.Content
-└── Accordion.Item
-    ├── Accordion.Trigger
-    └── Accordion.Content
-```
 
 ## Examples
 
-### Basic
-
-A basic accordion that shows one item at a time. The first item is open by default.
-
-<Demo component='accordion/accordion-basic' />
-
 ### Multiple
 
-Use the `multiple` prop to allow multiple items to be open at the same time.
+Use `allowMultipleExpanded` to allow multiple items to be open at the same time.
 
 <Demo component='accordion/accordion-multiple' />
 
 ### Disabled
 
-Use the `disabled` prop on `Accordion.Item` to disable individual items.
+Use the `isDisabled` prop on `Accordion` to disable the entire accordion.
 
 <Demo component='accordion/accordion-disabled' />
 
+### Disabled Item
+
+Use the `isDisabled` prop on `Accordion.Item` to disable individual items.
+
+<Demo component='accordion/accordion-disabled-item' />
+
 ### Borders
 
-Add `border` to the `Accordion` and `border-b last:border-b-0` to the `Accordion.Item` to add borders to the items.
+Add `border` to the `Accordion` and `border-b last:border-b-0` to the `AccordionItem` to add borders to the items.
 
-<Demo component='accordion/accordion-borders' />
+<Demo component='accordion/accordion-border' />
 
 ### Card
 
 Wrap the `Accordion` in a `Card` component.
 
-<Demo component='accordion/accordion-card' />
-
-### Controlled
-
-<Demo component='accordion/accordion-controlled' />
+<Demo component='accordion/accordion-in-card' />

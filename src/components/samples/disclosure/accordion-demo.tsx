@@ -1,4 +1,4 @@
-import { Accordion } from '@/components/ui/disclosure-group'
+import { Accordion } from '@/components/ui/accordion'
 
 const items = [
   {

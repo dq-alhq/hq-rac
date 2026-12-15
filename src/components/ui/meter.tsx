@@ -1,9 +1,11 @@
 'use client'
+
 import { IconAlertTriangle } from '@tabler/icons-react'
+import { cn } from 'cn'
+import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 import { Meter as AriaMeter, type MeterProps as AriaMeterProps } from 'react-aria-components/Meter'
 
 import { Label } from './field'
-import { cx } from './utils'
 
 export interface MeterProps extends AriaMeterProps {
   label?: string
@@ -12,7 +14,10 @@ export interface MeterProps extends AriaMeterProps {
 
 export function Meter({ label, showOutput, ...props }: MeterProps) {
   return (
-    <AriaMeter {...props} className={cx(props.className, 'flex w-full flex-col gap-2')}>
+    <AriaMeter
+      {...props}
+      className={composeRenderProps(props.className, (className) => cn('flex w-full flex-col gap-2', className))}
+    >
       {({ percentage, valueText }) => (
         <>
           {(label || showOutput) && (

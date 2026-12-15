@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "badge-colors",
+  "title": "badge-colors",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/badge"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/badge/badge-colors.tsx",
+      "content": "import { IconAlertTriangle, IconCircleCheck, IconInfoCircle } from \"@tabler/icons-react\"\nimport { Badge } from \"@/components/ui/badge\"\n\nexport default function BadgeCustomColors() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <Badge variant=\"success\">\n        <IconCircleCheck />\n        Success\n      </Badge>\n      <Badge variant=\"warning\">\n        <IconAlertTriangle />\n        Warning\n      </Badge>\n      <Badge variant=\"info\">\n        <IconInfoCircle />\n        Info\n      </Badge>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

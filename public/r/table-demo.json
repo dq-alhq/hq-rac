@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-demo",
+  "title": "table-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-demo.tsx",
+      "content": "import { Table } from '@/components/ui/table'\n\nexport default () => {\n  return (\n    <Table aria-label='Files' selectionMode='multiple'>\n      <Table.Header>\n        <Table.Column id='name' isRowHeader>\n          Name\n        </Table.Column>\n        <Table.Column id='type'>Type</Table.Column>\n        <Table.Column id='date'>Date Modified</Table.Column>\n      </Table.Header>\n      <Table.Body>\n        <Table.Row id='games'>\n          <Table.Cell>Games</Table.Cell>\n          <Table.Cell>Folder</Table.Cell>\n          <Table.Cell>6/7/2023</Table.Cell>\n          <Table.Row id='mario'>\n            <Table.Cell>Mario Kart</Table.Cell>\n            <Table.Cell>Game</Table.Cell>\n            <Table.Cell>8/27/1992</Table.Cell>\n          </Table.Row>\n          <Table.Row id='tetris'>\n            <Table.Cell>Tetris</Table.Cell>\n            <Table.Cell>Game</Table.Cell>\n            <Table.Cell>1/27/1988</Table.Cell>\n          </Table.Row>\n          <Table.Row id='pacman'>\n            <Table.Cell>Pac-Man</Table.Cell>\n            <Table.Cell>Game</Table.Cell>\n            <Table.Cell>5/22/1980</Table.Cell>\n          </Table.Row>\n        </Table.Row>\n        <Table.Row id='apps'>\n          <Table.Cell>Applications</Table.Cell>\n          <Table.Cell>Folder</Table.Cell>\n          <Table.Cell>4/7/2025</Table.Cell>\n          <Table.Row id='ps'>\n            <Table.Cell>Photoshop</Table.Cell>\n            <Table.Cell>Application</Table.Cell>\n            <Table.Cell>2/19/1990</Table.Cell>\n          </Table.Row>\n          <Table.Row id='premiere'>\n            <Table.Cell>Premiere</Table.Cell>\n            <Table.Cell>Application</Table.Cell>\n            <Table.Cell>9/24/2003</Table.Cell>\n          </Table.Row>\n          <Table.Row id='lightroom'>\n            <Table.Cell>Lightroom</Table.Cell>\n            <Table.Cell>Application</Table.Cell>\n            <Table.Cell>10/18/2017</Table.Cell>\n          </Table.Row>\n        </Table.Row>\n        <Table.Row id='report'>\n          <Table.Cell>2024 Financial Report</Table.Cell>\n          <Table.Cell>PDF Document</Table.Cell>\n          <Table.Cell>12/30/2024</Table.Cell>\n        </Table.Row>\n        <Table.Row id='job'>\n          <Table.Cell>Job Posting</Table.Cell>\n          <Table.Cell>Text Document</Table.Cell>\n          <Table.Cell>1/18/2025</Table.Cell>\n        </Table.Row>\n      </Table.Body>\n    </Table>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

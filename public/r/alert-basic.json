@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "alert-basic",
+  "title": "alert-basic",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/alert"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/alert/alert-basic.tsx",
+      "content": "import { IconCircleCheck } from '@tabler/icons-react'\n\nimport { Alert } from '@/components/ui/alert'\n\nexport default () => {\n  return (\n    <Alert className='max-w-md'>\n      <IconCircleCheck />\n      <Alert.Title>Account updated successfully</Alert.Title>\n      <Alert.Description>\n        Your profile information has been saved. Changes will be reflected immediately.\n      </Alert.Description>\n    </Alert>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

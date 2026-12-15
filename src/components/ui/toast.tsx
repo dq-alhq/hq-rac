@@ -1,15 +1,17 @@
 'use client'
+
 import { IconAlertCircle, IconAlertTriangle, IconCircleCheck, IconInfoCircle, IconX } from '@tabler/icons-react'
+import { cva, type VariantProps } from 'class-variance-authority'
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Button, Text, type Placement } from 'react-aria-components'
 import {
-  UNSTABLE_ToastRegion as ToastRegion,
+  Button,
+  Text,
   UNSTABLE_Toast as Toast,
-  UNSTABLE_ToastQueue as ToastQueue,
   UNSTABLE_ToastContent as ToastContent,
+  UNSTABLE_ToastQueue as ToastQueue,
+  UNSTABLE_ToastRegion as ToastRegion,
 } from 'react-aria-components/Toast'
 import { flushSync } from 'react-dom'
-import { tv } from 'tailwind-variants'
 
 type Content = {
   type?: 'default' | 'success' | 'error' | 'warning' | 'info'
@@ -101,41 +103,39 @@ const toast = Object.assign(
   },
 )
 
-const toastRegionStyles = tv({
-  base: 'toast-region fixed z-999 grid rounded-lg outline-none [--margin:--spacing(4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:outline-solid',
-  variants: {
-    placement: {
-      bottom: 'right-1/2 bottom-(--margin) translate-x-1/2',
-      'bottom left': 'bottom-(--margin) left-(--margin)',
-      'bottom right': 'right-(--margin) bottom-(--margin)',
-      'bottom start': 'inset-s-(--margin) bottom-(--margin)',
-      'bottom end': 'inset-e-(--margin) bottom-(--margin)',
-      top: 'top-(--margin) right-1/2 translate-x-1/2',
-      'top left': 'top-(--margin) left-(--margin)',
-      'top right': 'top-(--margin) right-(--margin)',
-      'top start': 'inset-s-(--margin) top-(--margin)',
-      'top end': 'inset-e-(--margin) top-(--margin)',
-      left: 'top-1/2 left-(--margin) -translate-y-1/2',
-      'left top': 'top-(--margin) left-(--margin)',
-      'left bottom': 'bottom-(--margin) left-(--margin)',
-      start: 'inset-s-(--margin) top-1/2 -translate-y-1/2',
-      'start top': 'inset-s-(--margin) top-(--margin)',
-      'start bottom': 'inset-s-(--margin) bottom-(--margin)',
-      right: 'top-1/2 right-(--margin) -translate-y-1/2',
-      'right top': 'top-(--margin) right-(--margin)',
-      'right bottom': 'right-(--margin) bottom-(--margin)',
-      end: 'inset-e-(--margin) top-1/2 -translate-y-1/2',
-      'end top': 'inset-e-(--margin) top-(--margin)',
-      'end bottom': 'inset-e-(--margin) bottom-(--margin)',
+const toastRegionStyles = cva(
+  'toast-region fixed z-999 grid rounded-lg outline-none [--margin:--spacing(4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:outline-solid',
+  {
+    variants: {
+      placement: {
+        bottom: 'right-1/2 bottom-(--margin) translate-x-1/2',
+        'bottom left': 'bottom-(--margin) left-(--margin)',
+        'bottom right': 'right-(--margin) bottom-(--margin)',
+        'bottom start': 'inset-s-(--margin) bottom-(--margin)',
+        'bottom end': 'inset-e-(--margin) bottom-(--margin)',
+        top: 'top-(--margin) right-1/2 translate-x-1/2',
+        'top left': 'top-(--margin) left-(--margin)',
+        'top right': 'top-(--margin) right-(--margin)',
+        'top start': 'inset-s-(--margin) top-(--margin)',
+        'top end': 'inset-e-(--margin) top-(--margin)',
+        left: 'top-1/2 left-(--margin) -translate-y-1/2',
+        'left top': 'top-(--margin) left-(--margin)',
+        'left bottom': 'bottom-(--margin) left-(--margin)',
+        start: 'inset-s-(--margin) top-1/2 -translate-y-1/2',
+        'start top': 'inset-s-(--margin) top-(--margin)',
+        'start bottom': 'inset-s-(--margin) bottom-(--margin)',
+        right: 'top-1/2 right-(--margin) -translate-y-1/2',
+        'right top': 'top-(--margin) right-(--margin)',
+        'right bottom': 'right-(--margin) bottom-(--margin)',
+        end: 'inset-e-(--margin) top-1/2 -translate-y-1/2',
+        'end top': 'inset-e-(--margin) top-(--margin)',
+        'end bottom': 'inset-e-(--margin) bottom-(--margin)',
+      },
     },
   },
-  defaultVariants: {
-    placement: 'bottom end',
-  },
-})
+)
 
-const toastStyles = tv({
-  base: 'relative flex w-80 items-center gap-4 rounded-lg border p-4 shadow-lg shadow-sm',
+const toastStyles = cva('relative flex w-80 items-center gap-4 rounded-lg border p-4 shadow-sm', {
   variants: {
     type: {
       default: 'border-border bg-popover text-popover-foreground',
@@ -152,8 +152,8 @@ const toastStyles = tv({
   },
 })
 
-const Toaster = ({ placement = 'bottom end' }: { placement?: Placement }) => {
-  const isTop = placement.includes('top')
+const Toaster = ({ placement = 'bottom end' }: VariantProps<typeof toastRegionStyles>) => {
+  const isTop = placement?.includes('top')
 
   return (
     <>
@@ -218,7 +218,7 @@ type QueuedToast = Parameters<typeof queue.close>[0] extends string ? (typeof qu
 
 const DISMISS_THRESHOLD = 80 // px
 const DISMISS_DURATION = 200 // ms
-const ToastItem = ({ toast, index, isTop }: { toast: QueuedToast; index: number; isTop: boolean }) => {
+const ToastItem = ({ toast, index, isTop }: { toast: QueuedToast; index: number; isTop?: boolean }) => {
   const startX = useRef<number | null>(null)
   const [dragX, setDragX] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -299,7 +299,7 @@ const ToastItem = ({ toast, index, isTop }: { toast: QueuedToast; index: number;
         {toast.content.onAction && (
           <Button
             data-slot='action'
-            className="absolute right-3.5 bottom-3.5 inline-flex gap-1.5 rounded-md border bg-background px-2 py-1 text-xs font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary pressed:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5"
+            className="absolute right-3.5 bottom-3.5 inline-flex gap-1.5 rounded-md border bg-background px-2 py-1 text-xs font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary data-pressed:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5"
             onPress={toast.content.onAction}
           >
             {toast.content.actionLabel ?? 'Action'}
@@ -347,4 +347,4 @@ const ToastItem = ({ toast, index, isTop }: { toast: QueuedToast; index: number;
   )
 }
 
-export { Toaster, toast }
+export { toast, Toaster }

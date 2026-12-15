@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tabs-line",
+  "title": "tabs-line",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/checkbox",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/radio",
+    "http://localhost:3000/r/tabs",
+    "http://localhost:3000/r/text-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tabs/tabs-line.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\nimport { Radio, RadioGroup } from '@/components/ui/radio'\nimport { Tab, TabList, TabPanel, TabPanels, Tabs } from '@/components/ui/tabs'\nimport { TextField } from '@/components/ui/text-field'\n\nexport default () => {\n  return (\n    <Tabs>\n      <TabList variant='line' aria-label='Settings'>\n        <Tab id='general'>General</Tab>\n        <Tab id='appearance'>Appearance</Tab>\n        <Tab id='notifications'>Notifications</Tab>\n        <Tab id='profile'>Profile</Tab>\n      </TabList>\n      <TabPanels>\n        <TabPanel id='general'>\n          <Form className='flex flex-col gap-4'>\n            <TextField label='Homepage' defaultValue='react-aria.adobe.com' />\n            <Checkbox defaultSelected>Show sidebar</Checkbox>\n            <Checkbox>Show status bar</Checkbox>\n          </Form>\n        </TabPanel>\n        <TabPanel id='appearance'>\n          <Form>\n            <RadioGroup label='Theme' defaultValue='auto'>\n              <Radio value='auto'>Auto</Radio>\n              <Radio value='light'>Light</Radio>\n              <Radio value='dark'>Dark</Radio>\n            </RadioGroup>\n            <RadioGroup label='Font size' defaultValue='medium'>\n              <Radio value='small'>Small</Radio>\n              <Radio value='medium'>Medium</Radio>\n              <Radio value='large'>Large</Radio>\n            </RadioGroup>\n          </Form>\n        </TabPanel>\n        <TabPanel id='notifications'>\n          <CheckboxGroup label='Notifications settings' defaultValue={['account', 'dms']}>\n            <Checkbox value='account'>Account activity</Checkbox>\n            <Checkbox value='mentions'>Mentions</Checkbox>\n            <Checkbox value='dms'>Direct message</Checkbox>\n            <Checkbox value='marketing'>Marketing emails</Checkbox>\n          </CheckboxGroup>\n        </TabPanel>\n        <TabPanel id='profile'>\n          <Form>\n            <TextField label='Name' defaultValue='Devon Govett' />\n            <TextField label='Username' defaultValue='@devongovett' />\n            <Button>Update profile</Button>\n          </Form>\n        </TabPanel>\n      </TabPanels>\n    </Tabs>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -14,16 +14,18 @@ published: true
 
 ```tsx showLineNumbers
 import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { IconInfoCircle } from '@tabler/icons-react'
 ```
 
 ```tsx showLineNumbers
 <Alert>
-    <IconInfo />
-    <Alert.Title>Heads up!</Alert.Title>
-    <Alert.Description>You can add components and dependencies to your app using the cli.</Alert.Description>
-    <Alert.Action>
-        <Button variant='outline'>Enable</Button>
-    </Alert.Action>
+  <IconInfoCircle />
+  <Alert.Title>Heads up!</Alert.Title>
+  <Alert.Description>You can add components and dependencies to your app using the cli.</Alert.Description>
+  <Alert.Action>
+    <Button variant='outline'>Enable</Button>
+  </Alert.Action>
 </Alert>
 ```
 
@@ -38,7 +40,6 @@ Alert
 ├── Alert.Description
 └── Alert.Action
 ```
-
 ## Examples
 
 ### Basic
@@ -69,11 +70,11 @@ Use `Alert.Action` to add a button or other action element to the alert.
 
 The `Alert` component displays a callout for user attention.
 
-| Prop      | Type                         | Default     |
-| --------- | ---------------------------- | ----------- |
-| `variant` | `"default" \| "destructive"` | `"default"` |
+| Prop      | Type                                                             | Default     |
+| --------- | ---------------------------------------------------------------- | ----------- |
+| `variant` | `"default" \| "destructive" \| "success" \| "warning" \| "info"` | `"default"` |
 
-### Alert.Title
+### AlertTitle
 
 The `Alert.Title` component displays the title of the alert.
 
@@ -81,7 +82,7 @@ The `Alert.Title` component displays the title of the alert.
 | ----------- | -------- | ------- |
 | `className` | `string` | -       |
 
-### Alert.Description
+### AlertDescription
 
 The `Alert.Description` component displays the description or content of the alert.
 
@@ -89,7 +90,7 @@ The `Alert.Description` component displays the description or content of the ale
 | ----------- | -------- | ------- |
 | `className` | `string` | -       |
 
-### Alert.Action
+### AlertAction
 
 The `Alert.Action` component displays an action element (like a button) positioned absolutely in the top-right corner of the alert.
 

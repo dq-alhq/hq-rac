@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "popover-placement",
+  "title": "popover-placement",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/popover"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/popover/popover-placement.tsx",
+      "content": "'use client'\n\nimport { Button } from '@/components/ui/button'\nimport { Popover } from '@/components/ui/popover'\n\nconst placements = [\n  '',\n  'top start',\n  'top',\n  'top end',\n  '',\n  'start top',\n  '',\n  '',\n  '',\n  'end top',\n  'start',\n  '',\n  '',\n  '',\n  'end',\n  'start bottom',\n  '',\n  '',\n  '',\n  'end bottom',\n  '',\n  'bottom start',\n  'bottom',\n  'bottom end',\n] as const\n\nexport default () => {\n  return (\n    <div className='grid size-fit grid-cols-5 gap-0.5'>\n      {placements.map((placement, index) =>\n        placement ? (\n          <Popover key={index}>\n            <Button size='icon-sm' />\n            <Popover.Content showArrow aria-label={`${placement} popover`} placement={placement}>\n              <Popover.Header>\n                <Popover.Title>{placement}</Popover.Title>\n                <Popover.Description>This is a {placement} popover.</Popover.Description>\n              </Popover.Header>\n            </Popover.Content>\n          </Popover>\n        ) : (\n          <div key={index} />\n        ),\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

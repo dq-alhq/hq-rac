@@ -1,5 +1,7 @@
 'use client'
 
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 import {
   Button,
@@ -15,29 +17,29 @@ import {
   type GridListLoadMoreItemProps,
   GridListLoadMoreItem as AriaGridListLoadMoreItem,
 } from 'react-aria-components/GridList'
-import { tv, twMerge } from 'tailwind-variants'
 
 import { Checkbox } from './checkbox'
-import { focusRing } from './utils'
 
-const gridListStyles = tv({
-  base: 'relative min-h-(--item-width) rounded-lg border bg-background p-2 text-foreground [--item-width:4rem] **:drop-target:min-h-(--item-width) **:drop-target:rounded-lg **:drop-target:bg-accent/20 **:drop-target:dark:bg-accent/30 **:drop-target:forced-colors:bg-[Highlight] **:drop-target:forced-colors:text-[HighlightText]',
-  variants: {
-    hideCheckbox: {
-      true: '**:[[slot=selection]]:hidden',
-    },
-    isDropTarget: {
-      true: 'border-accent bg-accent/20 dark:bg-accent/30 forced-colors:border-[Highlight]',
-    },
-    isEmpty: {
-      true: 'flex items-center justify-center layout-grid:flex',
-    },
-    layout: {
-      stack: 'flex flex-col overflow-y-auto data-empty:items-center',
-      grid: 'grid grid-cols-[repeat(auto-fit,minmax(var(--item-width),1fr))] gap-2 overflow-auto data-empty:place-items-center',
+const gridListStyles = cva(
+  'relative min-h-(--item-width) rounded-lg border bg-background p-2 text-foreground [--item-width:4rem] **:data-drop-target:min-h-(--item-width) **:data-drop-target:rounded-lg **:data-drop-target:bg-accent/20 **:data-drop-target:dark:bg-accent/30 **:data-drop-target:forced-colors:bg-[Highlight] **:data-drop-target:forced-colors:text-[HighlightText]',
+  {
+    variants: {
+      hideCheckbox: {
+        true: '**:[[slot=selection]]:hidden',
+      },
+      isDropTarget: {
+        true: 'border-accent bg-accent/20 dark:bg-accent/30 forced-colors:border-[Highlight]',
+      },
+      isEmpty: {
+        true: 'layout-grid:flex flex items-center justify-center',
+      },
+      layout: {
+        stack: 'flex flex-col overflow-y-auto data-empty:items-center',
+        grid: 'grid grid-cols-[repeat(auto-fit,minmax(var(--item-width),1fr))] gap-2 overflow-auto data-empty:place-items-center',
+      },
     },
   },
-})
+)
 
 function GridList<T>({
   className,
@@ -57,24 +59,25 @@ function GridList<T>({
   )
 }
 
-export const gridItemStyles = tv({
-  extend: focusRing,
-  base: "group relative flex rounded-md text-sm transition duration-100 will-change-transform forced-color-adjust-none select-none **:contain-content [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 **:[img]:aspect-square **:[img]:rounded-lg **:[img]:object-cover **:[span:not([slot=description])]:line-clamp-2",
-  variants: {
-    isSelected: {
-      false: 'dark:hover:bg-accent-40 text-foreground -outline-offset-2 hover:bg-accent/20',
-      true: 'bg-accent/20 -outline-offset-4 hover:bg-accent/30 dark:bg-accent/40 dark:hover:bg-accent/50 forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:outline-[HighlightText]',
-    },
-    isTextOnly: {
-      true: 'flex-row items-center gap-2 px-3 py-2 in-layout-stack:[&:has(+[data-selected])]:rounded-b-none in-layout-stack:[[data-selected]+*]:rounded-t-none',
-      false:
-        'flex-col items-start gap-1 p-2 pressed:scale-[.98] **:[[slot=selection]]:absolute **:[[slot=selection]]:top-2.5 **:[[slot=selection]]:left-2.5 **:[[slot=selection]]:z-10 **:[[slot=selection]]:size-4',
-    },
-    isDisabled: {
-      true: 'opacity-50 forced-colors:text-[GrayText]',
+export const gridItemStyles = cva(
+  "group relative flex rounded-md text-sm transition duration-100 will-change-transform forced-color-adjust-none select-none **:contain-content focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 **:[img]:aspect-square **:[img]:rounded-lg **:[img]:object-cover **:[span:not([slot=description])]:line-clamp-2",
+  {
+    variants: {
+      isSelected: {
+        false: 'dark:hover:bg-accent-40 text-foreground -outline-offset-2 hover:bg-accent/20',
+        true: 'bg-accent/20 -outline-offset-4 hover:bg-accent/30 dark:bg-accent/40 dark:hover:bg-accent/50 forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:outline-[HighlightText]',
+      },
+      isTextOnly: {
+        true: 'flex-row items-center gap-2 px-3 py-2 in-data-layout-stack:[&:has(+[data-selected])]:rounded-b-none in-data-layout-stack:[[data-selected]+*]:rounded-t-none',
+        false:
+          'flex-col items-start gap-1 p-2 data-pressed:scale-[.98] **:[[slot=selection]]:absolute **:[[slot=selection]]:top-2.5 **:[[slot=selection]]:left-2.5 **:[[slot=selection]]:z-10 **:[[slot=selection]]:size-4',
+      },
+      isDisabled: {
+        true: 'opacity-50 forced-colors:text-[GrayText]',
+      },
     },
   },
-})
+)
 
 function GridListItem(props: GridListItemProps) {
   const textValue =
@@ -100,7 +103,7 @@ function GridListItem(props: GridListItemProps) {
         <>
           {values.selectionMode !== 'none' && (
             <Checkbox
-              className='**:[[slot=box]]:backdrop-blur not-selected:**:[[slot=box]]:bg-background/50'
+              className='**:[[slot=box]]:backdrop-blur not-data-selected:**:[[slot=box]]:bg-background/50'
               slot='selection'
             />
           )}
@@ -125,7 +128,7 @@ function GridListHeader(props: GridListHeaderProps) {
   return (
     <AriaGridListHeader
       {...props}
-      className={twMerge(
+      className={cn(
         'z-10 -mx-2 -mt-2 mb-2 border-b bg-background/10 px-4 py-1 text-sm font-semibold text-foreground backdrop-blur-md',
         props.className,
       )}

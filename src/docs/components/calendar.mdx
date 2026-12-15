@@ -1,89 +1,44 @@
 ---
 title: Calendar
 description: A calendar displays one or more date grids and allows users to select a single date.
-references: ['https://daypicker.dev/']
+references: ['https://react-aria.adobe.com/Calendar']
 published: true
+order: 1
 ---
 
 <Demo component='calendar/calendar-demo' />
 
 ## Installation
-
 <Install component='calendar' />
 
 ## Usage
 
 ```tsx showLineNumbers
-import { Calendar } from '@/components/ui/calendar'
+import {
+  getLocalTimeZone,
+  today,
+  type CalendarDate,
+} from "@internationalized/date"
+import { Calendar } from "@/components/ui/calendar"
 ```
 
 ```tsx showLineNumbers
-const [date, setDate] = React.useState<Date | undefined>(new Date())
+const [date, setDate] = React.useState<CalendarDate | null>(
+  today(getLocalTimeZone())
+)
 
-return <Calendar mode='single' selected={date} onSelect={setDate} className='rounded-lg border' />
+return (
+  <Calendar value={date} onChange={setDate} />
+)
 ```
-
-## About
-
-The `Calendar` component is built on top of [React DayPicker](https://daypicker.dev).
-
-## Persian / Hijri / Jalali Calendar
-
-To use the Persian calendar, edit `components/ui/calendar.tsx` and replace `@daypicker/react` with `@daypicker/persian`.
-
-```diff
-- import { DayPicker } from "@daypicker/react"
-+ import { DayPicker } from "@daypicker/persian"
-```
-
-<Demo component='calendar/calendar-hijri' />
 
 ## Examples
-
-### Selected Date (With TimeZone)
-
-The Calendar component accepts a `timeZone` prop to ensure dates are displayed and selected in the user's local timezone.
-
-```tsx showLineNumbers
-export function CalendarWithTimezone() {
-    const [date, setDate] = useState<Date | undefined>(undefined)
-    const [timeZone, setTimeZone] = useState<string | undefined>(undefined)
-
-    useEffect(() => {
-        setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
-    }, [])
-
-    return <Calendar mode='single' selected={date} onSelect={setDate} timeZone={timeZone} />
-}
-```
-
-**Note:** If you notice a selected date offset (for example, selecting the 20th highlights the 19th), make sure the `timeZone` prop is set to the user's local timezone.
-
-**Why client-side?** The timezone is detected using `Intl.DateTimeFormat().resolvedOptions().timeZone` inside a `useEffect` to ensure compatibility with server-side rendering. Detecting the timezone during render would cause hydration mismatches, as the server and client may be in different timezones.
 
 ### Basic
 
 A basic calendar component. We used `className="rounded-lg border"` to style the calendar.
 
 <Demo component='calendar/calendar-basic' />
-
-### Controlled
-
-Use `selected` and `onSelect` to control the selected date.
-
-<Demo component='calendar/calendar-controlled' />
-
-### Range Calendar
-
-Use the `mode="range"` prop to enable range selection.
-
-<Demo component='calendar/calendar-range' />
-
-### Month and Year Selector
-
-Use `captionLayout="dropdown"` to show month and year dropdowns.
-
-<Demo component='calendar/calendar-caption' />
 
 ### Presets
 
@@ -93,22 +48,37 @@ Use `captionLayout="dropdown"` to show month and year dropdowns.
 
 <Demo component='calendar/calendar-time' />
 
-### Booked dates
+### Month and Year Picker
 
+using the `captionLayout` prop, you can change the caption layout to a dropdown for month and year selection.
+
+<Demo component='calendar/calendar-month-year' />
+
+### International Calendar
+
+Wrap the `Calendar` component with a `I18nProvider` from `react-aria-components` to set the locale and time zone. You can also use the `useLocale` hook to get the current locale.
+
+<Demo component='calendar/calendar-international' />
+
+### Booked dates
 <Demo component='calendar/calendar-booked-dates' />
 
 ### Custom Cell Size
 
-<Demo component='calendar/calendar-custom-days' />
-
 You can customize the size of calendar cells using the `--cell-size` CSS variable. You can also make it responsive by using breakpoint-specific values:
+
+<Demo component='calendar/calendar-custom-size' />
+
+### Range Calendar
+
+<Demo component='calendar/range-calendar-basic' />
 
 ```tsx showLineNumbers
 <Calendar
-    mode='single'
-    selected={date}
-    onSelect={setDate}
-    className='rounded-lg border [--cell-size:--spacing(11)] md:[--cell-size:--spacing(12)]'
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  className="rounded-lg border [--cell-size:--spacing(11)] md:[--cell-size:--spacing(12)]"
 />
 ```
 
@@ -116,19 +86,9 @@ Or use fixed values:
 
 ```tsx showLineNumbers
 <Calendar
-    mode='single'
-    selected={date}
-    onSelect={setDate}
-    className='rounded-lg border [--cell-size:2.75rem] md:[--cell-size:3rem]'
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  className="rounded-lg border [--cell-size:2.75rem] md:[--cell-size:3rem]"
 />
 ```
-
-### Week Numbers
-
-Use `showWeekNumber` to show week numbers.
-
-<Demo component='calendar/calendar-week-numbers' />
-
-## API Reference
-
-See the [React DayPicker](https://daypicker.dev/) documentation for more information on the `Calendar` component.

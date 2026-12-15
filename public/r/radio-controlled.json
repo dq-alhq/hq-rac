@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "radio-controlled",
+  "title": "radio-controlled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/radio"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/radio/radio-controlled.tsx",
+      "content": "import { useState } from 'react'\n\nimport { Radio, RadioGroup } from '@/components/ui/radio'\n\nexport default () => {\n  const [selectedValue, setSelectedValue] = useState<string | null>(null)\n  return (\n    <>\n      <RadioGroup label='Shipping options' value={selectedValue} onChange={setSelectedValue}>\n        <Radio value='standard' description='Delivers in 5-7 business days'>\n          Standard Shipping (Free)\n        </Radio>\n        <Radio value='expedited' description='Delivers in 2-3 business days'>\n          Expedited Shipping ($9.99)\n        </Radio>\n        <Radio value='dragon' description='Next-day delivery'>\n          Overnight Shipping ($19.99)\n        </Radio>\n      </RadioGroup>\n      <div className='mt-4'>\n        <p>\n          Selected shipping option: <strong>{selectedValue}</strong>\n        </p>\n      </div>\n    </>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

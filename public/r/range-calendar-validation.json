@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "range-calendar-validation",
+  "title": "range-calendar-validation",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/calendar/range-calendar-validation.tsx",
+      "content": "import { today, getLocalTimeZone } from '@internationalized/date'\nimport { useState } from 'react'\n\nimport { RangeCalendar } from '@/components/ui/calendar'\n\nexport default () => {\n  const now = today(getLocalTimeZone())\n  const [range, setRange] = useState({\n    start: now.add({ days: 6 }),\n    end: now.add({ days: 14 }),\n  })\n  const disabledRanges = [\n    [now, now.add({ days: 5 })],\n    [now.add({ days: 15 }), now.add({ days: 17 })],\n    [now.add({ days: 23 }), now.add({ days: 24 })],\n  ]\n  const isInvalid = range.end.compare(range.start) > 7\n\n  return (\n    <RangeCalendar\n      aria-label='Trip dates'\n      value={range}\n      onChange={setRange}\n      minValue={today(getLocalTimeZone())}\n      isDateUnavailable={(date, anchorDate) =>\n        (anchorDate && Math.abs(date.compare(anchorDate)) > 7) ||\n        disabledRanges.some((interval) => date.compare(interval[0]) >= 0 && date.compare(interval[1]) <= 0)\n      }\n      isInvalid={isInvalid}\n      errorMessage={isInvalid ? 'Maximum stay duration is 1 week' : undefined}\n    />\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

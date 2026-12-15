@@ -1,16 +1,17 @@
 'use client'
+
 import { IconEye, IconEyeClosed } from '@tabler/icons-react'
+import { cn } from 'cn'
 import { useState } from 'react'
+import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 import {
   TextField as AriaTextField,
   TextArea,
   type TextFieldProps as AriaTextFieldProps,
   type ValidationResult,
 } from 'react-aria-components/TextField'
-import { twMerge } from 'tailwind-variants'
 
 import { Description, FieldButton, FieldError, FieldText, Group, Input, Label } from './field'
-import { cx } from './utils'
 
 export interface TextFieldProps<T extends HTMLInputElement | HTMLTextAreaElement> extends AriaTextFieldProps {
   label?: string
@@ -26,9 +27,11 @@ export function TextField({ label, description, errorMessage, ...props }: TextFi
   return (
     <AriaTextField
       {...props}
-      className={cx(
-        props.className,
-        'flex flex-col gap-1 not-invalid:has-hover:**:data-[slot=field-group]:border-ring invalid:*:data-[slot=label]:text-destructive',
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+          className,
+        ),
       )}
     >
       {label && <Label>{label}</Label>}
@@ -54,9 +57,11 @@ export function PasswordField({
     <AriaTextField
       type='password'
       {...props}
-      className={cx(
-        props.className,
-        'flex flex-col gap-1 not-invalid:has-hover:**:data-[slot=field-group]:border-ring invalid:*:data-[slot=label]:text-destructive',
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+          className,
+        ),
       )}
     >
       {label && <Label>{label}</Label>}
@@ -64,14 +69,9 @@ export function PasswordField({
         {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}
         <Input ref={props.inputRef} type={showPassword ? 'text' : 'password'} />
         <FieldButton onPress={() => setShowPassword(!showPassword)}>
-          <IconEye
-            className={twMerge('size-5 transition-transform sm:size-4', showPassword ? 'scale-0' : 'scale-100')}
-          />
+          <IconEye className={cn('size-5 transition-transform sm:size-4', showPassword ? 'scale-0' : 'scale-100')} />
           <IconEyeClosed
-            className={twMerge(
-              'absolute size-5 transition-transform sm:size-4',
-              showPassword ? 'scale-100' : 'scale-0',
-            )}
+            className={cn('absolute size-5 transition-transform sm:size-4', showPassword ? 'scale-100' : 'scale-0')}
           />
         </FieldButton>
       </Group>
@@ -85,9 +85,11 @@ export function TextAreaField({ label, description, errorMessage, ...props }: Te
   return (
     <AriaTextField
       {...props}
-      className={cx(
-        props.className,
-        'flex flex-col gap-1 not-invalid:has-hover:**:data-[slot=field-group]:border-ring invalid:*:data-[slot=label]:text-destructive',
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+          className,
+        ),
       )}
     >
       {label && <Label>{label}</Label>}

@@ -1,7 +1,7 @@
 import { IconChevronDown } from '@tabler/icons-react'
 
 import { Button } from '@/components/ui/button'
-import { Collapsible } from '@/components/ui/disclosure'
+import { Collapsible } from '@/components/ui/collapsible'
 
 export default () => {
   return (

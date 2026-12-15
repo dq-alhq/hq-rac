@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "progress-output",
+  "title": "progress-output",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/progress"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/progress/progress-output.tsx",
+      "content": "import { ProgressBar, ProgressCircle } from '@/components/ui/progress'\n\nexport default () => {\n  return (\n    <div className='flex items-center gap-4'>\n      <ProgressBar label='Progress' value={40} showOutput />\n      <ProgressCircle label='Progress' value={40} showOutput />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

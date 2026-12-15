@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "badge",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/badge.tsx",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority'\n\nconst badgeStyles = cva(\n  'group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!',\n  {\n    variants: {\n      variant: {\n        primary: 'bg-primary text-primary-foreground hover:bg-primary/80',\n        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',\n        destructive:\n          'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40',\n        success:\n          'bg-[oklch(from_var(--primary)_l_0.18_145)] text-primary-foreground hover:bg-[oklch(from_var(--primary)_l_0.18_145)]/80',\n        warning:\n          'bg-[oklch(from_var(--primary)_0.769_0.188_70)] text-primary-foreground hover:bg-[oklch(from_var(--primary)_0.769_0.188_70)]/80 dark:bg-[oklch(from_var(--primary)_0.8_0.2_60)]/70 dark:hover:bg-[oklch(from_var(--primary)_0.8_0.2_60)]/80',\n        info: 'bg-[oklch(from_var(--primary)_0.627_0.20_304)] text-primary-foreground hover:bg-[oklch(from_var(--primary)_0.627_0.20_304)]/80',\n        outline: 'border-border text-foreground hover:bg-muted hover:text-muted-foreground',\n        ghost: 'hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50',\n        link: 'text-primary underline-offset-4 hover:underline',\n      },\n    },\n    defaultVariants: {\n      variant: 'primary',\n    },\n  },\n)\n\nfunction Badge({\n  className,\n  variant = 'primary',\n  render,\n  ...props\n}: React.ComponentProps<'span'> &\n  VariantProps<typeof badgeStyles> & {\n    render?: (props: React.HTMLAttributes<HTMLElement>) => React.ReactNode\n  }) {\n  if (render) {\n    const renderProps = {\n      'data-slot': 'badge',\n      'data-variant': variant,\n      className: badgeStyles({ variant, className }),\n      ...props,\n    }\n    return render(renderProps)\n  }\n  return <span data-slot='badge' data-variant={variant} className={badgeStyles({ variant, className })} {...props} />\n}\n\nexport { Badge, badgeStyles }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

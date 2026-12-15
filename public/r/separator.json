@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "separator",
+  "dependencies": [
+    "class-variance-authority",
+    "react-aria-components"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/separator.tsx",
+      "content": "'use client'\n\nimport { cva } from 'class-variance-authority'\nimport { Separator as AriaSeparator, type SeparatorProps } from 'react-aria-components/Separator'\n\nconst separatorStyles = cva('border-none bg-border forced-colors:bg-[ButtonBorder]', {\n  variants: {\n    orientation: {\n      horizontal: 'h-px w-full',\n      vertical: 'h-full min-h-8 w-px',\n    },\n  },\n  defaultVariants: {\n    orientation: 'horizontal',\n  },\n})\n\nexport function Separator(props: SeparatorProps) {\n  return (\n    <AriaSeparator\n      {...props}\n      className={separatorStyles({ orientation: props.orientation, className: props.className })}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

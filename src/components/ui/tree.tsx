@@ -1,5 +1,9 @@
 'use client'
+
 import { IconChevronRight } from '@tabler/icons-react'
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
+import { composeRenderProps } from 'react-aria-components'
 import {
   Tree as AriaTree,
   TreeItem as AriaTreeItem,
@@ -7,32 +11,20 @@ import {
   Button,
   type TreeItemProps as AriaTreeItemProps,
   type TreeProps,
+  type Selection,
 } from 'react-aria-components/Tree'
-import { tv } from 'tailwind-variants'
 
 import { Checkbox } from './checkbox'
-import { cx, focusRing } from './utils'
-const itemStyles = tv({
-  extend: focusRing,
-  base: 'group relative flex cursor-default gap-3 border-t border-transparent bg-white px-3 py-1 font-sans text-sm text-neutral-900 -outline-offset-2 select-none first:rounded-t-lg first:border-t-0 last:rounded-b-lg dark:border-t-neutral-700 dark:bg-neutral-900 dark:text-neutral-200',
-  variants: {
-    isSelected: {
-      false: 'hover:bg-neutral-100 dark:hover:bg-neutral-800 pressed:bg-neutral-100 dark:pressed:bg-neutral-800',
-      true: 'z-20 border-y-blue-200 bg-blue-100 hover:bg-blue-200 dark:border-y-blue-900 dark:bg-blue-700/30 dark:hover:bg-blue-700/40 pressed:bg-blue-200 dark:pressed:bg-blue-700/40',
-    },
-    isDisabled: {
-      true: 'z-10 text-neutral-300 dark:text-neutral-600 forced-colors:text-[GrayText]',
-    },
-  },
-})
 
-export function Tree<T>({ children, ...props }: TreeProps<T>) {
+function Tree<T>({ children, ...props }: TreeProps<T>) {
   return (
     <AriaTree
       {...props}
-      className={cx(
-        props.className,
-        'relative w-48 max-w-full overflow-auto rounded-lg border border-neutral-200 dark:border-neutral-700',
+      className={composeRenderProps(props.className, (className) =>
+        cn(
+          className,
+          "relative max-w-full overflow-auto rounded-lg border [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        ),
       )}
     >
       {children}
@@ -40,46 +32,55 @@ export function Tree<T>({ children, ...props }: TreeProps<T>) {
   )
 }
 
-const expandButton = tv({
-  extend: focusRing,
-  base: 'flex h-8 w-8 shrink-0 cursor-default items-center justify-center rounded-lg border-0 bg-transparent p-0 text-start [-webkit-tap-highlight-color:transparent]',
-  variants: {
-    isDisabled: {
-      true: 'text-neutral-300 dark:text-neutral-600 forced-colors:text-[GrayText]',
+const itemStyles = cva(
+  'group relative flex cursor-default gap-1 border-t border-transparent px-3 py-1 text-sm text-foreground -outline-offset-2 select-none first:rounded-t-lg first:border-t-0 last:rounded-b-lg focus-visible:ring-2 focus-visible:ring-ring/50',
+  {
+    variants: {
+      isDropTarget: {
+        true: 'z-20 border-y-ring',
+      },
+      isSelected: {
+        false: 'pressed:bg-accent/50 hover:bg-muted',
+        true: 'z-20 border-y-ring bg-accent/20 hover:bg-accent/30 dark:bg-accent/40 dark:hover:bg-accent/50',
+      },
+      isDisabled: {
+        true: 'z-10 opacity-50 forced-colors:text-[GrayText]',
+      },
     },
   },
-})
-
-const chevron = tv({
-  base: 'h-4.5 w-4.5 text-neutral-500 transition-transform duration-200 ease-in-out dark:text-neutral-400',
-  variants: {
-    isExpanded: {
-      true: 'rotate-90 transform',
-    },
-    isDisabled: {
-      true: 'text-neutral-300 dark:text-neutral-600 forced-colors:text-[GrayText]',
-    },
-  },
-})
+)
 
 export interface TreeItemProps extends Partial<AriaTreeItemProps> {
   title: string
 }
 
-export function TreeItem(props: TreeItemProps) {
+function TreeItem(props: TreeItemProps) {
   return (
-    <AriaTreeItem className={itemStyles} textValue={props.title} {...props}>
+    <AriaTreeItem
+      className={composeRenderProps(props.className, (className, renderProps) =>
+        cn(itemStyles({ ...renderProps }), className),
+      )}
+      textValue={props.title}
+      {...props}
+    >
       <AriaTreeItemContent {...props}>
-        {({ selectionMode, selectionBehavior, hasChildItems, isExpanded, isDisabled }) => (
-          <div className={`flex items-center`}>
-            {selectionMode !== 'none' && selectionBehavior === 'toggle' && <Checkbox slot='selection' />}
-            <div className='w-[calc(calc(var(--tree-item-level)-1)*(--spacing(3)))] shrink-0' />
-            {hasChildItems ? (
-              <Button slot='chevron' className={expandButton({ isDisabled })}>
-                <IconChevronRight aria-hidden className={chevron({ isExpanded, isDisabled })} />
+        {({ selectionMode, selectionBehavior, hasChildItems, isExpanded }) => (
+          <div className={`flex items-center gap-1`}>
+            <div className='w-[calc(calc(var(--tree-item-level)-1)*(--spacing(5.5)))] shrink-0' />
+            {selectionMode !== 'none' && selectionBehavior === 'toggle' && (
+              <Checkbox slot='selection' className='mr-0.5' />
+            )}
+            {hasChildItems && (
+              <Button
+                slot='chevron'
+                className='flex shrink-0 cursor-default items-center justify-center rounded-lg border-0 bg-transparent p-0 text-start [-webkit-tap-highlight-color:transparent] disabled:opacity-50'
+              >
+                <IconChevronRight
+                  data-expanded={isExpanded}
+                  aria-hidden
+                  className='text-muted-foreground transition-transform duration-200 ease-in-out data-expanded:rotate-90'
+                />
               </Button>
-            ) : (
-              <div className='h-8 w-8 shrink-0' />
             )}
             {props.title}
           </div>
@@ -89,3 +90,8 @@ export function TreeItem(props: TreeItemProps) {
     </AriaTreeItem>
   )
 }
+
+Tree.Item = TreeItem
+
+export { Tree, TreeItem }
+export type { Selection }

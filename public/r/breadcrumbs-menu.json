@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "breadcrumbs-menu",
+  "title": "breadcrumbs-menu",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/breadcrumbs",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/breadcrumbs/breadcrumbs-menu.tsx",
+      "content": "import { IconAppWindow, IconChartBar, IconDots, IconLayoutSidebar, IconList, IconTable } from '@tabler/icons-react'\n\nimport { Breadcrumbs } from '@/components/ui/breadcrumbs'\nimport { Button } from '@/components/ui/button'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Breadcrumbs>\n      <Breadcrumbs.Item href='#'>Home</Breadcrumbs.Item>\n      <Breadcrumbs.Item>\n        <Menu>\n          <Button aria-label='Show hidden breadcrumbs' variant='ghost' size='icon-sm'>\n            <IconDots />\n          </Button>\n          <Menu.Content>\n            <Menu.Item href='/docs/components/layouts/sidebar'>\n              <IconLayoutSidebar />\n              Sidebar\n            </Menu.Item>\n            <Menu.Item href='/docs/components/overlays/dialog'>\n              <IconAppWindow />\n              Dialog\n            </Menu.Item>\n            <Menu.Item href='/docs/components/collections/menu'>\n              <IconList />\n              Menu\n            </Menu.Item>\n            <Menu.Item href='/docs/components/charts/setting-up'>\n              <IconChartBar /> Charts\n            </Menu.Item>\n            <Menu.Item href='/docs/components/collections/table'>\n              <IconTable />\n              Table\n            </Menu.Item>\n          </Menu.Content>\n        </Menu>\n      </Breadcrumbs.Item>\n      <Breadcrumbs.Item>Breadcrumbs</Breadcrumbs.Item>\n    </Breadcrumbs>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

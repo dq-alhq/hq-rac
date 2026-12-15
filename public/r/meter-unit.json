@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "meter-unit",
+  "title": "meter-unit",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/meter"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/meter/meter-unit.tsx",
+      "content": "import { Meter } from '@/components/ui/meter'\n\nexport default () => {\n  return <Meter minValue={200} maxValue={500} value={250} formatOptions={{ unit: 'megabyte', style: 'unit' }} />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

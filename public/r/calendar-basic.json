@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "calendar-basic",
+  "title": "calendar-basic",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/calendar/calendar-basic.tsx",
+      "content": "'use client'\n\nimport { Calendar } from '@/components/ui/calendar'\n\nexport default () => {\n  return <Calendar className='rounded-lg border' />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

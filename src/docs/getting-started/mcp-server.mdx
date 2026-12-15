@@ -12,7 +12,7 @@ To use the HQ UI registry, add the following entry to your `components.json`:
 ```json title="components.json"
 {
   "registries": {
-    "@hq": "https://hq-racui.vercel.app/r/{name}"
+    "@hq": "https://hq-rac.vercel.app/r/{name}"
   }
 }
 ```
@@ -21,13 +21,11 @@ To use the HQ UI registry, add the following entry to your `components.json`:
 
 Choose your client and run one of the following commands:
 
-<McpTabs />
-
 ## Skills
 
-Skills give AI assistants like Claude Code project-aware context about hq-racui. When installed, your AI assistant knows how to find, install, compose, and customize components using the correct APIs and patterns for your project.
+Skills give AI assistants like Claude Code project-aware context about hq-rac. When installed, your AI assistant knows how to find, install, compose, and customize components using the correct APIs and patterns for your project.
 
-<CLI command='execute' items='skills add https://github.com/dq-alhq/hq-racui --skill hq-racui' />
+<CLI command='execute' items='skills add https://github.com/dq-alhq/hq-rac --skill hq-rac' />
 
 ### Structure
 
@@ -35,11 +33,11 @@ Skills give AI assistants like Claude Code project-aware context about hq-racui.
 hq-ui/
 ├── SKILL.md # Main skill definition
 └── rules/
-├── styling.md # Semantic colors, cn, size-* shorthand, intent prop
-├── icons.md # Tabler Icons rules, components that control icon sizing
-├── forms.md # Fieldset, FieldLegend, TextField, FieldError, FieldDescription patterns
-├── components.md # HTML → HQ UI component mapping
-└── cli.md # Search & install missing components from the registry
+    ├── styling.md # Semantic colors, cn, size-* shorthand, intent prop
+    ├── icons.md # Tabler Icons rules, components that control icon sizing
+    ├── forms.md # Fieldset, FieldLegend, TextField, FieldError, FieldDescription patterns
+    ├── components.md # HTML → HQ UI component mapping
+    └── cli.md # Search & install missing components from the registry
 ```
 
 ## Markdown files

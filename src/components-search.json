@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "section": "Getting Started",
+    "children": [
+      {
+        "slug": "getting-started/introduction",
+        "title": "Introduction",
+        "description": "A modern, customizable component library built with React Aria Components and Tailwind CSS.",
+        "order": 1
+      },
+      {
+        "slug": "getting-started/installation",
+        "title": "Installation",
+        "description": "Set up HQ UI in your React project and start building.",
+        "order": 2
+      },
+      {
+        "slug": "getting-started/mcp-server",
+        "title": "MCP Server",
+        "description": "Use the shadcn MCP server to browse, search, and install components from registries.",
+        "order": 3
+      },
+      {
+        "slug": "/llms.txt",
+        "title": "llms.txt",
+        "description": "LLMs for HQ Base UI are generated from the documentation and can be used to answer questions about the framework.",
+        "order": 4
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "section": "Components",
+    "children": [
+      {
+        "slug": "components/accordion",
+        "title": "Accordion (Disclosure Group)",
+        "description": "A DisclosureGroup is a grouping of related disclosures, sometimes called an accordion. It supports both single and multiple expanded items.",
+        "order": 0
+      },
+      {
+        "slug": "components/alert",
+        "title": "Alert",
+        "description": "The Alert component can be used to provide information or messages, but also highlighted information complementing the normal flow of paragraphs and headers on a page.",
+        "order": 0
+      },
+      {
+        "slug": "components/avatar",
+        "title": "Avatar",
+        "description": "The Avatar component is used to represent a user, and displays the profile picture, initials or fallback icon.",
+        "order": 0
+      },
+      {
+        "slug": "components/badge",
+        "title": "Badge",
+        "description": "A Chip is a small block of essential information that represent an input, attribute, or action.",
+        "order": 0
+      },
+      {
+        "slug": "components/breadcrumbs",
+        "title": "Breadcrumbs",
+        "description": "Breadcrumbs display a hierarchy of links to the current page or resource in an application.",
+        "order": 0
+      },
+      {
+        "slug": "components/button",
+        "title": "Button",
+        "description": "A button allows a user to perform an action, with mouse, touch, and keyboard interactions.",
+        "order": 0
+      },
+      {
+        "slug": "components/calendar",
+        "title": "Calendar",
+        "description": "A calendar displays one or more date grids and allows users to select a single date.",
+        "order": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "section": "Utils",
+    "children": [
+      {
+        "slug": "utils/scroll-fade",
+        "title": "scroll-fade",
+        "description": "Utilities for adding a fade effect to the edges of a scroll container.",
+        "order": 0
+      },
+      {
+        "slug": "utils/shimmer",
+        "title": "shimmer",
+        "description": "Utilities for adding a shimmer effect to text elements.",
+        "order": 0
+      }
+    ]
+  }
+]

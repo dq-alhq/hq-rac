@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "grid-list-async",
+  "title": "grid-list-async",
+  "dependencies": [
+    "@tabler/icons-react",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/grid-list"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/grid-list/grid-list-async.tsx",
+      "content": "import { IconLoader2 } from '@tabler/icons-react'\nimport { GridListLoadMoreItem, Text } from 'react-aria-components'\nimport { Collection } from 'react-aria-components/Collection'\nimport { useAsyncList } from 'react-aria-components/useAsyncList'\n\nimport { Description } from '@/components/ui/field'\nimport { GridList } from '@/components/ui/grid-list'\n\ntype Item = {\n  id: string\n  description?: string\n  alt_description?: string\n  urls: { regular: string }\n  width: number\n  height: number\n  user: { name: string }\n}\n\nexport default () => {\n  const list = useAsyncList<Item, number | null>({\n    async load({ signal, cursor, items }) {\n      const page = cursor || 1\n      const res = await fetch(\n        `https://api.unsplash.com/topics/nature/photos?page=${page}&per_page=30&client_id=AJuU-FPh11hn7RuumUllp4ppT8kgiLS7LtOHp_sp4nc`,\n        { signal },\n      )\n      let nextItems: Item[] = await res.json()\n      // Filter duplicates which might be returned by the API.\n      const existingKeys = new Set(items.map((i) => i.id))\n      nextItems = nextItems.filter((i) => !existingKeys.has(i.id) && (i.description || i.alt_description))\n      return { items: nextItems, cursor: nextItems.length ? page + 1 : null }\n    },\n  })\n\n  return (\n    <GridList\n      aria-label='Nature photos'\n      className='h-150 w-full'\n      layout='grid'\n      selectionMode='multiple'\n      renderEmptyState={() => <IconLoader2 className='animate-spin' aria-label='Loading...' />}\n    >\n      <Collection items={list.items}>\n        {(item) => (\n          <GridList.Item textValue={item.description || item.alt_description}>\n            <img\n              src={item.urls.regular}\n              alt={item.description || item.alt_description}\n              width={item.width}\n              height={item.height}\n            />\n            <Text>{item.description || item.alt_description}</Text>\n            <Description>By {item.user.name}</Description>\n          </GridList.Item>\n        )}\n      </Collection>\n      <GridListLoadMoreItem onLoadMore={list.loadMore} isLoading={list.loadingState === 'loadingMore'} />\n    </GridList>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

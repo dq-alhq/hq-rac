@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "title": "number-field",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/number-field.tsx",
+      "content": "'use client'\n\nimport type { ReactNode } from 'react'\n\nimport { IconChevronDown, IconChevronUp } from '@tabler/icons-react'\nimport { cn } from 'cn'\nimport { composeRenderProps } from 'react-aria-components/composeRenderProps'\nimport {\n  NumberField as AriaNumberField,\n  type NumberFieldProps as AriaNumberFieldProps,\n  Button,\n  type ButtonProps,\n  type ValidationResult,\n} from 'react-aria-components/NumberField'\n\nimport { Description, FieldError, FieldText, Group, Input, Label } from './field'\n\nexport interface NumberFieldProps extends AriaNumberFieldProps {\n  label?: string\n  description?: string\n  errorMessage?: string | ((validation: ValidationResult) => string)\n  placeholder?: string\n  prefix?: ReactNode\n}\n\nexport function NumberField({ label, description, errorMessage, placeholder, ...props }: NumberFieldProps) {\n  return (\n    <AriaNumberField\n      {...props}\n      className={composeRenderProps(props.className, (className) =>\n        cn(\n          'group flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',\n          className,\n        ),\n      )}\n    >\n      {label && <Label>{label}</Label>}\n      <Group>\n        <>\n          {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}\n          <Input placeholder={placeholder} />\n          <div className='flex h-full flex-col border-s'>\n            <StepperButton slot='increment'>\n              <IconChevronUp aria-hidden />\n            </StepperButton>\n            <div className='h-px w-full bg-border' />\n            <StepperButton slot='decrement'>\n              <IconChevronDown aria-hidden />\n            </StepperButton>\n          </div>\n        </>\n      </Group>\n      {description && <Description>{description}</Description>}\n      <FieldError>{errorMessage}</FieldError>\n    </AriaNumberField>\n  )\n}\n\nfunction StepperButton(props: ButtonProps) {\n  return (\n    <Button\n      {...props}\n      className='box-border w-6 flex-1 cursor-default border-0 bg-transparent py-0 pl-1 text-muted-foreground [-webkit-tap-highlight-color:transparent] group-disabled:opacity-50 hover:bg-muted data-pressed:bg-muted forced-colors:group-disabled:text-[GrayText] [&>svg]:size-3.5'\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

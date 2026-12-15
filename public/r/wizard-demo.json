@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "wizard-demo",
+  "title": "wizard-demo",
+  "dependencies": [
+    "react-aria-components",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/description-list",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/text-field",
+    "http://localhost:3000/r/wizard"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/wizard/wizard-demo.tsx",
+      "content": "import type { Key } from 'react-aria-components'\n\nimport { IconMail } from '@tabler/icons-react'\nimport { useState } from 'react'\n\nimport { Button } from '@/components/ui/button'\nimport { DL } from '@/components/ui/description-list'\nimport { Form } from '@/components/ui/field'\nimport { TextField } from '@/components/ui/text-field'\nimport { Wizard } from '@/components/ui/wizard'\n\nexport default () => {\n  const [step, setStep] = useState<Key>('details')\n  const [name, setName] = useState('')\n  const [email, setEmail] = useState('')\n\n  const [focusTarget, setFocusTarget] = useState<'content' | 'back' | null>(null)\n\n  function advanceToStep(key: Key) {\n    setStep(key)\n    setFocusTarget('content')\n  }\n\n  return (\n    <Wizard\n      selectedKey={step}\n      onSelectionChange={(key) => {\n        setStep(key)\n        setFocusTarget(null)\n      }}\n    >\n      <Wizard.StepList aria-label='Create project'>\n        <Wizard.Step id='details'>Details</Wizard.Step>\n        <Wizard.Step id='members'>Members</Wizard.Step>\n        <Wizard.Step id='review'>Review</Wizard.Step>\n      </Wizard.StepList>\n      <Wizard.Panels>\n        <Wizard.Panel id='details'>\n          <Form\n            action={(formData) => {\n              setName(formData.get('name') as string)\n              advanceToStep('members')\n            }}\n          >\n            <TextField name='name' label='Name' isRequired defaultValue={name} />\n            <div className='flex justify-between'>\n              <Button slot='previous' type='button' variant='outline'>\n                Back\n              </Button>\n              <Button type='submit'>Next</Button>\n            </div>\n          </Form>\n        </Wizard.Panel>\n        <Wizard.Panel id='members'>\n          <Form\n            action={(formData) => {\n              setEmail(formData.get('email') as string)\n              advanceToStep('review')\n            }}\n          >\n            <TextField\n              name='email'\n              label='Email'\n              description='Invite someone to work on the project with you.'\n              isRequired\n              prefix={<IconMail />}\n              type='email'\n              defaultValue={email}\n              autoFocus={focusTarget === 'content'}\n            />\n            <div className='flex justify-between'>\n              <Button slot='previous' type='button' variant='outline' autoFocus={focusTarget === 'back'}>\n                Back\n              </Button>\n              <Button type='submit'>Next</Button>\n            </div>\n          </Form>\n        </Wizard.Panel>\n        <Wizard.Panel id='review'>\n          <Form action={() => alert(`Created ${name}!\\nEmail: ${email}`)}>\n            <DL>\n              <DL.Item term='Name' details={name || 'None'} />\n              <DL.Item term='Email' details={email || 'None'} />\n            </DL>\n            <div className='flex justify-between'>\n              <Button slot='previous' type='button' variant='secondary' onPress={() => setFocusTarget('back')}>\n                Back\n              </Button>\n              <Button type='submit' autoFocus={focusTarget === 'content'}>\n                Create project\n              </Button>\n            </div>\n          </Form>\n        </Wizard.Panel>\n      </Wizard.Panels>\n    </Wizard>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

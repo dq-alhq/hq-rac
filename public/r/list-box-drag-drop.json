@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "list-box-drag-drop",
+  "title": "list-box-drag-drop",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/list-box"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/list-box/list-box-drag-drop.tsx",
+      "content": "import { useDragAndDrop } from 'react-aria-components/useDragAndDrop'\nimport { useListData } from 'react-aria-components/useListData'\n\nimport { ListBox } from '@/components/ui/list-box'\n\nexport default () => {\n  const list = useListData({\n    initialItems: [\n      { id: '1', name: 'Nirvana' },\n      { id: '2', name: 'Radiohead' },\n      { id: '3', name: 'Foo Fighters' },\n      { id: '4', name: 'Arctic Monkeys' },\n      { id: '5', name: 'The Strokes' },\n    ],\n  })\n\n  const { dragAndDropHooks } = useDragAndDrop({\n    getItems: (keys) =>\n      [...keys].map((key) => ({\n        'text/plain': list.getItem(key)?.name ?? '',\n      })),\n    onReorder(e) {\n      if (e.target.dropPosition === 'before') {\n        list.moveBefore(e.target.key, e.keys)\n      } else if (e.target.dropPosition === 'after') {\n        list.moveAfter(e.target.key, e.keys)\n      }\n    },\n  })\n  return (\n    <ListBox\n      aria-label='Reorderable list'\n      selectionMode='multiple'\n      items={list.items}\n      dragAndDropHooks={dragAndDropHooks}\n    >\n      {(item) => <ListBox.Item>{item.name}</ListBox.Item>}\n    </ListBox>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

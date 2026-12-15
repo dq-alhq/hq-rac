@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-with-icon",
+  "title": "menu-with-icon",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-with-icon.tsx",
+      "content": "import { IconDots, IconDuplicate, IconEdit, IconFolderOpen, IconTrash } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu>\n      <Button aria-label='Actions' variant='secondary'>\n        <IconDots />\n      </Button>\n      <Menu.Content>\n        <Menu.Item onAction={() => alert('open')}>\n          <IconFolderOpen />\n          Open\n        </Menu.Item>\n        <Menu.Item onAction={() => alert('rename')}>\n          <IconEdit />\n          Rename\n        </Menu.Item>\n        <Menu.Item onAction={() => alert('duplicate')}>\n          <IconDuplicate />\n          Duplicate\n        </Menu.Item>\n        <Menu.Item onAction={() => alert('delete')}>\n          <IconTrash />\n          Delete\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

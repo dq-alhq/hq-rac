@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "checkbox-group-controlled",
+  "title": "checkbox-group-controlled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/checkbox"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/checkbox/checkbox-group-controlled.tsx",
+      "content": "import { useState } from 'react'\n\nimport { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'\n\nexport default () => {\n  const [checked, setChecked] = useState<string[]>([])\n  return (\n    <>\n      <CheckboxGroup value={checked} onChange={setChecked} label='Email Notification Preferences'>\n        <Checkbox value='product' description='Get notified about new features and improvements'>\n          Product Updates\n        </Checkbox>\n        <Checkbox value='security' description='Important notifications about your account safety'>\n          Security Alerts\n        </Checkbox>\n        <Checkbox value='marketing' description='Receive promotions, offers, and newsletters'>\n          Marketing Emails\n        </Checkbox>\n      </CheckboxGroup>\n      <div className='mt-4'>\n        <p>\n          Selected options: <strong>{checked.join(', ')}</strong>\n        </p>\n      </div>\n    </>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "radio-horizontal",
+  "title": "radio-horizontal",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/radio"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/radio/radio-horizontal.tsx",
+      "content": "import { Radio, RadioGroup } from '@/components/ui/radio'\n\nexport default () => {\n  return (\n    <RadioGroup label='Favorite pet' name='pet' orientation='horizontal'>\n      <Radio value='dog'>Dog</Radio>\n      <Radio value='cat'>Cat</Radio>\n      <Radio value='dragon'>Dragon</Radio>\n    </RadioGroup>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "calendar-month-year",
+  "title": "calendar-month-year",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/calendar/calendar-month-year.tsx",
+      "content": "import { Calendar } from '@/components/ui/calendar'\n\nexport default () => {\n  return <Calendar captionLayout='dropdown' />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

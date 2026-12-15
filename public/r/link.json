@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "title": "link",
+  "dependencies": [
+    "cn",
+    "react-aria-components"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/link.tsx",
+      "content": "'use client'\n\nimport { cn } from 'cn'\nimport { composeRenderProps } from 'react-aria-components/composeRenderProps'\nimport { Link as AriaLink, type LinkProps } from 'react-aria-components/Link'\n\nexport function Link(props: LinkProps) {\n  return (\n    <AriaLink\n      {...props}\n      className={composeRenderProps(props.className, (className) =>\n        cn(\n          'cursor-pointer rounded-xs [-webkit-tap-highlight-color:transparent] disabled:cursor-default forced-colors:disabled:text-[GrayText]',\n          className,\n        ),\n      )}\n    />\n  )\n}\n\nexport type { LinkProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

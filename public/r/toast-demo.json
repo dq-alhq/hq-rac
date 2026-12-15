@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toast-demo",
+  "title": "toast-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/toast"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toast/toast-demo.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { toast } from '@/components/ui/toast'\n\nexport default () => {\n  return (\n    <div className='flex flex-wrap gap-2'>\n      <Button variant='outline' onPress={() => toast('Default Toast')}>\n        Default\n      </Button>\n      <Button\n        variant='success'\n        onPress={() =>\n          toast.success('Success Toast', {\n            description: 'This is a success toast message.',\n          })\n        }\n      >\n        Success\n      </Button>\n      <Button\n        variant='destructive'\n        onPress={() =>\n          toast.error('Error Toast', {\n            description: 'This is an error toast message.',\n          })\n        }\n      >\n        Error\n      </Button>\n      <Button\n        variant='warning'\n        onPress={() =>\n          toast.warning('Warning Toast', {\n            description: 'This is a warning toast message.',\n          })\n        }\n      >\n        Warning\n      </Button>\n      <Button\n        variant='info'\n        onPress={() =>\n          toast.info('Info Toast', {\n            description: 'This is an info toast message.',\n          })\n        }\n      >\n        Info\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

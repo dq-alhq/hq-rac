@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "checkbox-forms",
+  "title": "checkbox-forms",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/checkbox",
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/checkbox/checkbox-forms.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form>\n      <Checkbox\n        name='terms'\n        value='agree'\n        isRequired\n        description='By clicking this checkbox, you agree to the terms and conditions.'\n      >\n        Accept terms and conditions\n      </Checkbox>\n      <Button type='submit'>Submit</Button>\n    </Form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

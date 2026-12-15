@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-expandable-row",
+  "title": "table-expandable-row",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-expandable-row.tsx",
+      "content": "import { useState } from 'react'\nimport { Collection, type Key } from 'react-aria-components/Collection'\n\nimport { Table } from '@/components/ui/table'\n\nconst rows = [\n  {\n    id: '1',\n    title: 'Documents',\n    type: 'Directory',\n    date: '10/20/2025',\n    children: [\n      {\n        id: '2',\n        title: 'Project',\n        type: 'Directory',\n        date: '8/2/2025',\n        children: [\n          { id: '3', title: 'Weekly Report', type: 'File', date: '7/10/2025', children: [] },\n          { id: '4', title: 'Budget', type: 'File', date: '8/20/2025', children: [] },\n        ],\n      },\n    ],\n  },\n  {\n    id: '5',\n    title: 'Photos',\n    type: 'Directory',\n    date: '2/3/2026',\n    children: [\n      { id: '6', title: 'Image 1', type: 'File', date: '1/23/2026', children: [] },\n      { id: '7', title: 'Image 2', type: 'File', date: '2/3/2026', children: [] },\n    ],\n  },\n]\n\nexport default () => {\n  const [expandedKeys, setExpandedKeys] = useState(new Set<Key>(['1']))\n\n  return (\n    <Table aria-label='Files' treeColumn='name' expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>\n      <Table.Header>\n        <Table.Column id='name' isRowHeader>\n          Name\n        </Table.Column>\n        <Table.Column id='type'>Type</Table.Column>\n        <Table.Column id='date'>Date Modified</Table.Column>\n      </Table.Header>\n      <Table.Body items={rows}>\n        {function renderItem(item) {\n          return (\n            <Table.Row id={item.id}>\n              <Table.Cell>{item.title}</Table.Cell>\n              <Table.Cell>{item.type}</Table.Cell>\n              <Table.Cell>{item.date}</Table.Cell>\n              {/* recursively render children */}\n              <Collection items={item.children}>{renderItem}</Collection>\n            </Table.Row>\n          )\n        }}\n      </Table.Body>\n    </Table>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

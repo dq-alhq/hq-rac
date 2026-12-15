@@ -2,13 +2,9 @@ import { defineCollection, defineConfig } from '@content-collections/core'
 import { compileMDX } from '@content-collections/mdx'
 import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeSlug from 'rehype-slug'
+import rehypeStringify from 'rehype-stringify'
 import remarkGfm from 'remark-gfm'
 import { z } from 'zod'
-
-const rehypePrettyCodeOptions = {
-  keepBackground: true,
-  theme: { light: 'github-light', dark: 'github-dark' },
-}
 
 const docs = defineCollection({
   name: 'docs',
@@ -26,7 +22,14 @@ const docs = defineCollection({
   transform: async (doc, ctx) => {
     const html = await compileMDX(ctx, doc, {
       remarkPlugins: [remarkGfm],
-      rehypePlugins: [[rehypePrettyCode, rehypePrettyCodeOptions], rehypeSlug],
+      rehypePlugins: [
+        rehypeSlug,
+        [
+          rehypePrettyCode,
+          { theme: { light: 'catppuccin-latte', dark: 'catppuccin-macchiato' }, keepBackground: false },
+        ],
+        rehypeStringify,
+      ],
     })
     return {
       ...doc,

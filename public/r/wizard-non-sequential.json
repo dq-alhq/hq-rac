@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "wizard-non-sequential",
+  "title": "wizard-non-sequential",
+  "dependencies": [
+    "@tabler/icons-react",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/description-list",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/text-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/wizard/wizard-non-sequential.tsx",
+      "content": "import { IconMail } from '@tabler/icons-react'\nimport { useState } from 'react'\nimport { Wizard, WizardPanel, WizardPanels, WizardStep, WizardStepList, type Key } from 'react-aria-components/Wizard'\n\nimport { Button } from '@/components/ui/button'\nimport { DL } from '@/components/ui/description-list'\nimport { isValid } from '@/components/ui/field'\nimport { TextField } from '@/components/ui/text-field'\n\nexport default () => {\n  const [step, setStep] = useState<Key>('details')\n  const [name, setName] = useState('')\n  const [email, setEmail] = useState('')\n  // Only focus the field when Save advances to the next step.\n  const [focusField, setFocusField] = useState(false)\n\n  // Each step is completed once its field is valid, in any order.\n  const completedKeys: Key[] = []\n  if (isValid('name', name)) {\n    completedKeys.push('details')\n  }\n  if (isValid('email', email)) {\n    completedKeys.push('members')\n  }\n\n  return (\n    <Wizard\n      selectedKey={step}\n      onSelectionChange={(key) => {\n        setStep(key)\n        setFocusField(false)\n      }}\n      allowsSelectingIncompleteSteps\n      completedKeys={completedKeys}\n    >\n      <WizardStepList aria-label='Create project'>\n        <WizardStep id='details'>Details</WizardStep>\n        <WizardStep id='members'>Members</WizardStep>\n        <WizardStep id='review'>Review</WizardStep>\n      </WizardStepList>\n      <WizardPanels>\n        <WizardPanel id='details'>\n          <TextField name='name' label='Name' isRequired value={name} onChange={setName} autoFocus={focusField} />\n        </WizardPanel>\n        <WizardPanel id='members'>\n          <TextField\n            name='email'\n            label='Email'\n            description='Invite someone to work on the project with you.'\n            isRequired\n            prefix={<IconMail />}\n            type='email'\n            value={email}\n            onChange={setEmail}\n            autoFocus={focusField}\n          />\n        </WizardPanel>\n        <WizardPanel id='review'>\n          <DL>\n            <DL.Item term='Name' details={name || 'None'} />\n            <DL.Item term='Email' details={email || 'None'} />\n          </DL>\n        </WizardPanel>\n      </WizardPanels>\n      <div className='flex justify-between'>\n        <Button slot='previous' variant='outline'>\n          Back\n        </Button>\n        {step === 'review' ? (\n          <Button isDisabled={completedKeys.length < 2} onPress={() => alert(`Created ${name}!\\nEmail: ${email}`)}>\n            Create project\n          </Button>\n        ) : (\n          <Button slot='next' onPress={() => setFocusField(true)}>\n            Next\n          </Button>\n        )}\n      </div>\n    </Wizard>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

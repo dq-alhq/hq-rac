@@ -1,7 +1,9 @@
 'use client'
 
 import { IconAlertCircle, IconInfoCircle, IconX } from '@tabler/icons-react'
+import { cn } from 'cn'
 import { type ComponentProps, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { composeRenderProps } from 'react-aria-components'
 import {
   Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
@@ -11,10 +13,8 @@ import {
 import { Heading } from 'react-aria-components/Dialog'
 import { ModalOverlay, type ModalOverlayProps, Modal } from 'react-aria-components/Modal'
 import { chain } from 'react-aria/chain'
-import { twMerge } from 'tailwind-variants'
 
 import { Button } from './button'
-import { cx } from './utils'
 
 const Dialog = ({ ...props }: DialogTriggerProps) => <AriaDialogTrigger data-slot='dialog-trigger' {...props} />
 
@@ -35,15 +35,17 @@ const DialogContent = ({
   <ModalOverlay
     isDismissable={isDismissable}
     {...props}
-    className={twMerge(
-      'fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs entering:animate-in entering:fade-in-0 exiting:animate-out exiting:fade-out-0',
+    className={cn(
+      'fixed inset-0 isolate z-50 bg-black/10 duration-100 data-entering:animate-in data-entering:fade-in-0 data-exiting:animate-out data-exiting:fade-out-0 supports-backdrop-filter:backdrop-blur-xs',
       overlayClassName,
     )}
   >
     <Modal
-      className={cx(
-        className,
-        'fixed top-1/2 left-1/2 grid max-h-[calc(var(--visual-viewport-height)*0.9)] w-full max-w-[min(90vw,450px)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-popover bg-clip-padding p-4 text-left align-middle text-popover-foreground forced-colors:bg-[Canvas] entering:animate-in entering:duration-100 entering:zoom-in-95 exiting:animate-out exiting:duration-100 exiting:zoom-out-95',
+      className={composeRenderProps(className, (className) =>
+        cn(
+          'fixed top-1/2 left-1/2 grid max-h-[calc(var(--visual-viewport-height)*0.9)] w-full max-w-[min(90vw,450px)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-popover bg-clip-padding p-4 text-left align-middle text-popover-foreground data-entering:animate-in data-entering:duration-100 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:duration-100 data-exiting:zoom-out-95 forced-colors:bg-[Canvas]',
+          className,
+        ),
       )}
       data-slot='dialog-content'
     >
@@ -60,47 +62,24 @@ const DialogContent = ({
   </ModalOverlay>
 )
 
-interface AlertDialogProps extends Omit<DialogProps, 'children'> {
-  title: string
-  children: ReactNode
-  variant?: 'info' | 'destructive'
-  actionLabel: string
-  cancelLabel?: string
-  onAction?: () => void
-}
-
 const DialogHeader = ({ className, ...props }: ComponentProps<'div'>) => (
-  <div className={twMerge('flex flex-col gap-2', className)} data-slot='dialog-header' {...props} />
+  <div className={cn('flex flex-col gap-2', className)} data-slot='dialog-header' {...props} />
 )
 
-const DialogFooter = ({
-  className,
-  showCloseButton = false,
-  children,
-  ...props
-}: ComponentProps<'div'> & {
-  showCloseButton?: boolean
-}) => (
+const DialogFooter = ({ className, ...props }: ComponentProps<'div'>) => (
   <div
-    className={twMerge(
+    className={cn(
       '-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end',
       className,
     )}
     data-slot='dialog-footer'
     {...props}
-  >
-    {children}
-    {showCloseButton && (
-      <Button variant='outline' size='icon'>
-        Close
-      </Button>
-    )}
-  </div>
+  />
 )
 
 const DialogTitle = ({ className, ...props }: Omit<ComponentProps<typeof Heading>, 'slot'>) => (
   <Heading
-    className={twMerge('text-base leading-none font-medium', className)}
+    className={cn('text-base leading-none font-medium', className)}
     data-slot='dialog-title'
     slot='title'
     {...props}
@@ -109,7 +88,7 @@ const DialogTitle = ({ className, ...props }: Omit<ComponentProps<typeof Heading
 
 const DialogDescription = ({ className, ...props }: Omit<ComponentProps<'div'>, 'slot'>) => (
   <p
-    className={twMerge(
+    className={cn(
       'text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',
       className,
     )}
@@ -120,14 +99,20 @@ const DialogDescription = ({ className, ...props }: Omit<ComponentProps<'div'>, 
 
 const DialogBody = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
   <div
-    className={twMerge(
-      'isolate -mx-4 -mb-4 flex flex-1 flex-col overflow-auto rounded-b-xl border-t p-4 will-change-scroll',
-      className,
-    )}
-    data-slot='body'
+    className={cn('isolate -mx-4 -mb-4 flex-1 overflow-auto rounded-b-xl border-t p-4 will-change-scroll', className)}
+    data-slot='dialog-body'
     {...props}
   />
 )
+
+interface AlertDialogProps extends Omit<DialogProps, 'children'> {
+  title: string
+  children: ReactNode
+  variant?: 'info' | 'destructive'
+  actionLabel: string
+  cancelLabel?: string
+  onAction?: () => void
+}
 
 function AlertDialog({ title, variant, cancelLabel, actionLabel, onAction, children, ...props }: AlertDialogProps) {
   return (
@@ -138,7 +123,7 @@ function AlertDialog({ title, variant, cancelLabel, actionLabel, onAction, child
             {title}
           </Heading>
           <div
-            className={`absolute top-6 right-6 h-6 w-6 stroke-2 ${variant === 'destructive' ? 'text-red-500' : 'text-blue-500'}`}
+            className={`absolute top-6 right-6 size-6 stroke-2 ${variant === 'destructive' ? 'text-destructive' : 'text-primary'}`}
           >
             {variant === 'destructive' ? <IconAlertCircle aria-hidden /> : <IconInfoCircle aria-hidden />}
           </div>

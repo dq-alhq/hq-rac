@@ -1,48 +1,25 @@
-'use client'
+import { useSyncExternalStore } from 'react'
 
-import { useState, useEffect } from 'react'
+const MOBILE_BREAKPOINT = 768
 
-interface UseIsMobileReturn {
-  isMobile: boolean
-  isLoading: boolean
+const mediaQuery = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`
+
+function subscribe(callback: () => void) {
+  const mql = window.matchMedia(mediaQuery)
+
+  mql.addEventListener('change', callback)
+
+  return () => mql.removeEventListener('change', callback)
 }
 
-export const useIsMobile = (): UseIsMobileReturn => {
-  const [isMobile, setIsMobile] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+function getSnapshot() {
+  return window.matchMedia(mediaQuery).matches
+}
 
-  useEffect(() => {
-    const checkIsMobile = () => {
-      const mediaQuery = window.matchMedia('(max-width: 768px)')
-      const userAgent = navigator.userAgent.toLowerCase()
-      const mobileKeywords = ['android', 'webos', 'iphone', 'ipad', 'ipod', 'blackberry', 'windows phone', 'mobile']
-      const isMobileUA = mobileKeywords.some((keyword) => userAgent.includes(keyword))
-      const isMobileDevice = mediaQuery.matches || (isMobileUA && window.innerWidth <= 768)
-      setIsMobile(isMobileDevice)
-      setIsLoading(false)
-    }
+function getServerSnapshot() {
+  return false
+}
 
-    checkIsMobile()
-
-    const mediaQuery = window.matchMedia('(max-width: 768px)')
-    const handleChange = () => checkIsMobile()
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleChange)
-    } else {
-      mediaQuery.addListener(handleChange)
-    }
-    window.addEventListener('resize', checkIsMobile)
-    return () => {
-      if (mediaQuery.removeEventListener) {
-        mediaQuery.removeEventListener('change', handleChange)
-      } else {
-        mediaQuery.removeListener(handleChange)
-      }
-      window.removeEventListener('resize', checkIsMobile)
-    }
-  }, [])
-  return {
-    isMobile,
-    isLoading,
-  }
+export function useIsMobile() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }

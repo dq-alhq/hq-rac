@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "alert",
+  "dependencies": [
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/alert.tsx",
+      "content": "import type { ComponentProps } from 'react'\n\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { cn } from 'cn'\n\nconst alertVariants = cva(\n  \"group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pe-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4\",\n  {\n    variants: {\n      variant: {\n        default: 'bg-muted/50 text-secondary-foreground',\n        destructive:\n          'border-destructive bg-destructive/5 text-destructive **:[.text-muted-foreground]:text-destructive/80',\n        success:\n          'border-[oklch(from_var(--primary)_l_0.18_145)] bg-[oklch(from_var(--primary)_l_0.18_145)]/5 text-[oklch(from_var(--primary)_l_0.18_145)] **:[.text-muted-foreground]:text-[oklch(from_var(--primary)_l_0.18_145)]/80',\n        warning:\n          'border-[oklch(from_var(--primary)_0.769_0.188_70)] bg-[oklch(from_var(--primary)_0.769_0.188_70)]/5 text-[oklch(from_var(--primary)_0.769_0.188_70)] dark:bg-[oklch(from_var(--primary)_0.8_0.2_60)]/10 **:[.text-muted-foreground]:text-[oklch(from_var(--primary)_0.769_0.188_70)]/80',\n        info: 'border-[oklch(from_var(--primary)_0.627_0.20_304)] bg-[oklch(from_var(--primary)_0.627_0.20_304)]/5 text-[oklch(from_var(--primary)_0.627_0.20_304)] **:[.text-muted-foreground]:text-[oklch(from_var(--primary)_0.627_0.20_304)]/80',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  },\n)\n\nconst Alert = ({ className, variant, ...props }: ComponentProps<'div'> & VariantProps<typeof alertVariants>) => (\n  <div className={cn(alertVariants({ variant }), className)} data-slot='alert' role='alert' {...props} />\n)\n\nconst AlertTitle = ({ className, ...props }: ComponentProps<'div'>) => (\n  <div\n    className={cn(\n      'font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground',\n      className,\n    )}\n    data-slot='alert-title'\n    {...props}\n  />\n)\n\nconst AlertDescription = ({ className, ...props }: ComponentProps<'div'>) => (\n  <div\n    className={cn(\n      'text-sm text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',\n      className,\n    )}\n    data-slot='alert-description'\n    {...props}\n  />\n)\n\nconst AlertAction = ({ className, ...props }: ComponentProps<'div'>) => (\n  <div className={cn('absolute top-2 right-2', className)} data-slot='alert-action' {...props} />\n)\nAlert.Title = AlertTitle\nAlert.Description = AlertDescription\nAlert.Action = AlertAction\n\nexport { Alert, AlertAction, AlertDescription, AlertTitle }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

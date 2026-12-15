@@ -1,39 +1,42 @@
 'use client'
-import type { TagProps } from 'react-aria-components'
 
-import { IconX } from '@tabler/icons-react'
-import { composeRenderProps } from 'react-aria-components/composeRenderProps'
+import { IconX } from '@tabler/icons-react';
+import { cva } from 'class-variance-authority';
+import { cn } from 'cn';
+import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import {
-  Tag as AriaTag,
-  TagGroup as AriaTagGroup,
-  type TagGroupProps as AriaTagGroupProps,
-  Button,
-  TagList,
-  type TagListProps,
-  Text,
-} from 'react-aria-components/TagGroup'
-import { twMerge } from 'tailwind-variants'
-import { tv } from 'tailwind-variants'
+    Tag as AriaTag,
+    TagGroup as AriaTagGroup,
+    type TagGroupProps as AriaTagGroupProps,
+    Button,
+    TagList,
+    type TagListProps,
+    Text,
+    type TagProps,
+} from 'react-aria-components/TagGroup';
 
-import { Description, Label } from './field'
-import { focusRing } from './utils'
+import { Description, Label } from './field';
 
-const tagStyles = tv({
-  extend: focusRing,
-  base: 'flex cursor-default flex-wrap items-center gap-1 gap-x-1.5 rounded-sm px-2 py-0.5 text-xs transition [-webkit-tap-highlight-color:transparent] *:[svg]:size-3 *:[svg]:shrink-0',
-  variants: {
-    allowsRemoving: {
-      true: 'pr-0.5',
-    },
-    isSelected: {
-      false: 'bg-secondary text-secondary-foreground',
-      true: 'bg-accent text-accent-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
-    },
-    isDisabled: {
-      true: 'opacity-50 forced-colors:text-[GrayText]',
+const tagStyles = cva(
+  'flex cursor-default flex-wrap items-center gap-1 gap-x-1.5 rounded-sm px-2 py-0.5 text-xs transition [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring/50 *:[svg]:size-3 *:[svg]:shrink-0',
+  {
+    variants: {
+      isHovered: {
+        true: 'ring-1 ring-ring/50',
+      },
+      allowsRemoving: {
+        true: 'pr-0.5',
+      },
+      isSelected: {
+        false: 'bg-secondary text-secondary-foreground',
+        true: 'bg-accent text-accent-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+      },
+      isDisabled: {
+        true: 'opacity-50 forced-colors:text-[GrayText]',
+      },
     },
   },
-})
+)
 
 export interface TagGroupProps<T>
   extends Omit<AriaTagGroupProps, 'children'>, Pick<TagListProps<T>, 'items' | 'children' | 'renderEmptyState'> {
@@ -52,7 +55,7 @@ export function TagGroup<T>({
   ...props
 }: TagGroupProps<T>) {
   return (
-    <AriaTagGroup {...props} className={twMerge('flex flex-col gap-1', props.className)}>
+    <AriaTagGroup {...props} className={cn('flex flex-col gap-1', props.className)}>
       {label && <Label>{label}</Label>}
       <TagList items={items} renderEmptyState={renderEmptyState} className='flex flex-wrap gap-1'>
         {children}

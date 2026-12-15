@@ -1,211 +1,195 @@
 'use client'
-import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
-import {
-    Calendar as AriaCalendar,
-    CalendarGridHeader as AriaCalendarGridHeader,
-    CalendarCell,
-    CalendarGrid,
-    CalendarGridBody,
-    CalendarHeaderCell,
-    CalendarHeading,
-    CalendarMonthPicker,
-    CalendarYearPicker,
-    Text,
-    type CalendarProps as AriaCalendarProps,
-    type DateValue,
-} from 'react-aria-components/Calendar';
-import { useLocale } from 'react-aria-components/I18nProvider';
-import {
-    RangeCalendar as AriaRangeCalendar,
-    type RangeCalendarProps as AriaRangeCalendarProps,
-} from 'react-aria-components/RangeCalendar';
-import { tv } from 'tailwind-variants';
 
-import { Button } from './button';
-import { Select, SelectItem } from './select';
-import { cx, focusRing } from './utils';
+import type { ReactNode } from 'react'
 
-const cellStyles = tv({
-  extend: focusRing,
-  base: 'flex aspect-square w-[calc(100cqw/7)] cursor-default items-center justify-center rounded-md text-sm forced-color-adjust-none [-webkit-tap-highlight-color:transparent]',
-  variants: {
-    isSelected: {
-      false: 'text-foreground hover:bg-muted pressed:bg-accent pressed:text-accent-foreground',
-      true: 'bg-accent text-accent-foreground invalid:bg-destructive/10 invalid:text-destructive dark:invalid:bg-destructive/20 forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:invalid:bg-[Mark]',
-    },
-    isDisabled: {
-      true: 'opacity-50',
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
+import {
+  Button,
+  CalendarCell,
+  type CalendarCellRenderProps,
+  CalendarGrid,
+  CalendarGridBody,
+  CalendarGridHeader,
+  CalendarHeaderCell,
+  CalendarHeading,
+  CalendarMonthPicker,
+  type CalendarProps,
+  CalendarYearPicker,
+  type DateValue,
+  Calendar as AriaCalendar,
+} from 'react-aria-components/Calendar'
+import { RangeCalendar as AriaRangeCalendar, type RangeCalendarProps } from 'react-aria-components/RangeCalendar'
+
+import { Select } from './select'
+import { Toolbar } from './toolbar'
+
+const cellStyles = cva(
+  'group/day relative mt-2 flex aspect-square w-(--cell-size) flex-col items-center justify-center rounded-(--cell-radius) text-center text-sm select-none hover:bg-muted data-selected:bg-accent data-selected:text-accent-foreground data-selected:hover:bg-accent/80 data-selected:not-data-selection-end:not-data-selection-start:data-[range=true]:rounded-none',
+  {
+    variants: {
+      showWeekNumber: {
+        false: '[&:is(:first-child>[data-selected=true])>div]:rounded-l-(--cell-radius)',
+        true: '[&:is(:nth-child(2)>[data-selected=true])>div]:rounded-l-(--cell-radius)',
+      },
+      isToday: {
+        true: 'after:pointer-events-none after:absolute after:bottom-1 after:left-1/2 after:z-10 after:size-0.75 after:-translate-x-1/2 after:rounded-full after:bg-primary focus-visible:after:bg-primary-foreground data-selected:after:bg-primary-foreground',
+      },
+      isSelectionStart: {
+        true: 'relative isolate z-0 rounded-s-(--cell-radius) not-data-selection-end:rounded-e-none',
+      },
+      isSelectionEnd: {
+        true: 'relative isolate z-0 rounded-e-(--cell-radius) not-data-selection-start:rounded-s-none',
+      },
+      isUnavailable: {
+        true: 'text-muted-foreground opacity-50',
+      },
+      isDisabled: {
+        true: 'text-muted-foreground opacity-50',
+      },
+      isOutsideMonth: {
+        true: 'text-muted-foreground',
+      },
+      isInvalid: {
+        true: 'bg-destructive/10 text-destructive dark:bg-destructive/20',
+      },
     },
   },
-})
+)
 
-export interface CalendarProps<T extends DateValue> extends AriaCalendarProps<T> {
-  errorMessage?: string
-}
-
-function Calendar<T extends DateValue>({ errorMessage, ...props }: CalendarProps<T>) {
-  let { direction } = useLocale()
-  let months = props.visibleDuration?.months || 1
-  return (
-    <AriaCalendar {...props} className={cx(props.className, 'flex w-full max-w-fit gap-3 overflow-auto p-1 font-sans')}>
-      {Array.from({ length: months }, (_, i) => (
-        <div key={i} className='@container flex w-[calc(9*var(--spacing)*7)] flex-col'>
-          <header className='mb-4 flex h-8 items-center gap-1'>
-            {i === 0 && (
-              <Button variant='ghost' slot='previous'>
-                {direction === 'rtl' ? <IconChevronRight aria-hidden /> : <IconChevronLeft aria-hidden />}
-              </Button>
-            )}
-            {months > 1 ? (
-              <CalendarHeading
-                offset={{ months: i }}
-                className='flex-1 text-center font-sans text-base font-semibold text-foreground [font-variation-settings:normal]'
-              />
-            ) : (
-              <div className='grid w-full grid-cols-2 gap-1'>
-                <CalendarMonthPicker>
-                  {(props) => <Select {...props}>{(item) => <SelectItem>{item.formatted}</SelectItem>}</Select>}
-                </CalendarMonthPicker>
-                <CalendarYearPicker>
-                  {(props) => <Select {...props}>{(item) => <SelectItem>{item.formatted}</SelectItem>}</Select>}
-                </CalendarYearPicker>
-              </div>
-            )}
-            {i === months - 1 && (
-              <Button variant='ghost' slot='next'>
-                {direction === 'rtl' ? <IconChevronLeft aria-hidden /> : <IconChevronRight aria-hidden />}
-              </Button>
-            )}
-          </header>
-          <CalendarGrid offset={{ months: i }} className='border-spacing-0 [&_td]:px-0 [&_td]:py-px'>
-            <CalendarGridHeader />
-            <CalendarGridBody>{(date) => <CalendarCell date={date} className={cellStyles} />}</CalendarGridBody>
-          </CalendarGrid>
-        </div>
-      ))}
-      {errorMessage && (
-        <Text slot='errorMessage' className='text-sm text-red-600'>
-          {errorMessage}
-        </Text>
-      )}
-    </AriaCalendar>
-  )
-}
-
-export function CalendarGridHeader() {
-  return (
-    <AriaCalendarGridHeader>
-      {(day) => <CalendarHeaderCell className='text-xs font-semibold text-muted-foreground'>{day}</CalendarHeaderCell>}
-    </AriaCalendarGridHeader>
-  )
-}
-
-export interface RangeCalendarProps<T extends DateValue> extends AriaRangeCalendarProps<T> {
-  errorMessage?: string
-}
-
-const cellRangeStyles = tv({
-  extend: focusRing,
-  base: 'flex size-full items-center justify-center rounded-md text-foreground forced-color-adjust-none',
-  variants: {
-    selectionState: {
-      single:
-        'rounded-md bg-accent text-accent-foreground group-invalid:bg-destructive/10 group-invalid:text-destructive dark:group-invalid:bg-destructive/20 forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:group-invalid:bg-[Mark]',
-      none: 'group-hover:bg-muted group-pressed:bg-accent group-pressed:text-accent-foreground',
-      middle: [
-        'group-hover:bg-accent/20 dark:group-hover:bg-accent/40 forced-colors:group-hover:bg-[Highlight]',
-        'group-invalid:group-hover:bg-destructive/10 group-invalid:group-hover:text-destructive dark:group-invalid:group-hover:bg-destructive/20 forced-colors:group-invalid:group-hover:bg-[Mark]',
-        'group-pressed:bg-accent group-pressed:text-accent-foreground forced-colors:text-[HighlightText] forced-colors:group-pressed:bg-[Highlight]',
-        'group-invalid:group-pressed:bg-destructive/10 dark:group-invalid:group-pressed:bg-destructive/20 forced-colors:group-invalid:group-pressed:bg-[Mark]',
-      ],
-      start:
-        'rounded-e-none bg-accent text-accent-foreground group-invalid:bg-destructive/10 group-invalid:text-destructive dark:group-invalid:bg-destructive/20 forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:group-invalid:bg-[Mark] [td:last-child_&]:rounded-e-md',
-      end: 'rounded-s-none bg-accent text-accent-foreground group-invalid:bg-destructive/10 group-invalid:text-destructive dark:group-invalid:bg-destructive/20 forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:group-invalid:bg-[Mark] [td:first-child_&]:rounded-s-md',
-    },
-    isDisabled: {
-      true: 'opacity-50',
-    },
+const Calendar = <T extends DateValue, M extends 'single' | 'multiple' = 'single'>(
+  props: Omit<CalendarProps<T, M>, 'visibleDuration'> & {
+    captionLayout?: 'label' | 'dropdown'
+    numberOfMonths?: number
+    showWeekNumber?: boolean
+    headerFormat?: Intl.DateTimeFormatOptions
+    renderCell?: (
+      renderProps: CalendarCellRenderProps & {
+        defaultChildren: ReactNode
+      },
+    ) => ReactNode
   },
-})
+) => (
+  <AriaCalendar
+    {...props}
+    className={cn(
+      'group/calendar w-fit bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent',
+      props.className,
+    )}
+    data-slot='calendar'
+    visibleDuration={{ months: props.numberOfMonths || 1 }}
+  >
+    <CalendarInner {...props} />
+  </AriaCalendar>
+)
 
-function RangeCalendar<T extends DateValue>({ errorMessage, ...props }: RangeCalendarProps<T>) {
-  let { direction } = useLocale()
-  let months = props.visibleDuration?.months || 1
-  return (
-    <AriaRangeCalendar
-      {...props}
-      className={cx(props.className, 'flex w-full max-w-fit gap-3 overflow-auto p-1 font-sans')}
-    >
-      {Array.from({ length: months }, (_, i) => (
-        <div key={i} className='@container flex w-[calc(9*var(--spacing)*7)] flex-col'>
-          <header className='mb-4 flex h-8 items-center gap-1'>
-            {i === 0 && (
-              <Button variant='ghost' slot='previous'>
-                {direction === 'rtl' ? <IconChevronRight aria-hidden /> : <IconChevronLeft aria-hidden />}
-              </Button>
-            )}
-            {months > 1 ? (
-              <CalendarHeading
-                offset={{ months: i }}
-                className='flex-1 text-center font-sans text-base font-semibold text-foreground [font-variation-settings:normal]'
-              />
-            ) : (
-              <div className='grid w-full grid-cols-2 gap-1'>
-                <CalendarMonthPicker>
-                  {(props) => <Select {...props}>{(item) => <SelectItem>{item.formatted}</SelectItem>}</Select>}
-                </CalendarMonthPicker>
-                <CalendarYearPicker>
-                  {(props) => <Select {...props}>{(item) => <SelectItem>{item.formatted}</SelectItem>}</Select>}
-                </CalendarYearPicker>
-              </div>
-            )}
-            {i === months - 1 && (
-              <Button variant='ghost' slot='next'>
-                {direction === 'rtl' ? <IconChevronLeft aria-hidden /> : <IconChevronRight aria-hidden />}
-              </Button>
-            )}
-          </header>
-          <CalendarGrid offset={{ months: i }} className='border-spacing-0 [&_td]:px-0 [&_td]:py-px'>
-            <CalendarGridHeader />
-            <CalendarGridBody>
-              {(date) => (
-                <CalendarCell
-                  date={date}
-                  className='group aspect-square w-[calc(100cqw/7)] cursor-default text-sm outline-hidden [-webkit-tap-highlight-color:transparent] outside-month:text-muted-foreground selected:bg-accent/20 invalid:selected:bg-destructive/10 invalid:selected:text-destructive dark:selected:bg-accent/40 dark:invalid:selected:bg-destructive/20 forced-colors:selected:bg-[Highlight] forced-colors:invalid:selected:bg-[Mark] selection-start:rounded-s-md selection-end:rounded-e-md [td:first-child_&]:rounded-s-md [td:last-child_&]:rounded-e-md'
-                >
-                  {({ formattedDate, isSelected, isSelectionStart, isSelectionEnd, isFocusVisible, isDisabled }) => (
-                    <span
-                      className={cellRangeStyles({
-                        selectionState:
-                          isSelected && isSelectionStart && !isSelectionEnd
-                            ? 'start'
-                            : isSelected && isSelectionEnd && !isSelectionStart
-                              ? 'end'
-                              : isSelected && isSelectionStart && isSelectionEnd
-                                ? 'single'
-                                : isSelected && !isSelectionStart && !isSelectionEnd
-                                  ? 'middle'
-                                  : 'none',
-                        isDisabled,
-                        isFocusVisible,
-                      })}
-                    >
-                      {formattedDate}
-                    </span>
-                  )}
-                </CalendarCell>
-              )}
-            </CalendarGridBody>
-          </CalendarGrid>
+const RangeCalendar = <T extends DateValue>(
+  props: RangeCalendarProps<T> & {
+    captionLayout?: 'label' | 'dropdown'
+    headerFormat?: Intl.DateTimeFormatOptions
+    numberOfMonths?: number
+    showWeekNumber?: boolean
+    renderCell?: (
+      renderProps: CalendarCellRenderProps & {
+        defaultChildren: ReactNode
+      },
+    ) => ReactNode
+  },
+) => (
+  <AriaRangeCalendar
+    {...props}
+    className={cn(
+      'group/calendar w-fit bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent',
+      props.className,
+    )}
+    data-slot='calendar'
+    visibleDuration={{ months: props.numberOfMonths || 1 }}
+  >
+    <CalendarInner {...props} isRange />
+  </AriaRangeCalendar>
+)
+
+const CalendarInner = ({
+  captionLayout = 'label',
+  numberOfMonths = 1,
+  showWeekNumber = false,
+  headerFormat,
+  renderCell,
+  isRange,
+}: {
+  captionLayout?: 'label' | 'dropdown'
+  numberOfMonths?: number
+  showWeekNumber?: boolean
+  headerFormat?: Intl.DateTimeFormatOptions
+  renderCell?: (renderProps: CalendarCellRenderProps & { defaultChildren: ReactNode }) => ReactNode
+  isRange?: boolean
+}) => (
+  <div className='relative flex flex-col gap-4 md:flex-row'>
+    <header className='absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1'>
+      <Button
+        className='flex size-(--cell-size) items-center justify-center rounded-(--cell-radius) select-none hover:bg-muted aria-disabled:opacity-50 data-pressed:bg-muted'
+        slot='previous'
+      >
+        <IconChevronLeft className='size-4 rtl:rotate-180' />
+      </Button>
+      <Button
+        className='flex size-(--cell-size) items-center justify-center rounded-(--cell-radius) select-none hover:bg-muted aria-disabled:opacity-50 data-pressed:bg-muted'
+        slot='next'
+      >
+        <IconChevronRight className='size-4 rtl:rotate-180' />
+      </Button>
+    </header>
+    {Array.from({ length: numberOfMonths }, (_, i) => (
+      <div className='flex w-full flex-col gap-4' key={i}>
+        <div className='flex h-(--cell-size) w-full items-center justify-center gap-1 px-(--cell-size)'>
+          {captionLayout === 'dropdown' ? (
+            <Toolbar className='w-full px-2 *:w-full'>
+              <CalendarMonthPicker>
+                {(props) => (
+                  <Select className='**:data-[slot=indicator]:hidden **:data-[slot=value]:whitespace-nowrap' {...props}>
+                    {(item) => <Select.Item>{item.formatted}</Select.Item>}
+                  </Select>
+                )}
+              </CalendarMonthPicker>
+              <CalendarYearPicker>
+                {(props) => (
+                  <Select className='**:data-[slot=indicator]:hidden **:data-[slot=value]:whitespace-nowrap' {...props}>
+                    {(item) => <Select.Item>{item.formatted}</Select.Item>}
+                  </Select>
+                )}
+              </CalendarYearPicker>
+            </Toolbar>
+          ) : (
+            <CalendarHeading className='text-sm font-medium select-none' format={headerFormat} offset={{ months: i }} />
+          )}
         </div>
-      ))}
-      {errorMessage && (
-        <Text slot='errorMessage' className='text-sm text-red-600'>
-          {errorMessage}
-        </Text>
-      )}
-    </AriaRangeCalendar>
-  )
-}
+        <CalendarGrid
+          className='w-full border-collapse [&_td:first-child]:*:rounded-s-(--cell-radius)! [&_td:last-child]:*:rounded-e-(--cell-radius)!'
+          offset={{ months: i }}
+        >
+          <CalendarGridHeader>
+            {(day) => (
+              <CalendarHeaderCell className='rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none'>
+                {day}
+              </CalendarHeaderCell>
+            )}
+          </CalendarGridHeader>
+          <CalendarGridBody>
+            {(date) => (
+              <CalendarCell
+                data-range={isRange}
+                className={(renderProps) => cellStyles({ ...renderProps, showWeekNumber })}
+                date={date}
+              >
+                {(renderProps) => (renderCell ? renderCell(renderProps) : renderProps.defaultChildren)}
+              </CalendarCell>
+            )}
+          </CalendarGridBody>
+        </CalendarGrid>
+      </div>
+    ))}
+  </div>
+)
 
 export { Calendar, RangeCalendar }

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-async",
+  "title": "table-async",
+  "dependencies": [
+    "@tabler/icons-react",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-async.tsx",
+      "content": "import { IconLoader2 } from '@tabler/icons-react'\nimport { Collection } from 'react-aria-components/Collection'\nimport { useAsyncList } from 'react-aria-components/useAsyncList'\n\nimport { Table } from '@/components/ui/table'\n\ninterface Character {\n  name: string\n  height: number\n  mass: number\n  birth_year: number\n}\n\nexport default () => {\n  const list = useAsyncList<Character>({\n    async load({ signal, cursor }) {\n      if (cursor) {\n        cursor = cursor.replace(/^http:\\/\\//i, 'https://')\n      }\n\n      const res = await fetch(cursor || 'https://swapi.py4e.com/api/people/?search=', { signal })\n      const json = await res.json()\n\n      return {\n        items: json.results,\n        cursor: json.next,\n      }\n    },\n  })\n\n  return (\n    <Table aria-label='Star Wars characters'>\n      <Table.Header>\n        <Table.Column id='name' isRowHeader>\n          Name\n        </Table.Column>\n        <Table.Column id='height'>Height</Table.Column>\n        <Table.Column id='mass'>Mass</Table.Column>\n        <Table.Column id='birth_year'>Birth Year</Table.Column>\n      </Table.Header>\n      <Table.Body renderEmptyState={() => 'No Items!'}>\n        <Collection items={list.items}>\n          {(item) => (\n            <Table.Row id={item.name}>\n              <Table.Cell>{item.name}</Table.Cell>\n              <Table.Cell>{item.height}</Table.Cell>\n              <Table.Cell>{item.mass}</Table.Cell>\n              <Table.Cell>{item.birth_year}</Table.Cell>\n            </Table.Row>\n          )}\n        </Collection>\n        <Table.LoadMore onLoadMore={list.loadMore} isLoading={list.loadingState === 'loadingMore'}>\n          <IconLoader2 className='animate-spin' /> Loading...\n        </Table.LoadMore>\n      </Table.Body>\n    </Table>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

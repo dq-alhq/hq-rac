@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "avatar-demo",
+  "title": "avatar-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/avatar/avatar-demo.tsx",
+      "content": "import { Avatar } from \"@/components/ui/avatar\"\n\nexport default () => {\n  return (\n    <div className=\"flex flex-row flex-wrap items-center gap-6 md:gap-12\">\n      <Avatar>\n        <Avatar.Image alt=\"@shadcn\" className=\"grayscale\" src=\"https://github.com/shadcn.png\" />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt=\"@evilrabbit\" src=\"https://github.com/evilrabbit.png\" />\n        <Avatar.Fallback>ER</Avatar.Fallback>\n        <Avatar.Badge className=\"bg-green-600 dark:bg-green-800\" />\n      </Avatar>\n      <Avatar.Group className=\"grayscale\">\n        <Avatar>\n          <Avatar.Image alt=\"@shadcn\" src=\"https://github.com/shadcn.png\" />\n          <Avatar.Fallback>CN</Avatar.Fallback>\n        </Avatar>\n        <Avatar>\n          <Avatar.Image alt=\"@maxleiter\" src=\"https://github.com/maxleiter.png\" />\n          <Avatar.Fallback>LR</Avatar.Fallback>\n        </Avatar>\n        <Avatar>\n          <Avatar.Image alt=\"@evilrabbit\" src=\"https://github.com/evilrabbit.png\" />\n          <Avatar.Fallback>ER</Avatar.Fallback>\n        </Avatar>\n        <Avatar.GroupCount>+3</Avatar.GroupCount>\n      </Avatar.Group>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

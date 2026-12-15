@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-link",
+  "title": "menu-link",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-link.tsx",
+      "content": "import { IconBrandAdobe, IconBrandReact, IconBrandTailwind } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu>\n      <Button aria-label='Actions' variant='secondary'>\n        Links\n      </Button>\n      <Menu.Content isSearchable>\n        <Menu.Item target='_blank' href='https://react-aria.adobe.com/'>\n          <IconBrandAdobe />\n          React Aria Components\n        </Menu.Item>\n        <Menu.Item target='_blank' href='https://tailwindcss.com/'>\n          <IconBrandTailwind />\n          Tailwindcss\n        </Menu.Item>\n        <Menu.Item target='_blank' href='https://reactjs.org/'>\n          <IconBrandReact />\n          React\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

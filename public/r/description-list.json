@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "description-list",
+  "title": "description-list",
+  "dependencies": [
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/description-list.tsx",
+      "content": "import { cva } from 'class-variance-authority'\nimport { cn } from 'cn'\nimport { Fragment, type ComponentProps, type FragmentProps } from 'react'\n\nconst dlStyles = cva('grid grid-cols-1 text-base/6 sm:grid-cols-[min(50%,--spacing(80))_auto] sm:text-sm/6', {\n  variants: {\n    variant: {\n      xs: '**:text-xs **:[dd]:gap-1 **:[dd]:pt-0 **:[dd]:pb-0.5 sm:**:[dd]:py-0.5 **:[dt]:pt-0.5 sm:**:[dt]:py-0.5',\n      sm: '**:text-sm **:[dd]:gap-1.5 **:[dd]:pt-0.5 **:[dd]:pb-1 sm:**:[dd]:py-1 **:[dt]:pt-1 sm:**:[dt]:py-1',\n      md: '**:[dd]:gap-2 **:[dd]:pt-1 **:[dd]:pb-2 sm:**:[dd]:py-2 **:[dt]:pt-2 sm:**:[dt]:py-2',\n    },\n  },\n  defaultVariants: {\n    variant: 'md',\n  },\n})\nconst DL = ({ className, ref, variant = 'md', ...props }: ComponentProps<'dl'> & { variant?: 'xs' | 'sm' | 'md' }) => {\n  return <dl ref={ref} className={dlStyles({ variant, className })} {...props} />\n}\n\nconst ListItem = ({ term, details, ...props }: FragmentProps & { term: string; details: string }) => {\n  return (\n    <Fragment {...props}>\n      <DT>{term}</DT>\n      <DD>{details}</DD>\n    </Fragment>\n  )\n}\n\nconst DT = ({ className, ref, ...props }: ComponentProps<'dt'>) => {\n  return (\n    <dt\n      ref={ref}\n      className={cn('col-start-1 border-t text-muted-foreground first:border-none', className)}\n      {...props}\n    />\n  )\n}\n\nconst DD = ({ className, ...props }: ComponentProps<'dd'>) => {\n  return (\n    <dd\n      {...props}\n      data-slot='description-details'\n      className={cn('flex items-center gap-1.5 text-foreground sm:border-t sm:nth-2:border-none', className)}\n    />\n  )\n}\n\nDL.T = DT\nDL.D = DD\nDL.Item = ListItem\n\nexport { DL, ListItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

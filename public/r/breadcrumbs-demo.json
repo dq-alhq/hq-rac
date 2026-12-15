@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "breadcrumbs-demo",
+  "title": "breadcrumbs-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/breadcrumbs"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/breadcrumbs/breadcrumbs-demo.tsx",
+      "content": "import { Breadcrumbs } from '@/components/ui/breadcrumbs'\n\nexport default () => {\n  return (\n    <Breadcrumbs>\n      <Breadcrumbs.Item href='#'>Home</Breadcrumbs.Item>\n      <Breadcrumbs.Item href='#'>Components</Breadcrumbs.Item>\n      <Breadcrumbs.Item>Breadcrumbs</Breadcrumbs.Item>\n    </Breadcrumbs>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

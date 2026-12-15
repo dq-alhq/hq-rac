@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "title": "meter",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/meter.tsx",
+      "content": "'use client'\n\nimport { IconAlertTriangle } from '@tabler/icons-react'\nimport { cn } from 'cn'\nimport { composeRenderProps } from 'react-aria-components/composeRenderProps'\nimport { Meter as AriaMeter, type MeterProps as AriaMeterProps } from 'react-aria-components/Meter'\n\nimport { Label } from './field'\n\nexport interface MeterProps extends AriaMeterProps {\n  label?: string\n  showOutput?: boolean\n}\n\nexport function Meter({ label, showOutput, ...props }: MeterProps) {\n  return (\n    <AriaMeter\n      {...props}\n      className={composeRenderProps(props.className, (className) => cn('flex w-full flex-col gap-2', className))}\n    >\n      {({ percentage, valueText }) => (\n        <>\n          {(label || showOutput) && (\n            <div className='flex justify-between gap-2'>\n              {label && <Label>{label}</Label>}\n              {showOutput && (\n                <span className={`ml-auto text-sm ${percentage >= 80 ? 'text-destructive' : 'text-muted-foreground'}`}>\n                  {percentage >= 80 && (\n                    <IconAlertTriangle aria-label='Alert' className='mr-1.5 inline-block size-4 align-text-bottom' />\n                  )}\n                  {valueText}\n                </span>\n              )}\n            </div>\n          )}\n          <div className='relative h-2 max-w-full rounded-lg bg-input outline-1 -outline-offset-1 outline-transparent'>\n            <div\n              className={`absolute top-0 left-0 h-full rounded-lg transition-[width,color] ${getColor(percentage)} forced-colors:bg-[Highlight]`}\n              style={{ width: percentage + '%' }}\n            />\n          </div>\n        </>\n      )}\n    </AriaMeter>\n  )\n}\n\nfunction getColor(percentage: number) {\n  if (percentage < 70) {\n    return 'bg-[oklch(from_var(--primary)_l_0.5_145)]'\n  }\n\n  if (percentage < 80) {\n    return 'bg-[oklch(from_var(--primary)_l_1_100)]'\n  }\n\n  return 'bg-destructive'\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -36,7 +36,10 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[mdx]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
+    "editor.defaultFormatter": "unifiedjs.vscode-mdx"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "unifiedjs.vscode-mdx"
   },
   "biome.enabled": false,
   "oxc.enable": true

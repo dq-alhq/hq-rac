@@ -1,6 +1,10 @@
 'use client'
-import React from 'react'
+
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
+import { type ComponentProps } from 'react'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
+import { Heading } from 'react-aria-components/Dialog'
 import {
   OverlayArrow,
   Popover as AriaPopover,
@@ -8,26 +12,26 @@ import {
   type DialogTriggerProps,
   DialogTrigger,
 } from 'react-aria-components/Popover'
-import { tv } from 'tailwind-variants'
 
 const Popover = (props: DialogTriggerProps) => <DialogTrigger {...props} />
 
-export interface PopoverContentProps extends Omit<AriaPopoverProps, 'children'> {
+export interface PopoverContentProps extends AriaPopoverProps {
   showArrow?: boolean
-  children: React.ReactNode
 }
 
-const popoverStyles = tv({
-  base: 'grid grid-rows-[auto_1fr] overflow-clip rounded-lg border border-border bg-popover bg-clip-padding text-popover-foreground shadow-2xl outline-0 duration-100 forced-colors:bg-[Canvas]',
-  variants: {
-    isEntering: {
-      true: 'animate-in zoom-in-95 fade-in placement-left:slide-in-from-right-2 placement-right:slide-in-from-left-2 placement-top:slide-in-from-bottom-2 placement-bottom:slide-in-from-top-2',
-    },
-    isExiting: {
-      true: 'animate-out zoom-out-95 fade-out placement-left:slide-out-to-right-2 placement-right:slide-out-to-left-2 placement-top:slide-out-to-bottom-2 placement-bottom:slide-out-to-top-2',
+const popoverStyles = cva(
+  'group/popover rounded-lg border border-border bg-popover text-popover-foreground shadow-sm outline-0 duration-100 has-[[slot=popover-header]]:p-4 forced-colors:bg-[Canvas]',
+  {
+    variants: {
+      isEntering: {
+        true: 'animate-in zoom-in-95 fade-in data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2',
+      },
+      isExiting: {
+        true: 'animate-out zoom-out-95 fade-out data-[placement=bottom]:slide-out-to-top-2 data-[placement=left]:slide-out-to-right-2 data-[placement=right]:slide-out-to-left-2 data-[placement=top]:slide-out-to-bottom-2',
+      },
     },
   },
-})
+)
 
 function PopoverContent({ children, showArrow, className, ...props }: PopoverContentProps) {
   const offset = showArrow ? 12 : 8
@@ -39,23 +43,47 @@ function PopoverContent({ children, showArrow, className, ...props }: PopoverCon
         popoverStyles({ ...renderProps, className }),
       )}
     >
-      {showArrow && (
-        <OverlayArrow className='group'>
-          <svg
-            width={12}
-            height={12}
-            viewBox='0 0 12 12'
-            className='block fill-popover stroke-border stroke-1 group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180 forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]'
+      {(values) => (
+        <>
+          {showArrow && (
+            <OverlayArrow className='group'>
+              <svg
+                width={12}
+                height={12}
+                viewBox='0 0 12 12'
+                className='block fill-popover stroke-border group-data-[placement=bottom]:rotate-180 group-data-[placement=left]:-rotate-90 group-data-[placement=right]:rotate-90 forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]'
+              >
+                <path d='M0 0 L6 6 L12 0' />
+              </svg>
+            </OverlayArrow>
+          )}
+          <div
+            data-slot='popover-inner'
+            className='flex max-h-[inherit] flex-col overflow-y-auto has-[[slot=popover-header]]:gap-4'
           >
-            <path d='M0 0 L6 6 L12 0' />
-          </svg>
-        </OverlayArrow>
+            {typeof children === 'function' ? children(values) : children}
+          </div>
+        </>
       )}
-      {children}
     </AriaPopover>
   )
 }
 
-Popover.Content = PopoverContent
+const PopoverHeader = (props: ComponentProps<'div'>) => (
+  <div className={cn('flex flex-col gap-0.5 text-sm', props.className)} slot='popover-header' {...props} />
+)
 
-export { Popover, PopoverContent }
+const PopoverTitle = (props: ComponentProps<typeof Heading>) => (
+  <Heading className={cn('font-medium', props.className)} data-slot='popover-title' {...props} />
+)
+
+const PopoverDescription = (props: ComponentProps<'p'>) => (
+  <p className={cn('text-xs text-muted-foreground', props.className)} data-slot='popover-description' {...props} />
+)
+
+Popover.Content = PopoverContent
+Popover.Header = PopoverHeader
+Popover.Title = PopoverTitle
+Popover.Description = PopoverDescription
+
+export { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription }

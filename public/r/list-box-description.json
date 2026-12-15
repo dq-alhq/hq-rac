@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "list-box-description",
+  "title": "list-box-description",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/list-box"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/list-box/list-box-description.tsx",
+      "content": "import { Description, Title } from '@/components/ui/field'\nimport { ListBox } from '@/components/ui/list-box'\n\nexport default () => {\n  return (\n    <ListBox aria-label='Permissions' selectionMode='single'>\n      <ListBox.Item textValue='Read'>\n        <Title>Read</Title>\n        <Description>Read only</Description>\n      </ListBox.Item>\n      <ListBox.Item textValue='Write'>\n        <Title>Write</Title>\n        <Description>Read and write only</Description>\n      </ListBox.Item>\n      <ListBox.Item textValue='Admin'>\n        <Title>Admin</Title>\n        <Description>Full access</Description>\n      </ListBox.Item>\n    </ListBox>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command",
+  "title": "command",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/autocomplete",
+    "http://localhost:3000/r/dialog",
+    "http://localhost:3000/r/menu",
+    "http://localhost:3000/r/search-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/command.tsx",
+      "content": "'use client'\n\nimport { useEffect } from 'react'\nimport { type AutocompleteProps as AriaAutocompleteProps } from 'react-aria-components/Autocomplete'\nimport { type MenuProps as AriaMenuProps } from 'react-aria-components/Menu'\n\nimport { Autocomplete } from './autocomplete'\nimport { DialogContent } from './dialog'\nimport { MenuContent } from './menu'\nimport { SearchField } from './search-field'\n\nexport interface CommandProps<T> extends Omit<AriaAutocompleteProps, 'children'>, AriaMenuProps<T> {\n  isOpen: boolean\n  onOpenChange: (isOpen: boolean) => void\n  shortcut?: string\n}\n\nexport function Command<T>(props: CommandProps<T>) {\n  const { isOpen, onOpenChange, shortcut } = props\n\n  useEffect(() => {\n    const isMacUA = /mac(os|intosh)/i.test(navigator.userAgent)\n    const handleKeyDown = (e: KeyboardEvent) => {\n      if (e.key === (shortcut || 'j') && (isMacUA ? e.metaKey : e.ctrlKey)) {\n        e.preventDefault()\n        onOpenChange(true)\n      } else if (e.key === 'Escape') {\n        e.preventDefault()\n        onOpenChange(false)\n      }\n    }\n\n    document.addEventListener('keydown', handleKeyDown)\n    return () => document.removeEventListener('keydown', handleKeyDown)\n  }, [onOpenChange, shortcut])\n\n  return (\n    <DialogContent isDismissable isOpen={isOpen} onOpenChange={onOpenChange} className='flex max-h-[inherit] flex-col'>\n      <Autocomplete {...props}>\n        <SearchField autoFocus aria-label='Search commands' placeholder='Search commands' className='m-2' />\n        <MenuContent {...props} className='min-h-0 flex-1' renderEmptyState={() => 'No results found.'} />\n      </Autocomplete>\n    </DialogContent>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

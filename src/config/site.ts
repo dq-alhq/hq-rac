@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: 'HQ-RACUI',
-  url: import.meta.env.VITE_APP_URL ?? 'https://hq-racui.vercel.app',
+  name: 'HQ-RAC',
+  url: import.meta.env.VITE_APP_URL ?? 'https://hq-rac.vercel.app',
   description: 'HQ-UI is a collection of open source components for building modern web applications.',
   author: {
     username: 'dq-alhq',
@@ -8,10 +8,10 @@ export const siteConfig = {
     url: 'https://x.com/dqalhq',
   },
   links: {
-    github: 'https://github.com/dq-alhq/hq-racui',
+    github: 'https://github.com/dq-alhq/hq-rac',
   },
   repo: {
-    url: 'https://github.com/dq-alhq/hq-racui',
+    url: 'https://github.com/dq-alhq/hq-rac',
   },
   cli: {
     version: 'latest',

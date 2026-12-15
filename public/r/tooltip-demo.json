@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tooltip-demo",
+  "title": "tooltip-demo",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tooltip/tooltip-demo.tsx",
+      "content": "import { IconSettings } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Tooltip } from '@/components/ui/tooltip'\n\nexport default () => {\n  return (\n    <Tooltip>\n      <Button aria-label='Settings' variant='secondary' size='icon'>\n        <IconSettings />\n      </Button>\n      <Tooltip.Content>\n        Hello, I am a tooltip. You can put any content you want here, including buttons, switches, and other interactive\n        elements.\n      </Tooltip.Content>\n    </Tooltip>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

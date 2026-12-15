@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumbs",
+  "title": "breadcrumbs",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/link"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/breadcrumbs.tsx",
+      "content": "'use client'\n\nimport { IconChevronRight } from '@tabler/icons-react'\nimport { cn } from 'cn'\nimport { composeRenderProps } from 'react-aria-components'\nimport {\n  Breadcrumb as AriaBreadcrumb,\n  Breadcrumbs as AriaBreadcrumbs,\n  type BreadcrumbProps,\n  type BreadcrumbsProps,\n  type LinkProps,\n} from 'react-aria-components/Breadcrumbs'\n\nimport { Link } from './link'\n\nfunction Breadcrumbs<T>(props: BreadcrumbsProps<T>) {\n  return <AriaBreadcrumbs {...props} className={cn('flex gap-1', props.className)} />\n}\n\nfunction Breadcrumb(props: BreadcrumbProps & Omit<LinkProps, 'className'>) {\n  return (\n    <AriaBreadcrumb\n      {...props}\n      className={composeRenderProps(props.className, (className) =>\n        cn(\n          \"flex cursor-default items-center gap-1 has-[button]:p-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 **:[button]:-mx-1 has-[button]:[span]:p-0\",\n          className,\n        ),\n      )}\n    >\n      {({ isCurrent }) => (\n        <>\n          <Link\n            className={\n              isCurrent ? 'text-foreground' : 'text-muted-foreground hover:text-foreground data-pressed:text-foreground'\n            }\n            {...props}\n          />\n          {!isCurrent && <IconChevronRight className='text-muted-foreground' />}\n        </>\n      )}\n    </AriaBreadcrumb>\n  )\n}\n\nBreadcrumbs.Item = Breadcrumb\n\nexport { Breadcrumbs, Breadcrumb }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

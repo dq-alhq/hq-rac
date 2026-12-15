@@ -1,33 +1,35 @@
 'use client'
+
+import { cva } from 'class-variance-authority'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
-import { ToggleButton as RACToggleButton, type ToggleButtonProps } from 'react-aria-components/ToggleButton'
+import { ToggleButton as AriaToggleButton, type ToggleButtonProps } from 'react-aria-components/ToggleButton'
 import {
-  ToggleButtonGroup as RACToggleButtonGroup,
+  ToggleButtonGroup as AriaToggleButtonGroup,
   type ToggleButtonGroupProps,
+  type Key,
 } from 'react-aria-components/ToggleButtonGroup'
-import { tv } from 'tailwind-variants'
 
-import { focusRing } from './utils'
-
-let toggleStyles = tv({
-  extend: focusRing,
-  base: 'relative box-border inline-flex h-9 cursor-default items-center justify-center gap-2 rounded-lg border border-black/10 px-3.5 text-center font-sans text-sm transition forced-color-adjust-none [-webkit-tap-highlight-color:transparent] dark:border-white/10 [&:has(>svg:only-child)]:aspect-square [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:px-0',
-  variants: {
-    isSelected: {
-      false:
-        'bg-neutral-50 text-neutral-800 hover:bg-neutral-100 dark:bg-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-600 forced-colors:bg-[ButtonFace]! forced-colors:text-[ButtonText]! pressed:bg-neutral-200 dark:pressed:bg-neutral-500',
-      true: 'bg-neutral-700 text-white hover:bg-neutral-800 dark:bg-neutral-300 dark:text-black dark:hover:bg-neutral-200 forced-colors:bg-[Highlight]! forced-colors:text-[HighlightText]! pressed:bg-neutral-900 dark:pressed:bg-neutral-100',
-    },
-    isDisabled: {
-      true: 'border-transparent bg-neutral-100 text-neutral-300 dark:border-transparent dark:bg-neutral-800 dark:text-neutral-600 forced-colors:bg-[ButtonFace]! forced-colors:text-[GrayText]!',
+const toggleStyles = cva(
+  "relative box-border inline-flex h-8 cursor-default items-center justify-center gap-2 rounded-lg border px-3.5 text-center text-sm transition forced-color-adjust-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring/50 data-pressed:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&:has(>svg:only-child)]:aspect-square [&:has(>svg:only-child)]:h-8 [&:has(>svg:only-child)]:px-0",
+  {
+    variants: {
+      isSelected: {
+        false:
+          'hover:bg-muted data-pressed:bg-accent/20 dark:data-pressed:bg-accent/30 forced-colors:bg-[ButtonFace]! forced-colors:text-[ButtonText]!',
+        true: 'border-ring bg-accent text-accent-foreground hover:bg-accent/80 data-pressed:bg-accent/90 forced-colors:bg-[Highlight]! forced-colors:text-[HighlightText]!',
+      },
+      isDisabled: {
+        true: 'opacity-50 forced-colors:bg-[ButtonFace]! forced-colors:text-[GrayText]!',
+      },
     },
   },
-})
+)
 
-export function ToggleButton(props: ToggleButtonProps) {
+function Toggle(props: ToggleButtonProps) {
   return (
-    <RACToggleButton
+    <AriaToggleButton
       {...props}
+      data-slot='control'
       className={composeRenderProps(props.className, (className, renderProps) =>
         toggleStyles({ ...renderProps, className }),
       )}
@@ -35,19 +37,19 @@ export function ToggleButton(props: ToggleButtonProps) {
   )
 }
 
-const toggleGroupStyles = tv({
-  base: 'flex gap-1',
+const toggleGroupStyles = cva('group/toggle-group flex gap-0', {
   variants: {
     orientation: {
-      horizontal: 'flex-row',
+      horizontal:
+        'flex-row **:data-[slot=control]:rounded-none **:data-[slot=control]:not-first:border-l-0 **:data-[slot=control]:first:rounded-l-lg **:data-[slot=control]:last:rounded-r-lg',
       vertical: 'flex-col',
     },
   },
 })
 
-export function ToggleButtonGroup(props: ToggleButtonGroupProps) {
+function ToggleGroup(props: ToggleButtonGroupProps) {
   return (
-    <RACToggleButtonGroup
+    <AriaToggleButtonGroup
       {...props}
       className={composeRenderProps(props.className, (className, renderProps) =>
         toggleGroupStyles({ ...renderProps, className }),
@@ -55,3 +57,8 @@ export function ToggleButtonGroup(props: ToggleButtonGroupProps) {
     />
   )
 }
+
+ToggleGroup.Item = Toggle
+
+export { Toggle, ToggleGroup }
+export type { Key }

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-column-resize",
+  "title": "table-column-resize",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-column-resize.tsx",
+      "content": "import { Table } from '@/components/ui/table'\n\nexport default () => {\n  const rows = [\n    {\n      id: 1,\n      name: '2022 Roadmap Proposal Revision 012822 Copy (2)',\n      date: 'November 27, 2022 at 4:56PM',\n      size: '214 KB',\n    },\n    { id: 2, name: 'Budget', date: 'January 27, 2021 at 1:56AM', size: '14 MB' },\n    { id: 3, name: 'Welcome Email Template', date: 'July 24, 2022 at 2:48 PM', size: '20 KB' },\n    { id: 4, name: 'Job Posting_8301', date: 'May 30, 2025', size: '139 KB' },\n  ]\n  return (\n    <Table allowResize aria-label='Table with resizable columns'>\n      <Table.Header>\n        <Table.Column id='file' isRowHeader maxWidth={500}>\n          File Name\n        </Table.Column>\n        <Table.Column id='size' defaultWidth={80}>\n          Size\n        </Table.Column>\n        <Table.Column id='date' minWidth={100}>\n          Date Modified\n        </Table.Column>\n      </Table.Header>\n      <Table.Body items={rows}>\n        {(item) => (\n          <Table.Row>\n            <Table.Cell>{item.name}</Table.Cell>\n            <Table.Cell>{item.size}</Table.Cell>\n            <Table.Cell>{item.date}</Table.Cell>\n          </Table.Row>\n        )}\n      </Table.Body>\n    </Table>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

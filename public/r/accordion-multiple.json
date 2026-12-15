@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "accordion-multiple",
+  "title": "accordion-multiple",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/accordion"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/accordion/accordion-multiple.tsx",
+      "content": "import { Accordion } from '@/components/ui/accordion'\n\nexport default () => {\n  const items = [\n    {\n      value: 'item-1',\n      trigger:\n        'What are the key considerations when implementing a comprehensive enterprise-level authentication system?',\n      content:\n        \"Implementing a robust enterprise authentication system requires careful consideration of multiple factors. This includes secure password hashing and storage, multi-factor authentication (MFA) implementation, session management, OAuth2 and SSO integration, regular security audits, rate limiting to prevent brute force attacks, and maintaining detailed audit logs. Additionally, you'll need to consider scalability, performance impact, and compliance with relevant data protection regulations such as GDPR or HIPAA.\",\n    },\n    {\n      value: 'item-2',\n      trigger:\n        'How does modern distributed system architecture handle eventual consistency and data synchronization across multiple regions?',\n      content:\n        \"Modern distributed systems employ various strategies to maintain data consistency across regions. This often involves using techniques like CRDT (Conflict-Free Replicated Data Types), vector clocks, and gossip protocols. Systems might implement event sourcing patterns, utilize message queues for asynchronous updates, and employ sophisticated conflict resolution strategies. Popular solutions like Amazon's DynamoDB and Google's Spanner demonstrate different approaches to solving these challenges, balancing between consistency, availability, and partition tolerance as described in the CAP theorem.\",\n    },\n  ]\n\n  return (\n    <Accordion allowsMultipleExpanded className='mx-auto max-w-lg'>\n      {items.map((item) => (\n        <Accordion.Item id={item.value} key={item.value}>\n          <Accordion.Trigger>{item.trigger}</Accordion.Trigger>\n          <Accordion.Content>{item.content}</Accordion.Content>\n        </Accordion.Item>\n      ))}\n    </Accordion>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

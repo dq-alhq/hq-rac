@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "accordion-disabled",
+  "title": "accordion-disabled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/accordion"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/accordion/accordion-disabled.tsx",
+      "content": "import { Accordion } from '@/components/ui/accordion'\n\nexport default () => {\n  return (\n    <Accordion className='w-full' isDisabled>\n      <Accordion.Item id='item-1'>\n        <Accordion.Trigger>Can I access my account history?</Accordion.Trigger>\n        <Accordion.Content>\n          Yes, you can view your complete account history including all transactions, plan changes, and support tickets\n          in the Account History section of your dashboard.\n        </Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item id='item-2'>\n        <Accordion.Trigger>Premium feature information</Accordion.Trigger>\n        <Accordion.Content>\n          This section contains information about premium features. Upgrade your plan to access this content.\n        </Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item id='item-3'>\n        <Accordion.Trigger>How do I update my email address?</Accordion.Trigger>\n        <Accordion.Content>\n          You can update your email address in your account settings. You&apos;ll receive a verification email at your\n          new address to confirm the change.\n        </Accordion.Content>\n      </Accordion.Item>\n    </Accordion>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

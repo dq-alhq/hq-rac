@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "alert-demo",
+  "title": "alert-demo",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/alert"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/alert/alert-demo.tsx",
+      "content": "import { IconCircleCheck, IconInfoCircle } from '@tabler/icons-react'\n\nimport { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'\n\nexport default () => {\n  return (\n    <div className='grid w-full max-w-md items-start gap-4'>\n      <Alert>\n        <IconCircleCheck />\n        <AlertTitle>Payment successful</AlertTitle>\n        <AlertDescription>\n          Your payment of $29.99 has been processed. A receipt has been sent to your email address.\n        </AlertDescription>\n      </Alert>\n      <Alert>\n        <IconInfoCircle />\n        <AlertTitle>New feature available</AlertTitle>\n        <AlertDescription>\n          We&apos;ve added dark mode support. You can enable it in your account settings.\n        </AlertDescription>\n      </Alert>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

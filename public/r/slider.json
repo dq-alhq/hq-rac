@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "title": "slider",
+  "dependencies": [
+    "class-variance-authority",
+    "cn",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/slider.tsx",
+      "content": "'use client'\n\nimport { cva } from 'class-variance-authority'\nimport { cn } from 'cn'\nimport { composeRenderProps } from 'react-aria-components/composeRenderProps'\nimport {\n  Slider as AriaSlider,\n  type SliderProps as AriaSliderProps,\n  SliderOutput,\n  SliderThumb,\n  SliderTrack,\n  SliderFill,\n} from 'react-aria-components/Slider'\n\nimport { Label } from './field'\n\nconst trackStyles = cva('relative rounded-lg', {\n  variants: {\n    orientation: {\n      horizontal: 'h-1 w-full',\n      vertical: 'ml-[50%] h-full w-1 translate-x-[-50%]',\n    },\n    isDisabled: {\n      false: 'bg-input forced-colors:bg-[ButtonBorder]',\n      true: 'opacity-50 forced-colors:bg-[ButtonBorder]',\n    },\n  },\n})\n\nconst fillStyles = cva('rounded-lg', {\n  variants: {\n    isDisabled: {\n      false: 'bg-primary forced-colors:bg-[Highlight]',\n      true: 'opacity-50 forced-colors:bg-[GrayText]',\n    },\n  },\n})\n\nconst thumbStyles = cva(\n  'size-3 rounded-lg border border-ring bg-white transition-[color,box-shadow] group-data-[orientation=horizontal]:mt-3 group-data-[orientation=vertical]:ml-1.5 focus-visible:ring-2 focus-visible:ring-ring/50',\n  {\n    variants: {\n      isHovered: {\n        true: 'ring-2 ring-ring/50 forced-colors:bg-[Highlight]',\n      },\n      isDragging: {\n        true: 'ring-3 ring-ring/50 forced-colors:bg-[ButtonBorder]',\n      },\n      isDisabled: {\n        true: 'opacity-50 forced-colors:border-[GrayText]',\n      },\n    },\n  },\n)\n\nexport interface SliderProps<T> extends AriaSliderProps<T> {\n  /** Label for the slider. */\n  label?: string\n  /** Aria labels for each thumb. */\n  thumbLabels?: string[]\n  /**\n   * The offset from which to start the fill.\n   *\n   * @default 0\n   */\n  fillOffset?: number\n  showOutput?: boolean\n}\n\nexport function Slider<T extends number | number[]>({ label, thumbLabels, fillOffset, ...props }: SliderProps<T>) {\n  return (\n    <AriaSlider\n      {...props}\n      className={composeRenderProps(props.className, (className) =>\n        cn(\n          'grid-cols-[1fr_auto] flex-col items-center gap-2 data-[orientation=horizontal]:grid data-[orientation=horizontal]:w-full data-[orientation=vertical]:flex',\n          className,\n        ),\n      )}\n    >\n      {label && <Label>{label}</Label>}\n      {props.showOutput && (\n        <SliderOutput\n          className={\n            'ms-auto text-sm text-muted-foreground data-[orientation=vertical]:hidden ' + (!label ? '-me-2' : '')\n          }\n        />\n      )}\n      <SliderTrack className='group col-span-2 flex items-center data-[orientation=horizontal]:h-5 data-[orientation=vertical]:h-38 data-[orientation=vertical]:w-5'>\n        {({ state, ...renderProps }) => (\n          <>\n            <div className={trackStyles(renderProps)}>\n              <SliderFill offset={fillOffset} className={fillStyles(renderProps)} />\n            </div>\n            {state.values.map((_, i) => (\n              <SliderThumb key={i} index={i} aria-label={thumbLabels?.[i]} className={thumbStyles} />\n            ))}\n          </>\n        )}\n      </SliderTrack>\n    </AriaSlider>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

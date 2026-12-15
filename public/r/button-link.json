@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "button-link",
+  "title": "button-link",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/button/button-link.tsx",
+      "content": "import { LinkButton } from '@/components/ui/button'\n\nexport default () => {\n  return (\n    <div className='flex flex-wrap gap-2'>\n      <LinkButton href='https://react.dev' target='_blank'>\n        Browse More ...\n      </LinkButton>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

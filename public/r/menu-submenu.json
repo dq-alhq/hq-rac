@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-submenu",
+  "title": "menu-submenu",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-submenu.tsx",
+      "content": "import {\n  IconBrandFacebook,\n  IconBrandInstagram,\n  IconBrandTiktok,\n  IconClipboard,\n  IconCopy,\n  IconCut,\n  IconDots,\n  IconMail,\n  IconSend,\n} from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Description, Title } from '@/components/ui/field'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu>\n      <Button aria-label='Actions' variant='secondary'>\n        <IconDots />\n      </Button>\n      <Menu.Content>\n        <Menu.Item textValue='Copy' shortcut='⌘C'>\n          <IconCopy />\n          <Title>Copy</Title>\n          <Description>Copy the selected text</Description>\n        </Menu.Item>\n        <Menu.Item textValue='Cut' shortcut='⌘X'>\n          <IconCut />\n          <Title>Cut</Title>\n          <Description>Cut the selected text</Description>\n        </Menu.Item>\n        <Menu.Item textValue='Paste' shortcut='⌘V'>\n          <IconClipboard />\n          <Title>Paste</Title>\n          <Description>Paste the copied text</Description>\n        </Menu.Item>\n        <Menu.Separator />\n        <Menu.SubMenu>\n          <Menu.Item textValue='Share' shortcut='⇧⌘S'>\n            <IconSend />\n            Share\n          </Menu.Item>\n          <Menu.Content>\n            <Menu.Item textValue='Email' shortcut='⇧⌘E'>\n              <IconMail />\n              Email\n            </Menu.Item>\n            <Menu.Item textValue='Facebook' shortcut='⇧⌘F'>\n              <IconBrandFacebook />\n              Facebook\n            </Menu.Item>\n            <Menu.Item textValue='Instagram' shortcut='⇧⌘I'>\n              <IconBrandInstagram />\n              Instagram\n            </Menu.Item>\n            <Menu.Item textValue='TikTok' shortcut='⇧⌘T'>\n              <IconBrandTiktok />\n              TikTok\n            </Menu.Item>\n          </Menu.Content>\n        </Menu.SubMenu>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

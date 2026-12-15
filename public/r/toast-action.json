@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toast-action",
+  "title": "toast-action",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/toast"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toast/toast-action.tsx",
+      "content": "import { IconArrowBackUp, IconTrash } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { toast } from '@/components/ui/toast'\n\nexport default () => {\n  return (\n    <div className='flex flex-wrap gap-2'>\n      <Button\n        variant='destructive'\n        onPress={() => {\n          let undone = false\n          const warn = toast.warning('Delete items?', {\n            description: 'This action cannot be undone.',\n            actionLabel: (\n              <>\n                <IconArrowBackUp /> Undo\n              </>\n            ),\n            onAction: () => {\n              undone = true\n              toast.dismiss(warn)\n              toast.success('Items restored.')\n            },\n            onClose: () => {\n              if (!undone) {\n                toast.success('Items deleted successfully!')\n              }\n            },\n          })\n        }}\n      >\n        <IconTrash /> Delete\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

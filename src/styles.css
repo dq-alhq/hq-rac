@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@plugin "tailwindcss-react-aria-components";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -521,10 +520,6 @@
   --scroll-fade-mask: none;
 }
 
-.shiki {
-  background-color: var(--shiki-light-bg);
-}
-
 .shiki span {
   color: var(--shiki-light);
 }
@@ -543,7 +538,6 @@
 html.dark .shiki,
 html.dark .shiki span {
   color: var(--shiki-dark) !important;
-  background-color: var(--color-shiki-bg) !important;
 }
 
 [data-theme*=' '] {
@@ -635,7 +629,7 @@ code[data-line-numbers] > [data-line]::before {
 }
 
 [data-highlighted-line] {
-  @apply -ml-4 border-l border-blue-400 bg-gradient-to-r from-blue-600/10 via-(--shiki-bg) to-(--shiki-bg) pl-4;
+  @apply -ml-4 border-l border-ring bg-linear-to-r from-primary/10 via-muted to-transparent pl-4;
 }
 
 [data-highlighted-chars] {

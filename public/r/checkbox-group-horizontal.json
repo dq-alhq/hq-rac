@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "checkbox-group-horizontal",
+  "title": "checkbox-group-horizontal",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/checkbox"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/checkbox/checkbox-group-horizontal.tsx",
+      "content": "import { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'\n\nexport default () => {\n  return (\n    <div>\n      <CheckboxGroup orientation='horizontal' label='Email Notification Preferences'>\n        <Checkbox value='product'>Product Updates</Checkbox>\n        <Checkbox value='security'>Security Alerts</Checkbox>\n        <Checkbox value='marketing'>Marketing Emails</Checkbox>\n      </CheckboxGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

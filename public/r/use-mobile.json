@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-mobile",
+  "files": [
+    {
+      "path": "src/hooks/use-mobile.ts",
+      "content": "import { useSyncExternalStore } from 'react'\n\nconst MOBILE_BREAKPOINT = 768\n\nconst mediaQuery = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`\n\nfunction subscribe(callback: () => void) {\n  const mql = window.matchMedia(mediaQuery)\n\n  mql.addEventListener('change', callback)\n\n  return () => mql.removeEventListener('change', callback)\n}\n\nfunction getSnapshot() {\n  return window.matchMedia(mediaQuery).matches\n}\n\nfunction getServerSnapshot() {\n  return false\n}\n\nexport function useIsMobile() {\n  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

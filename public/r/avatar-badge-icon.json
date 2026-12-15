@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "avatar-badge-icon",
+  "title": "avatar-badge-icon",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/avatar/avatar-badge-icon.tsx",
+      "content": "import { IconPlus } from \"@tabler/icons-react\"\nimport { Avatar } from \"@/components/ui/avatar\"\n\nexport default () => {\n  return (\n    <Avatar className=\"grayscale\">\n      <Avatar.Image alt=\"@pranathip\" src=\"https://github.com/pranathip.png\" />\n      <Avatar.Fallback>PP</Avatar.Fallback>\n      <Avatar.Badge>\n        <IconPlus />\n      </Avatar.Badge>\n    </Avatar>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

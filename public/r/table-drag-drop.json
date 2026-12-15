@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "table-drag-drop",
+  "title": "table-drag-drop",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/table"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/table/table-drag-drop.tsx",
+      "content": "import { Collection } from 'react-aria-components/Collection'\nimport { useDragAndDrop } from 'react-aria-components/useDragAndDrop'\nimport { useTreeData } from 'react-aria-components/useTreeData'\n\nimport { Table } from '@/components/ui/table'\n\nexport default () => {\n  const tree = useTreeData({\n    initialItems: [\n      {\n        id: '1',\n        title: 'Documents',\n        type: 'Directory',\n        date: '10/20/2025',\n        children: [\n          {\n            id: '2',\n            title: 'Project',\n            type: 'Directory',\n            date: '8/2/2025',\n            children: [\n              { id: '3', title: 'Weekly Report', type: 'File', date: '7/10/2025', children: [] },\n              { id: '4', title: 'Budget', type: 'File', date: '8/20/2025', children: [] },\n            ],\n          },\n        ],\n      },\n      {\n        id: '5',\n        title: 'Photos',\n        type: 'Directory',\n        date: '2/3/2026',\n        children: [\n          { id: '6', title: 'Image 1', type: 'File', date: '1/23/2026', children: [] },\n          { id: '7', title: 'Image 2', type: 'File', date: '2/3/2026', children: [] },\n        ],\n      },\n    ],\n  })\n\n  const { dragAndDropHooks } = useDragAndDrop({\n    getItems: (_keys, items: typeof tree.items) => items.map((item) => ({ 'text/plain': item.value.title })),\n    onMove(e) {\n      if (e.target.dropPosition === 'before') {\n        tree.moveBefore(e.target.key, e.keys)\n      } else if (e.target.dropPosition === 'after') {\n        tree.moveAfter(e.target.key, e.keys)\n      } else if (e.target.dropPosition === 'on') {\n        // Move items to become children of the target\n        const targetNode = tree.getItem(e.target.key)\n        if (targetNode) {\n          const targetIndex = targetNode.children ? targetNode.children.length : 0\n          const keyArray = Array.from(e.keys)\n          for (let i = 0; i < keyArray.length; i++) {\n            tree.move(keyArray[i], e.target.key, targetIndex + i)\n          }\n        }\n      }\n    },\n  })\n\n  return (\n    <Table\n      aria-label='Files'\n      selectionMode='multiple'\n      treeColumn='name'\n      defaultExpandedKeys={['5']}\n      dragAndDropHooks={dragAndDropHooks}\n    >\n      <Table.Header>\n        <Table.Column id='name' isRowHeader>\n          Name\n        </Table.Column>\n        <Table.Column id='type'>Type</Table.Column>\n        <Table.Column id='date'>Date Modified</Table.Column>\n      </Table.Header>\n      <Table.Body items={tree.items}>\n        {function renderItem(item) {\n          return (\n            <Table.Row id={item.key}>\n              <Table.Cell>{item.value.title}</Table.Cell>\n              <Table.Cell>{item.value.type}</Table.Cell>\n              <Table.Cell>{item.value.date}</Table.Cell>\n              {item.children && <Collection items={item.children}>{renderItem}</Collection>}\n            </Table.Row>\n          )\n        }}\n      </Table.Body>\n    </Table>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

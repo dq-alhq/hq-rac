@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "calendar-display-duration",
+  "title": "calendar-display-duration",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/calendar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/calendar/calendar-display-duration.tsx",
+      "content": "import { Calendar } from '@/components/ui/calendar'\n\nexport default () => {\n  return <Calendar aria-label='Appointment date' visibleDuration={{ months: 2 }} />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}
