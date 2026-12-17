@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox",
+  "title": "combobox",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/list-box",
+    "http://localhost:3000/r/popover",
+    "http://localhost:3000/r/tag-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/combobox.tsx",
+      "content": "'use client'\n\nimport type { ReactNode } from 'react'\n\nimport { IconChevronDown } from '@tabler/icons-react'\nimport { cn } from 'cn'\nimport {\n  ComboBox as AriaComboBox,\n  type ComboBoxProps as AriaComboBoxProps,\n  ComboBoxValue,\n  ListBox,\n  type ListBoxItemProps,\n  type ValidationResult,\n  type Key,\n} from 'react-aria-components/ComboBox'\n\nimport { Description, FieldError, Group, Input, Label } from './field'\nimport { FieldButton } from './field'\nimport { DropdownItem, DropdownSection, type DropdownSectionProps } from './list-box'\nimport { PopoverContent } from './popover'\nimport { Tag, TagGroup } from './tag-group'\n\nexport interface ComboBoxProps<T, M extends 'single' | 'multiple'> extends Omit<AriaComboBoxProps<T, M>, 'children'> {\n  label?: string\n  description?: string | null\n  errorMessage?: string | ((validation: ValidationResult) => string)\n  placeholder?: string\n  children: ReactNode | ((item: T) => ReactNode)\n}\n\nfunction Combobox<T, M extends 'single' | 'multiple' = 'single'>({\n  label,\n  description,\n  errorMessage,\n  children,\n  items,\n  ...props\n}: ComboBoxProps<T, M>) {\n  return (\n    <AriaComboBox\n      {...props}\n      menuTrigger={props.menuTrigger ?? 'focus'}\n      className={cn('group flex flex-col gap-1', props.className)}\n    >\n      {label && <Label>{label}</Label>}\n      <Group className={props.selectionMode === 'multiple' ? 'h-auto min-h-8 items-end py-1.25' : ''}>\n        {props.selectionMode === 'multiple' ? (\n          <>\n            <ComboBoxValue<T> className='flex w-full flex-wrap items-center'>\n              {({ state }) => (\n                <>\n                  <TagGroup\n                    aria-label='Items'\n                    className={state?.selectedItems.length > 0 ? 'inline-flex pl-1.5' : 'hidden'}\n                    items={state.selectedItems.filter((item) => item.key != null)}\n                    onRemove={(keys) => {\n                      if (Array.isArray(state.value)) {\n                        state.setValue(state.value.filter((k) => !keys.has(k)))\n                      }\n                    }}\n                  >\n                    {(item) => (\n                      <Tag id={item.key} textValue={item.textValue}>\n                        {item.textValue}\n                      </Tag>\n                    )}\n                  </TagGroup>\n                  <Input\n                    className='-my-1.5'\n                    onKeyDown={(e) => {\n                      if (\n                        e.key === 'Backspace' &&\n                        e.currentTarget.value === '' &&\n                        Array.isArray(state?.value) &&\n                        state.value.length > 0\n                      ) {\n                        e.preventDefault()\n                        state.setValue(state.value.slice(0, -1))\n                      }\n                    }}\n                  />\n                </>\n              )}\n            </ComboBoxValue>\n          </>\n        ) : (\n          <Input className='ps-2.5 pe-1' />\n        )}\n        <FieldButton>\n          <IconChevronDown aria-hidden />\n        </FieldButton>\n      </Group>\n      {description && <Description>{description}</Description>}\n      <FieldError>{errorMessage}</FieldError>\n      <PopoverContent className='w-(--trigger-width)'>\n        <ListBox items={items} className='box-border p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)]'>\n          {children}\n        </ListBox>\n      </PopoverContent>\n    </AriaComboBox>\n  )\n}\n\nfunction ComboboxItem(props: ListBoxItemProps) {\n  return <DropdownItem {...props} />\n}\n\nfunction ComboboxSection<T>(props: DropdownSectionProps<T>) {\n  return <DropdownSection {...props} />\n}\n\nCombobox.Item = ComboboxItem\nCombobox.Section = ComboboxSection\n\nexport { Combobox, ComboboxItem, ComboboxSection }\nexport type { Key }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

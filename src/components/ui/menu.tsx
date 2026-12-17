@@ -1,5 +1,7 @@
 'use client'
 
+import type { AutocompleteProps } from 'react-aria-components'
+
 import { IconCheck, IconChevronRight } from '@tabler/icons-react'
 import { cn } from 'cn'
 import { Children, type ComponentProps, type ReactElement } from 'react'
@@ -46,10 +48,13 @@ function Menu(props: MenuProps) {
   )
 }
 
-function MenuContent<T>(props: MenuContentProps<T> & { isSearchable?: boolean }) {
+function MenuContent<T>(
+  props: MenuContentProps<T> & Omit<AutocompleteProps, 'children'> & { isSearchable?: boolean; isPending?: boolean },
+) {
   return props.isSearchable ? (
-    <Autocomplete>
+    <Autocomplete {...props}>
       <SearchField
+        isPending={props.isPending}
         className='sticky top-0 z-10 border-b backdrop-blur-md supports-[-moz-appearance:none]:bg-popover'
         aria-label='Search'
         placeholder='Search...'
@@ -110,7 +115,6 @@ function MenuSeparator(props: SeparatorProps) {
 
 interface MenuSectionProps<T> extends AriaMenuSectionProps<T> {
   title?: string
-  items?: any
 }
 
 function MenuSection<T>(props: MenuSectionProps<T>) {

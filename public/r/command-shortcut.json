@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "command-shortcut",
+  "title": "command-shortcut",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/command",
+    "http://localhost:3000/r/kbd"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/command/command-shortcut.tsx",
+      "content": "import { useState } from 'react'\n\nimport { Command } from '@/components/ui/command'\nimport { Kbd } from '@/components/ui/kbd'\n\nexport default () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <span className='text-sm'>\n        Press <Kbd>⌘/</Kbd> to Open\n      </span>\n      <Command.Dialog>\n        <Command shortcut='/' isOpen={isOpen} onOpenChange={setIsOpen}>\n          <Command.Item>Create new file...</Command.Item>\n          <Command.Item>Create new folder...</Command.Item>\n          <Command.Item>Assign to...</Command.Item>\n          <Command.Item>Assign to me</Command.Item>\n          <Command.Item>Change status...</Command.Item>\n          <Command.Item>Change priority...</Command.Item>\n          <Command.Item>Add label...</Command.Item>\n          <Command.Item>Remove label...</Command.Item>\n        </Command>\n      </Command.Dialog>\n    </>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -57,7 +57,7 @@ export default () => {
       <Menu>
         <Button variant='outline' className='group'>
           Actions...
-          <IconChevronDown className='decoration-200 transition-transform group-pressed:rotate-180' />
+          <IconChevronDown className='group-pressed:rotate-180 decoration-200 transition-transform' />
         </Button>
         <Menu.Content>
           <Menu.Item onAction={() => setState('delete')}>

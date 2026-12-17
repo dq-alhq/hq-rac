@@ -17,7 +17,7 @@ const Kbd = ({ className, ...props }: ComponentProps<typeof Keyboard>) => (
 )
 
 const KbdGroup = ({ className, ...props }: ComponentProps<'div'>) => (
-  <kbd className={cn('inline-flex items-center gap-1', className)} data-slot='kbd-group' {...props} />
+  <kbd className={cn('inline-flex items-center gap-0.5', className)} data-slot='kbd-group' {...props} />
 )
 
 Kbd.Group = KbdGroup

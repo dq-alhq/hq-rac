@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "dialog-scrollable-content",
+  "title": "dialog-scrollable-content",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/dialog"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/dialog/dialog-scrollable-content.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Dialog } from '@/components/ui/dialog'\n\nexport default () => {\n  return (\n    <Dialog>\n      <Button variant='outline'>Scrollable Content</Button>\n      <Dialog.Content>\n        <Dialog.Header>\n          <Dialog.Title>Scrollable Content</Dialog.Title>\n          <Dialog.Description>This is a dialog. with scrollable content.</Dialog.Description>\n        </Dialog.Header>\n        <Dialog.Body>\n          {Array.from({ length: 10 }).map((_, index) => (\n            <p className='mb-4 leading-normal' key={index}>\n              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et\n              dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex\n              ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu\n              fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt\n              mollit anim id est laborum.\n            </p>\n          ))}\n        </Dialog.Body>\n      </Dialog.Content>\n    </Dialog>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -30,11 +30,11 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   return (
     <AriaCheckboxGroup
       data-orientation={props.orientation ?? 'vertical'}
-      {...props}
       className={composeRenderProps(props.className, (className) => cn('group flex flex-col gap-1', className))}
+      {...props}
     >
-      <Label>{props.label}</Label>
-      <div className='flex gap-2 group-data-orientation-horizontal:gap-4 group-data-orientation-vertical:flex-col'>
+      {props.label && <Label>{props.label}</Label>}
+      <div className='flex gap-2 group-data-[orientation=horizontal]:gap-4 group-data-[orientation=vertical]:flex-col'>
         {props.children}
       </div>
       {props.description && <Description>{props.description}</Description>}
@@ -65,10 +65,10 @@ const boxStyles = cva(
         true: 'border-accent bg-accent forced-colors:[--color:Highlight]!',
       },
       isInvalid: {
-        true: 'border-destructive dark:border-destructive forced-colors:[--color:Mark]!',
+        true: 'border-destructive! bg-destructive dark:border-destructive! forced-colors:[--color:Mark]!',
       },
       isDisabled: {
-        true: 'opacity-50 forced-colors:[--color:GrayText]!',
+        true: 'forced-colors:[--color:GrayText]!',
       },
     },
   },

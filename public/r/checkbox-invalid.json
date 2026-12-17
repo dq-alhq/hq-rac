@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "checkbox-invalid",
+  "title": "checkbox-invalid",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/checkbox",
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/checkbox/checkbox-invalid.tsx",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form>\n      <Checkbox name='term' isInvalid>\n        Accept Terms and Conditions\n      </Checkbox>\n    </Form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

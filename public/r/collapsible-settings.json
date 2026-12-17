@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "collapsible-settings",
+  "title": "collapsible-settings",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/card",
+    "http://localhost:3000/r/collapsible",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/number-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/disclosure/collapsible-settings.tsx",
+      "content": "'use client'\n\nimport { IconMaximize, IconMinimize } from '@tabler/icons-react'\nimport { useState } from 'react'\n\nimport { Button } from '@/components/ui/button'\nimport { Card } from '@/components/ui/card'\nimport { Collapsible } from '@/components/ui/collapsible'\nimport { FieldGroup } from '@/components/ui/field'\nimport { NumberField } from '@/components/ui/number-field'\n\nexport default () => {\n  const [isOpen, setIsOpen] = useState(false)\n\n  return (\n    <Card className='mx-auto w-full max-w-xs' size='sm'>\n      <Card.Header>\n        <Card.Title>Radius</Card.Title>\n        <Card.Description>Set the corner radius of the element.</Card.Description>\n      </Card.Header>\n      <Card.Content>\n        <Collapsible isExpanded={isOpen} onExpandedChange={setIsOpen} className='flex items-start gap-2'>\n          <FieldGroup className='grid w-full grid-cols-2 gap-2'>\n            <NumberField aria-label='Radius X' id='radius-x' placeholder='0' defaultValue={0} />\n            <NumberField aria-label='Radius Y' id='radius-y' placeholder='0' defaultValue={0} />\n            <Collapsible.Content className='col-span-full grid grid-cols-2 gap-2'>\n              <NumberField aria-label='Radius X' id='radius-x' placeholder='0' defaultValue={0} />\n              <NumberField aria-label='Radius Y' id='radius-y' placeholder='0' defaultValue={0} />\n            </Collapsible.Content>\n          </FieldGroup>\n          <Button slot='trigger' variant='outline' size='icon'>\n            {isOpen ? <IconMinimize /> : <IconMaximize />}\n          </Button>\n        </Collapsible>\n      </Card.Content>\n    </Card>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "card-edge-to-edge",
+  "title": "card-edge-to-edge",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/card"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/card/card-edge-to-edge.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport { Card } from \"@/components/ui/card\"\n\nexport default () => {\n  return (\n    <Card className=\"mx-auto w-full max-w-sm\">\n      <Card.Header>\n        <Card.Title>Terms of Service</Card.Title>\n        <Card.Description>Review the terms before accepting the agreement.</Card.Description>\n      </Card.Header>\n      <Card.Content className=\"-mb-(--card-spacing)\">\n        <div className=\"bg-muted/50 -mx-(--card-spacing) max-h-48 space-y-4 overflow-y-scroll border-t px-(--card-spacing) py-4 text-sm leading-relaxed\">\n          <p>\n            These terms govern your use of the workspace, including access to shared documents, project files, and\n            collaboration tools.\n          </p>\n          <p>\n            You are responsible for the content you upload and for ensuring that your team has the appropriate\n            permissions to view or edit it.\n          </p>\n          <p>\n            We may update features or limits as the service evolves. When those changes materially affect your workflow,\n            we will notify your workspace administrators.\n          </p>\n          <p>\n            By continuing, you agree to keep your account credentials secure and to follow your organization&apos;s\n            acceptable use policies.\n          </p>\n        </div>\n      </Card.Content>\n      <Card.Footer className=\"justify-end gap-2\">\n        <Button variant=\"outline\">Decline</Button>\n        <Button>Accept</Button>\n      </Card.Footer>\n    </Card>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

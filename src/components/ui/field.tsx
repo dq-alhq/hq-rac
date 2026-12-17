@@ -156,7 +156,7 @@ function FieldText(props: ComponentProps<'span'>) {
 }
 
 function Form({ className, ...props }: FormProps) {
-  return <AriaForm className={cn('flex flex-col gap-4', className)} {...props} />
+  return <AriaForm className={cn('flex h-[inherit] flex-col gap-4', className)} {...props} />
 }
 
 const FieldSet = ({ className, ...props }: ComponentProps<'fieldset'>) => (

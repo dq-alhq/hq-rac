@@ -1,16 +1,15 @@
-import { IconCode, IconDownload, IconTextWrap } from '@tabler/icons-react'
+import { IconCode } from '@tabler/icons-react'
 import { cn } from 'cn'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useState } from 'react'
 
 import { previews } from '@/components/samples/generated/previews'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { siteConfig } from '@/config/site'
-import { useHighlightedCode } from '@/hooks/use-highlighted-code'
+import { useRegistry } from '@/hooks/use-fetch-registry'
 
-import { CodeBlock } from '../ui/code-block'
+import { BlockCodeClient } from './block-code-client'
 import { CLI } from './cli'
 
 export function Demo({
@@ -23,61 +22,11 @@ export function Demo({
   className?: string
 }) {
   const Component = previews[component]?.component
+  const componentName = component.split('/').pop() ?? component
   const [isOpen, setIsOpen] = useState(false)
-  const [code, setCode] = useState<string | null>(null)
-  const [isLoading, setIsLoading] = useState(false)
 
-  const [wrap, setWrap] = useState(false)
+  const { registry, isLoading, isError } = useRegistry(componentName)
 
-  const componentName = component.split('/').pop()
-  const lines = useHighlightedCode(code ?? '', 'tsx')
-
-  useEffect(() => {
-    if (!isOpen || code !== null) return
-
-    let cancelled = false
-
-    async function loadCode() {
-      setIsLoading(true)
-
-      try {
-        const res = await fetch(`${siteConfig.url}/r/${componentName}.json`)
-
-        if (!res.ok) {
-          throw new Error('Failed to load code')
-        }
-
-        const data = await res.json()
-
-        if (!cancelled) {
-          setCode(data.files[0].content)
-        }
-      } catch (error) {
-        if (!cancelled) {
-          console.error('Failed to load code', error)
-        }
-      } finally {
-        if (!cancelled) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    loadCode()
-
-    return () => {
-      cancelled = true
-    }
-  }, [isOpen, code, componentName])
-
-  function download(value: string, filename: string) {
-    const url = URL.createObjectURL(new Blob([value], { type: 'text/plain' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = filename
-    link.click()
-    URL.revokeObjectURL(url)
-  }
   return (
     <div className={cn('group/demo relative mt-2 overflow-hidden rounded-lg border bg-background', containerClassName)}>
       <div className='flex w-full items-center justify-between gap-1 overflow-hidden bg-muted px-2 py-1 backdrop-blur-2xl'>
@@ -97,37 +46,8 @@ export function Demo({
               </div>
               <div className='space-y-2'>
                 <h3 className='text-sm font-medium'>Manual Code</h3>
-                {code && !isLoading ? (
-                  <CodeBlock>
-                    <CodeBlock.Header className='absolute top-0 right-0 z-10 flex items-center gap-1'>
-                      <CodeBlock.Actions>
-                        <Button
-                          variant='outline'
-                          size='icon-sm'
-                          aria-label='Wrap lines'
-                          aria-pressed={wrap}
-                          className='aria-pressed:text-foreground'
-                          onPress={() => setWrap(!wrap)}
-                        >
-                          <IconTextWrap />
-                        </Button>
-                        <Button
-                          variant='outline'
-                          size='icon-sm'
-                          aria-label='Download'
-                          onPress={() => download(code, `${componentName}.tsx`)}
-                        >
-                          <IconDownload />
-                        </Button>
-                        <CodeBlock.CopyButton size='icon-sm' variant='outline' value={code} />
-                      </CodeBlock.Actions>
-                    </CodeBlock.Header>
-                    <CodeBlock.Content className='h-[55vh]' wrap={wrap}>
-                      {lines.map((line, index) => (
-                        <CodeBlock.Line key={index}>{line}</CodeBlock.Line>
-                      ))}
-                    </CodeBlock.Content>
-                  </CodeBlock>
+                {registry && !isLoading && !isError ? (
+                  <BlockCodeClient code={registry?.files?.[0]?.content ?? ''} title={`${componentName}.tsx`} />
                 ) : (
                   <Skeleton className='h-[55vh] w-full animate-pulse rounded-lg border bg-muted' />
                 )}

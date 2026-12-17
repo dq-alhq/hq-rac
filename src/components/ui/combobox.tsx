@@ -11,6 +11,7 @@ import {
   ListBox,
   type ListBoxItemProps,
   type ValidationResult,
+  type Key,
 } from 'react-aria-components/ComboBox'
 
 import { Description, FieldError, Group, Input, Label } from './field'
@@ -27,7 +28,7 @@ export interface ComboBoxProps<T, M extends 'single' | 'multiple'> extends Omit<
   children: ReactNode | ((item: T) => ReactNode)
 }
 
-function ComboBox<T, M extends 'single' | 'multiple' = 'single'>({
+function Combobox<T, M extends 'single' | 'multiple' = 'single'>({
   label,
   description,
   errorMessage,
@@ -100,15 +101,16 @@ function ComboBox<T, M extends 'single' | 'multiple' = 'single'>({
   )
 }
 
-function ComboBoxItem(props: ListBoxItemProps) {
+function ComboboxItem(props: ListBoxItemProps) {
   return <DropdownItem {...props} />
 }
 
-function ComboBoxSection<T>(props: DropdownSectionProps<T>) {
+function ComboboxSection<T>(props: DropdownSectionProps<T>) {
   return <DropdownSection {...props} />
 }
 
-ComboBox.Item = ComboBoxItem
-ComboBox.Section = ComboBoxSection
+Combobox.Item = ComboboxItem
+Combobox.Section = ComboboxSection
 
-export { ComboBox, ComboBoxItem, ComboBoxSection }
+export { Combobox, ComboboxItem, ComboboxSection }
+export type { Key }

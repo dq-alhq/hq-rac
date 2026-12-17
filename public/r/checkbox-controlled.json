@@ -5,12 +5,13 @@
   "title": "checkbox-controlled",
   "dependencies": [],
   "registryDependencies": [
-    "http://localhost:3000/r/checkbox"
+    "http://localhost:3000/r/checkbox",
+    "http://localhost:3000/r/field"
   ],
   "files": [
     {
       "path": "src/components/samples/checkbox/checkbox-controlled.tsx",
-      "content": "import { useState } from 'react'\n\nimport { Checkbox } from '@/components/ui/checkbox'\n\nexport default () => {\n  const [checked, setChecked] = useState<boolean>(false)\n  return (\n    <>\n      <Checkbox isSelected={checked} onChange={setChecked}>\n        Accept Terms and Conditions\n      </Checkbox>\n      <div className='mt-4'>\n        <p>\n          Checkbox is <strong>{checked ? 'checked' : 'unchecked'}</strong>\n        </p>\n      </div>\n    </>\n  )\n}\n",
+      "content": "import { useState } from 'react'\n\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  const [checked, setChecked] = useState<boolean>(false)\n  return (\n    <Form>\n      <Checkbox name='term' isSelected={checked} onChange={setChecked}>\n        Accept Terms and Conditions\n      </Checkbox>\n      <div className='mt-4'>\n        <p>\n          Checkbox is <strong>{checked ? 'checked' : 'unchecked'}</strong>\n        </p>\n      </div>\n    </Form>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

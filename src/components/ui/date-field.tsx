@@ -84,9 +84,9 @@ function DateField<T extends DateValue>({ label, description, errorMessage, ...p
     >
       {label && <Label>{label}</Label>}
       <Group>
-        {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}
+        {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
         <DateInput />
-        {props.suffix && <FieldText className='-ml-2'>{props.suffix}</FieldText>}
+        {props.suffix && <FieldText className='-ms-1'>{props.suffix}</FieldText>}
       </Group>
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
@@ -113,9 +113,9 @@ function TimeField<T extends TimeValue>({ label, description, errorMessage, ...p
     >
       {label && <Label>{label}</Label>}
       <Group>
-        {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}
+        {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
         <DateInput />
-        {props.suffix && <FieldText className='-ml-2'>{props.suffix}</FieldText>}
+        {props.suffix && <FieldText className='-ms-1'>{props.suffix}</FieldText>}
       </Group>
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
@@ -141,7 +141,7 @@ function DatePicker<T extends DateValue>({ label, description, errorMessage, ...
     >
       {label && <Label>{label}</Label>}
       <Group className='w-auto min-w-52 cursor-text disabled:cursor-default'>
-        {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}
+        {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
         <DateInput className='min-w-37.5 flex-1 px-3 text-sm' />
         <FieldButton>
           <IconCalendar aria-hidden />
@@ -174,7 +174,7 @@ function DateRangePicker<T extends DateValue>({ label, description, errorMessage
     >
       {label && <Label>{label}</Label>}
       <Group className='w-auto min-w-52 cursor-text disabled:cursor-default'>
-        {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}
+        {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
         <div className='flex w-fit flex-1 scrollbar-none items-center overflow-x-auto overflow-y-clip'>
           <DateInput slot='start' className='ps-3 pe-2 text-sm' />
           <span

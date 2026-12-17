@@ -1,9 +1,10 @@
 import { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'
+import { Form } from '@/components/ui/field'
 
 export default () => {
   return (
-    <div>
-      <CheckboxGroup label='Email Notification Preferences'>
+    <Form>
+      <CheckboxGroup name='notification' label='Email Notification Preferences'>
         <Checkbox value='product' description='Get notified about new features and improvements'>
           Product Updates
         </Checkbox>
@@ -14,6 +15,6 @@ export default () => {
           Marketing Emails
         </Checkbox>
       </CheckboxGroup>
-    </div>
+    </Form>
   )
 }

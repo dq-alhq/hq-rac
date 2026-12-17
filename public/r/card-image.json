@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "card-image",
+  "title": "card-image",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/badge",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/card"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/card/card-image.tsx",
+      "content": "import { Badge } from '@/components/ui/badge'\nimport { Button } from '@/components/ui/button'\nimport { Card } from '@/components/ui/card'\n\nexport default () => {\n  return (\n    <Card className='relative mx-auto w-full max-w-sm pt-0'>\n      <div className='absolute inset-0 z-30 aspect-video bg-black/35' />\n      <img\n        alt='Event cover'\n        className='relative z-20 aspect-video w-full object-cover'\n        src='https://picsum.photos/900/1600'\n      />\n      <Card.Header>\n        <Card.Action>\n          <Badge variant='secondary'>Featured</Badge>\n        </Card.Action>\n        <Card.Title>Design systems meetup</Card.Title>\n        <Card.Description>A practical talk on component APIs, accessibility, and shipping faster.</Card.Description>\n      </Card.Header>\n      <Card.Footer>\n        <Button className='w-full'>View Event</Button>\n      </Card.Footer>\n    </Card>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

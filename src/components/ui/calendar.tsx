@@ -144,20 +144,12 @@ const CalendarInner = ({
       <div className='flex w-full flex-col gap-4' key={i}>
         <div className='flex h-(--cell-size) w-full items-center justify-center gap-1 px-(--cell-size)'>
           {captionLayout === 'dropdown' ? (
-            <Toolbar className='w-full px-2 *:w-full'>
-              <CalendarMonthPicker>
-                {(props) => (
-                  <Select className='**:data-[slot=indicator]:hidden **:data-[slot=value]:whitespace-nowrap' {...props}>
-                    {(item) => <Select.Item>{item.formatted}</Select.Item>}
-                  </Select>
-                )}
+            <Toolbar className='w-full *:w-full **:data-[slot=indicator]:hidden **:data-[slot=value]:whitespace-nowrap'>
+              <CalendarMonthPicker data-slot='field'>
+                {(props) => <Select {...props}>{(item) => <Select.Item>{item.formatted}</Select.Item>}</Select>}
               </CalendarMonthPicker>
-              <CalendarYearPicker>
-                {(props) => (
-                  <Select className='**:data-[slot=indicator]:hidden **:data-[slot=value]:whitespace-nowrap' {...props}>
-                    {(item) => <Select.Item>{item.formatted}</Select.Item>}
-                  </Select>
-                )}
+              <CalendarYearPicker data-slot='field'>
+                {(props) => <Select {...props}>{(item) => <Select.Item>{item.formatted}</Select.Item>}</Select>}
               </CalendarYearPicker>
             </Toolbar>
           ) : (

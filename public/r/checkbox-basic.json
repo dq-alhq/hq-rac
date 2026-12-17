@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "checkbox-basic",
+  "title": "checkbox-basic",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/checkbox",
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/checkbox/checkbox-basic.tsx",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form>\n      <Checkbox name='term'>Accept Terms and Conditions</Checkbox>\n    </Form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,6 +1,6 @@
 import { IconCalendar, IconMail, IconUser } from '@tabler/icons-react'
 
-import { ComboBox } from '@/components/ui/combo-box'
+import { ComboBox } from '@/components/ui/combobox'
 import { DateField, DatePicker, DateRangePicker, TimeField } from '@/components/ui/date-field'
 import { Description, FieldSet, Legend } from '@/components/ui/field'
 import { NumberField } from '@/components/ui/number-field'
@@ -9,7 +9,7 @@ import { Select } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { PasswordField, TextAreaField, TextField } from '@/components/ui/text-field'
 
-import ComboBoxMultiple from '../combo-box/combo-box-multiple'
+import ComboBoxMultiple from '../combobox/combobox-multiple'
 
 export default () => {
   return (

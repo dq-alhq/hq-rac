@@ -1,0 +1,100 @@
+---
+title: Checkbox
+description: A checkbox allows a user to select multiple items from a list of individual items, or to mark one individual item as selected.
+references:
+  [
+    "https://react-aria.adobe.com/CheckboxGroup",
+    "https://react-aria.adobe.com/Checkbox",
+  ]
+published: true
+---
+
+<Demo component="checkbox/checkbox-demo" />
+
+## Installation
+
+<Install component="checkbox" />
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+```
+
+```tsx
+<Checkbox>Accept terms and conditions</Checkbox>
+```
+
+## Examples
+
+## Single Checkbox
+
+### Basic
+
+Children of the `<Checkbox>` component are used as the label.
+
+<Demo component="checkbox/checkbox-basic" />
+
+### Controlled
+
+Use `defaultSelected` for uncontrolled checkboxes, or `isSelected` and
+`onChange` to control the state.
+
+<Demo component="checkbox/checkbox-controlled" />
+
+### Invalid State
+
+Set `isInvalid` on the `<Checkbox>` wrapper to show the invalid styles.
+
+<Demo component="checkbox/checkbox-invalid" />
+
+### Description
+
+Use `description` prop for helper text.
+
+<Demo component="checkbox/checkbox-description" />
+
+### Disabled
+
+Use the `isDisabled` prop to prevent interaction to the `<Checkbox>` component for disabled styles.
+
+<Demo component="checkbox/checkbox-disabled" />
+
+### Checkbox in Form
+
+Use the `<Checkbox>` component inside a `<Form>` to handle form submissions.
+
+<Demo component="checkbox/checkbox-forms" />
+
+## Checkbox Group
+
+Wrap multiple `<Checkbox>` components in a `<CheckboxGroup>` to create a checkbox list.
+
+### Checkbox Group Basic
+
+Use the `<CheckboxGroup>` component to wrap multiple `<Checkbox>` components. Add `label` to the `<CheckboxGroup>` to display a group label.
+
+<Demo component="checkbox/checkbox-group" />
+
+### Checkbox Group Horizontal
+
+Use the `orientation="horizontal"` prop to display the `<CheckboxGroup>` horizontally.
+
+<Demo component="checkbox/checkbox-group-horizontal" />
+
+### Checkbox Group Controlled
+
+Use `defaultValue` for uncontrolled checkboxes, or `value` and
+`onChange` to control the state.
+
+<Demo component="checkbox/checkbox-group-controlled" />
+
+### Checkbox Group in Form
+
+Use the `<CheckboxGroup>` component inside a `<Form>` to handle form submissions.
+
+<Demo component="checkbox/checkbox-group-forms" />
+
+## API Reference
+
+See the [Base UI](https://base-ui.com/react/components/checkbox#api-reference) documentation for more information.

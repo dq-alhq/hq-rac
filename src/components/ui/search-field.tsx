@@ -33,7 +33,7 @@ export function SearchField({ label, description, errorMessage, placeholder, isP
     >
       {label && <Label>{label}</Label>}
       <Group className='in-data-[slot=popover]:rounded-b-none in-data-[slot=popover]:border-none in-data-[slot=popover]:ring-transparent in-data-[slot=popover]:outline-hidden'>
-        <FieldText className='-mr-2'>
+        <FieldText className='-me-1'>
           {isPending ? (
             <IconLoader2 aria-hidden className='animate-spin' />
           ) : (

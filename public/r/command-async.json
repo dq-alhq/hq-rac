@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "command-async",
+  "title": "command-async",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/command",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/command/command-async.tsx",
+      "content": "import { useState } from 'react'\nimport { Collection, useAsyncList } from 'react-aria-components'\n\nimport { Button } from '@/components/ui/button'\nimport { Command } from '@/components/ui/command'\nimport { MenuLoadMoreItem } from '@/components/ui/menu'\nexport default () => {\n  const [isOpen, setIsOpen] = useState(false)\n\n  const list = useAsyncList<{ name: string }>({\n    async load({ signal, filterText }) {\n      const res = await fetch(`https://swapi.py4e.com/api/people/?search=${filterText}`, { signal })\n\n      const json = await res.json()\n      return {\n        items: json.results,\n      }\n    },\n  })\n\n  return (\n    <Command.Dialog>\n      <Button onPress={() => setIsOpen(true)}>Open Command Palette</Button>\n      <Command\n        inputValue={list.filterText}\n        onInputChange={list.setFilterText}\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        isPending={list.isLoading}\n      >\n        <Collection items={list.items}>{(item) => <Command.Item>{item.name}</Command.Item>}</Collection>\n        <MenuLoadMoreItem />\n      </Command>\n    </Command.Dialog>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

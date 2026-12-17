@@ -70,6 +70,48 @@
         "order": 0
       },
       {
+        "slug": "components/card",
+        "title": "Card",
+        "description": "Cards are a flexible and extensible content container. They are commonly used within a page layout or as part of a related group of content.",
+        "order": 0
+      },
+      {
+        "slug": "components/checkbox",
+        "title": "Checkbox",
+        "description": "A checkbox allows a user to select multiple items from a list of individual items, or to mark one individual item as selected.",
+        "order": 0
+      },
+      {
+        "slug": "components/collapsible",
+        "title": "Collapsible (Disclosure)",
+        "description": "An interactive component which expands/collapses a panel.",
+        "order": 0
+      },
+      {
+        "slug": "components/combobox",
+        "title": "Combobox",
+        "description": "A combo box combines a text input with a listbox, allowing users to filter a list of options to items matching a query.",
+        "order": 0
+      },
+      {
+        "slug": "components/command",
+        "title": "Command",
+        "description": "A command is like a button with a twist, it opens a menu of options. It's a cooler version of a combobox, ideal for command palettes, menus, and more.",
+        "order": 0
+      },
+      {
+        "slug": "components/dialog",
+        "title": "Dialog",
+        "description": "Pop up a dialog box, demanding attention like a traffic stop sign, ideal for critical interactions.",
+        "order": 0
+      },
+      {
+        "slug": "components/sheet",
+        "title": "Sheet",
+        "description": "Sheet is like modal, but it's used to display content that complements the main content of the screen.",
+        "order": 0
+      },
+      {
         "slug": "components/calendar",
         "title": "Calendar",
         "description": "A calendar displays one or more date grids and allows users to select a single date.",

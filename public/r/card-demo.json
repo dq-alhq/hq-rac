@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "card-demo",
+  "title": "card-demo",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/card",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/text-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/card/card-demo.tsx",
+      "content": "import { IconBrandGoogle, IconLogin } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Card } from '@/components/ui/card'\nimport { FieldGroup } from '@/components/ui/field'\nimport { PasswordField, TextField } from '@/components/ui/text-field'\n\nexport default () => {\n  return (\n    <Card className='w-full max-w-sm'>\n      <Card.Header>\n        <Card.Title>Login to your account</Card.Title>\n        <Card.Description>Enter your email below to login to your account</Card.Description>\n        <Card.Action>\n          <Button size='sm' variant='outline'>\n            Sign Up\n          </Button>\n        </Card.Action>\n      </Card.Header>\n      <Card.Content>\n        <FieldGroup>\n          <TextField placeholder='m@example.com' isRequired type='email' label='Email' />\n          <PasswordField placeholder='' isRequired label='Password' />\n        </FieldGroup>\n      </Card.Content>\n      <Card.Footer className='mt-auto flex-col gap-2'>\n        <Button className='w-full' type='submit'>\n          <IconLogin />\n          Login\n        </Button>\n        <Button className='w-full' variant='outline'>\n          <IconBrandGoogle />\n          Login with Google\n        </Button>\n      </Card.Footer>\n    </Card>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

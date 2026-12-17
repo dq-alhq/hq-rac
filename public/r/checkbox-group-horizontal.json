@@ -5,12 +5,13 @@
   "title": "checkbox-group-horizontal",
   "dependencies": [],
   "registryDependencies": [
-    "http://localhost:3000/r/checkbox"
+    "http://localhost:3000/r/checkbox",
+    "http://localhost:3000/r/field"
   ],
   "files": [
     {
       "path": "src/components/samples/checkbox/checkbox-group-horizontal.tsx",
-      "content": "import { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'\n\nexport default () => {\n  return (\n    <div>\n      <CheckboxGroup orientation='horizontal' label='Email Notification Preferences'>\n        <Checkbox value='product'>Product Updates</Checkbox>\n        <Checkbox value='security'>Security Alerts</Checkbox>\n        <Checkbox value='marketing'>Marketing Emails</Checkbox>\n      </CheckboxGroup>\n    </div>\n  )\n}\n",
+      "content": "import { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form>\n      <CheckboxGroup name='notifications' orientation='horizontal' label='Email Notification Preferences'>\n        <Checkbox value='product'>Product Updates</Checkbox>\n        <Checkbox value='security'>Security Alerts</Checkbox>\n        <Checkbox value='marketing'>Marketing Emails</Checkbox>\n      </CheckboxGroup>\n    </Form>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

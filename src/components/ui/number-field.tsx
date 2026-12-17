@@ -37,7 +37,7 @@ export function NumberField({ label, description, errorMessage, placeholder, ...
       {label && <Label>{label}</Label>}
       <Group>
         <>
-          {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}
+          {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
           <Input placeholder={placeholder} />
           <div className='flex h-full flex-col border-s'>
             <StepperButton slot='increment'>

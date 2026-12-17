@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "command-basic",
+  "title": "command-basic",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/command"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/command/command-basic.tsx",
+      "content": "import { useState } from 'react'\n\nimport { Button } from '@/components/ui/button'\nimport { Command } from '@/components/ui/command'\n\nconst items = [\n  { id: 1, name: 'Ubuntu' },\n  { id: 2, name: 'Debian' },\n  { id: 3, name: 'Fedora' },\n  { id: 4, name: 'Arch' },\n  { id: 5, name: 'CentOS' },\n  { id: 6, name: 'Gentoo' },\n  { id: 7, name: 'OpenSuse' },\n  { id: 8, name: 'Redhat' },\n  { id: 9, name: 'FreeBSD' },\n  { id: 10, name: 'NetBSD' },\n]\n\nexport default () => {\n  const [open, setOpen] = useState(false)\n  return (\n    <Command.Dialog>\n      <Button onPress={() => setOpen(true)}>Open Command Palette</Button>\n      <Command items={items} isOpen={open} onOpenChange={setOpen}>\n        {(item) => <Command.Item>{item.name}</Command.Item>}\n      </Command>\n    </Command.Dialog>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

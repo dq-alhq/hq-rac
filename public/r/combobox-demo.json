@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "combobox-demo",
+  "title": "combobox-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/combobox"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/combobox/combobox-demo.tsx",
+      "content": "'use client'\n\nimport { Combobox } from '@/components/ui/combobox'\n\nconst frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const\n\nexport default () => {\n  return (\n    <Combobox allowsEmptyCollection aria-label='Framework'>\n      {frameworks.map((item) => (\n        <Combobox.Item key={item} id={item}>\n          {item}\n        </Combobox.Item>\n      ))}\n    </Combobox>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

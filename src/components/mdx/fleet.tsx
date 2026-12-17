@@ -12,6 +12,7 @@ import { CLI } from './cli'
 import { FileIcon } from './file-icon'
 
 export function Fleet({ component }: { component: string }) {
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true)
   const [selectedFileId, setSelectedFileId] = useState<string>(component)
   const { registry, isError, isLoading } = useRegistry(component)
   const {
@@ -45,9 +46,15 @@ export function Fleet({ component }: { component: string }) {
   return (
     <div className='space-y-2'>
       <CLI items={[...(registry.dependencies ?? []), ...(registry.devDependencies ?? [])]} command='install' />
-      <div className='grid w-full grid-cols-[200px_1fr] items-center justify-between rounded-lg border bg-sidebar p-1 shadow-sm sm:text-sm'>
+      <div
+        data-sidebar={sidebarOpen}
+        className='relative flex w-full flex-col items-center justify-between overflow-hidden rounded-lg border bg-sidebar shadow-sm sm:text-sm lg:flex-row'
+      >
         <Tree
-          className='flex h-full flex-col gap-px overflow-auto p-1'
+          className={cn(
+            'flex flex-col gap-px self-start overflow-auto transition-[width,height]',
+            sidebarOpen ? 'h-36 w-full lg:h-full lg:w-[30%]' : 'size-0',
+          )}
           aria-label='Fleet'
           onSelectionChange={onSelectionChange}
           defaultExpandedKeys={['components', 'ui']}
@@ -63,18 +70,31 @@ export function Fleet({ component }: { component: string }) {
             </Item>
           </Item>
         </Tree>
-        {selectedIsLoading ? (
-          <Skeleton className='size-full min-h-72 rounded-lg border' />
-        ) : selectedIsError || !selectedRegistry ? (
-          <Skeleton className='flex size-full min-h-72 items-center justify-center rounded-lg border border-destructive bg-destructive/10 text-destructive'>
-            Error loading registry
-          </Skeleton>
-        ) : (
-          <BlockCodeClient
-            title={selectedRegistry.files?.[0].path.split('/').pop() || `${component}.tsx`}
-            code={selectedRegistry.files?.[0].content ?? ''}
+
+        <div className={cn('relative transition', sidebarOpen ? 'w-full lg:w-[70%]' : 'w-full')}>
+          <Button
+            aria-label='Toggle Sidebar'
+            className={cn(
+              'absolute inset-x-0 z-40 h-1 w-full transition-all lg:inset-y-0 lg:h-full lg:w-1',
+              'after:top-full hover:bg-primary lg:after:top-auto lg:after:left-full',
+              sidebarOpen ? 'cursor-n-resize lg:cursor-w-resize' : 'cursor-s-resize lg:cursor-e-resize',
+            )}
+            onPress={() => setSidebarOpen(!sidebarOpen)}
+            type='button'
           />
-        )}
+          {selectedIsLoading ? (
+            <Skeleton className='size-full min-h-[50vh] rounded-lg border' />
+          ) : selectedIsError || !selectedRegistry ? (
+            <Skeleton className='flex size-full min-h-[50vh] items-center justify-center rounded-lg border border-destructive bg-destructive/10 text-destructive'>
+              Error loading registry
+            </Skeleton>
+          ) : (
+            <BlockCodeClient
+              title={selectedRegistry?.files?.[0].path?.split('/').pop() ?? ''}
+              code={selectedRegistry?.files?.[0].content ?? ''}
+            />
+          )}
+        </div>
       </div>
     </div>
   )

@@ -1,0 +1,67 @@
+---
+title: Sheet
+description: Sheet is like modal, but it's used to display content that complements the main content of the screen.
+references: ["https://react-aria.adobe.com/Sheet"]
+published: true
+---
+
+<Demo component="sheet/sheet-demo" />
+
+## Installation
+
+<Install component="sheet" />
+
+## Usage
+
+```tsx showLineNumbers
+import { Sheet } from "@/components/ui/sheet";
+```
+
+```tsx showLineNumbers
+<Sheet>
+  <Button>Open</Button>
+  <Sheet.Content>
+    <Sheet.Header>
+      <Sheet.Title>Are you absolutely sure?</Sheet.Title>
+      <Sheet.Description>This action cannot be undone.</Sheet.Description>
+    </Sheet.Header>
+  </Sheet.Content>
+</Sheet>
+```
+
+## Composition
+
+Use the following composition to build a `Sheet`:
+
+```text
+Sheet
+├── Button
+└── Sheet.Content
+    ├── Sheet.Header
+    │   ├── Sheet.Title
+    │   └── Sheet.Description
+    ├── Sheet.Body
+    └── Sheet.Footer
+```
+
+## Example
+
+### Stacked
+
+Nest a `<Sheet>` inside another sheet to open a new panel on top. The sheet behind scales down and moves back as the next sheet opens. Each sheet has its own close action, so closing the top sheet returns you to the previous one. This example uses three levels: workspace settings, team access, and member permissions.
+
+<Demo component="sheet/sheet-stacked" />
+
+### Position
+
+Use the `position` prop on `Sheet.Content` to set the edge of the screen where the sheet appears. Values are `top`, `right`, `bottom`, `left` or `center`.
+
+<Demo component="sheet/sheet-position" />
+
+### Sticky
+
+<Demo component="sheet/sheet-sticky" />
+
+## API Reference
+
+See the [React Aria](https://react-aria.adobe.com/Sheet) documentation.

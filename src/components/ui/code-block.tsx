@@ -1,11 +1,11 @@
 'use client'
 
-import { IconCheck, IconCopy } from '@tabler/icons-react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from 'cn';
-import { useEffect, useState, type ComponentProps } from 'react';
+import { IconCheck, IconCopy } from '@tabler/icons-react'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { cn } from 'cn'
+import { useEffect, useState, type ComponentProps } from 'react'
 
-import { Button } from './button';
+import { Button } from './button'
 
 const codeBlockVariants = cva(
   'group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/30',
@@ -97,29 +97,24 @@ function CodeBlockCopyButton({
   }, [copied])
 
   return (
-    <>
-      <Button
-        data-slot='code-block-copy-button'
-        data-copied={copied || undefined}
-        variant={variant}
-        size={size}
-        aria-label={copied ? 'Copied' : 'Copy'}
-        className={cn('hover:bg-foreground/5 dark:hover:bg-foreground/10', className)}
-        onPress={(event) => {
-          onPress?.(event)
-          navigator.clipboard
-            .writeText(value)
-            .then(() => setCopied(true))
-            .catch(() => {})
-        }}
-        {...props}
-      >
-        {copied ? <IconCheck /> : <IconCopy />}
-      </Button>
-      <span aria-live='polite' className='sr-only'>
-        {copied ? 'Copied' : ''}
-      </span>
-    </>
+    <Button
+      data-slot='control'
+      data-copied={copied || undefined}
+      variant={variant}
+      size={size}
+      aria-label={copied ? 'Copied' : 'Copy'}
+      className={cn('hover:bg-foreground/5 dark:hover:bg-foreground/10', className)}
+      onPress={(event) => {
+        onPress?.(event)
+        navigator.clipboard
+          .writeText(value)
+          .then(() => setCopied(true))
+          .catch(() => {})
+      }}
+      {...props}
+    >
+      {copied ? <IconCheck /> : <IconCopy />}
+    </Button>
   )
 }
 
@@ -145,7 +140,7 @@ function CodeBlockContent({
       tabIndex={-1}
       style={{ counterReset: `line ${startLine - 1}`, ...style }}
       className={cn(
-        'min-h-0 min-w-0 scroll-fade-x scrollbar-thin overflow-auto p-2 text-start font-mono leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 data-numbered:p-1 data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap',
+        'min-h-0 min-w-0 scroll-fade scrollbar-thin overflow-auto p-2 text-start font-mono leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 data-numbered:p-1 data-wrap:overflow-x-hidden data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap',
         className,
       )}
       {...props}
@@ -166,7 +161,7 @@ function CodeBlockContent({
 }
 
 const codeBlockLineVariants = cva(
-  "relative -mx-4 block min-h-lh px-4 before:min-w-6 before:text-end before:text-muted-foreground after:absolute after:inset-s-1 after:top-0 after:text-muted-foreground after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-3 in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)/'']:before:content-[counter(line)/'']",
+  "relative -mx-4 block min-h-lh px-4 before:min-w-6 before:text-end before:text-muted-foreground/50 after:absolute after:inset-s-1 after:top-0 after:text-muted-foreground after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-3 in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)/'']:before:content-[counter(line)/'']",
   {
     variants: {
       variant: {

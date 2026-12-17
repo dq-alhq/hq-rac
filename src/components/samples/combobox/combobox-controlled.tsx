@@ -1,4 +1,8 @@
-import { ComboBox } from '@/components/ui/combo-box'
+import { useState } from 'react'
+
+import { Button } from '@/components/ui/button'
+import { Combobox, type Key } from '@/components/ui/combobox'
+import { Form } from '@/components/ui/field'
 
 const distros = [
   { id: 'ubuntu', name: 'Ubuntu' },
@@ -34,19 +38,23 @@ const distros = [
 ]
 
 export default () => {
+  const [selectedDistros, setSelectedDistros] = useState<Key | null>(null)
   return (
-    <ComboBox
-      items={distros}
-      label='Favorite Distros'
-      placeholder='Select distros'
-      selectionMode='multiple'
-      defaultValue={['ubuntu']}
-    >
-      {(distro) => (
-        <ComboBox.Item key={distro.id} textValue={distro.name}>
-          {distro.name}
-        </ComboBox.Item>
-      )}
-    </ComboBox>
+    <Form>
+      <Combobox
+        items={distros}
+        label='Favorite Distros'
+        placeholder='Select distros'
+        value={selectedDistros}
+        onChange={setSelectedDistros}
+      >
+        {(distro) => (
+          <Combobox.Item key={distro.id} textValue={distro.name}>
+            {distro.name}
+          </Combobox.Item>
+        )}
+      </Combobox>
+      <Button type='submit'>Submit</Button>
+    </Form>
   )
 }

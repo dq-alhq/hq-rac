@@ -55,6 +55,7 @@ function Select<T, M extends 'single' | 'multiple' = 'single'>({
   return (
     <AriaSelect
       {...props}
+      data-slot='field'
       className={composeRenderProps(props.className, (className) =>
         cn(
           'group relative flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring invalid:*:data-[slot=label]:text-destructive',

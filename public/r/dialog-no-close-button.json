@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "dialog-no-close-button",
+  "title": "dialog-no-close-button",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/dialog"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/dialog/dialog-no-close-button.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Dialog } from '@/components/ui/dialog'\n\nexport default () => {\n  return (\n    <Dialog>\n      <Button variant='outline'>No Close Button</Button>\n      <Dialog.Content showCloseButton={false}>\n        <Dialog.Header>\n          <Dialog.Title>No Close Button</Dialog.Title>\n          <Dialog.Description>\n            This dialog. doesn&apos;t have a close button in the top-right corner.\n          </Dialog.Description>\n        </Dialog.Header>\n      </Dialog.Content>\n    </Dialog>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

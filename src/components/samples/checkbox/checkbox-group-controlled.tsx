@@ -1,12 +1,13 @@
 import { useState } from 'react'
 
 import { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'
+import { Form } from '@/components/ui/field'
 
 export default () => {
   const [checked, setChecked] = useState<string[]>([])
   return (
-    <>
-      <CheckboxGroup value={checked} onChange={setChecked} label='Email Notification Preferences'>
+    <Form>
+      <CheckboxGroup name='notification' value={checked} onChange={setChecked} label='Email Notification Preferences'>
         <Checkbox value='product' description='Get notified about new features and improvements'>
           Product Updates
         </Checkbox>
@@ -22,6 +23,6 @@ export default () => {
           Selected options: <strong>{checked.join(', ')}</strong>
         </p>
       </div>
-    </>
+    </Form>
   )
 }

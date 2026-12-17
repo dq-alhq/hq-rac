@@ -1,11 +1,12 @@
 import { Checkbox } from '@/components/ui/checkbox'
+import { Form } from '@/components/ui/field'
 
 export default () => {
   return (
-    <div>
-      <Checkbox description='By checking this box, you agree to the terms and conditions'>
+    <Form>
+      <Checkbox name='term' description='By checking this box, you agree to the terms and conditions'>
         Accept Terms and Conditions
       </Checkbox>
-    </div>
+    </Form>
   )
 }

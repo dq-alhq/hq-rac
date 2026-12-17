@@ -1,4 +1,6 @@
-import { ComboBox } from '@/components/ui/combo-box'
+import { Button } from '@/components/ui/button'
+import { Combobox } from '@/components/ui/combobox'
+import { Form } from '@/components/ui/field'
 
 const distros = [
   { id: 'ubuntu', name: 'Ubuntu' },
@@ -35,18 +37,21 @@ const distros = [
 
 export default () => {
   return (
-    <ComboBox
-      items={distros}
-      label='Favorite Distros'
-      placeholder='Select distros'
-      selectionMode='multiple'
-      defaultValue={['cat']}
-    >
-      {(distro) => (
-        <ComboBox.Item key={distro.id} textValue={distro.name}>
-          {distro.name}
-        </ComboBox.Item>
-      )}
-    </ComboBox>
+    <Form>
+      <Combobox
+        items={distros}
+        label='Favorite Distros'
+        placeholder='Select distros'
+        selectionMode='multiple'
+        defaultValue={[distros[0].id, distros[1].id]}
+      >
+        {(distro) => (
+          <Combobox.Item key={distro.id} textValue={distro.name}>
+            {distro.name}
+          </Combobox.Item>
+        )}
+      </Combobox>
+      <Button type='submit'>Submit</Button>
+    </Form>
   )
 }

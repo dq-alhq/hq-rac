@@ -11,9 +11,9 @@ export function Toolbar({ orientation, className, ...props }: ToolbarProps) {
         data-slot='toolbar'
         className={composeRenderProps(className, (className, { orientation }) =>
           cn(
-            'group/toolbar inline-flex scrollbar-none flex-row [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
+            'group/toolbar inline-flex scrollbar-none flex-row [-ms-overflow-style:none] **:data-[slot=control]:focus-visible:z-10 [&::-webkit-scrollbar]:hidden',
             orientation === 'horizontal'
-              ? 'scrollbar-none flex-row items-center divide-x divide-border [-ms-overflow-style:none] **:text-center *:not-first-of-type:**:data-[slot=control]:rounded-s-none *:not-first-of-type:**:data-[slot=control]:border-s-transparent *:not-last-of-type:**:data-[slot=control]:rounded-e-none *:not-last-of-type:**:data-[slot=control]:border-e-transparent [&::-webkit-scrollbar]:hidden'
+              ? 'scrollbar-none flex-row items-center divide-x divide-border rounded-lg border [-ms-overflow-style:none] **:text-center **:data-[slot=control]:rounded-none **:data-[slot=control]:border-none [&::-webkit-scrollbar]:hidden [&>[data-slot=control]:not(:has(~[data-slot]))]:rounded-e-lg [&>[data-slot=control]:not([data-slot]~[data-slot])]:rounded-s-lg [&>[data-slot=field]:not(:has(~[data-slot]))>[data-slot=control]]:rounded-e-lg [&>[data-slot=field]:not([data-slot]~[data-slot])>[data-slot=control]]:rounded-s-lg'
               : 'flex-col items-start',
             className,
           ),

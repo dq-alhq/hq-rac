@@ -61,10 +61,10 @@ const radioBoxStyles = cva(
         true: 'border-5 border-accent bg-accent-foreground forced-colors:[--color:Highlight]!',
       },
       isInvalid: {
-        true: 'border-destructive dark:border-destructive forced-colors:[--color:Mark]!',
+        true: 'border-destructive! bg-destructive dark:border-destructive! forced-colors:[--color:Mark]!',
       },
       isDisabled: {
-        true: 'opacity-50 forced-colors:[--color:GrayText]!',
+        true: 'forced-colors:[--color:GrayText]!',
       },
     },
   },

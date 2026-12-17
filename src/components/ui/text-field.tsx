@@ -27,6 +27,7 @@ export function TextField({ label, description, errorMessage, ...props }: TextFi
   return (
     <AriaTextField
       {...props}
+      data-slot='field'
       className={composeRenderProps(props.className, (className) =>
         cn(
           'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
@@ -36,9 +37,9 @@ export function TextField({ label, description, errorMessage, ...props }: TextFi
     >
       {label && <Label>{label}</Label>}
       <Group>
-        {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}
+        {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
         <Input ref={props.inputRef} />
-        {props.suffix && <FieldText className='-ml-2'>{props.suffix}</FieldText>}
+        {props.suffix && <FieldText className='-ms-1'>{props.suffix}</FieldText>}
       </Group>
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
@@ -66,7 +67,7 @@ export function PasswordField({
     >
       {label && <Label>{label}</Label>}
       <Group>
-        {props.prefix && <FieldText className='-mr-2'>{props.prefix}</FieldText>}
+        {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
         <Input ref={props.inputRef} type={showPassword ? 'text' : 'password'} />
         <FieldButton onPress={() => setShowPassword(!showPassword)}>
           <IconEye className={cn('size-5 transition-transform sm:size-4', showPassword ? 'scale-0' : 'scale-100')} />

@@ -5,12 +5,13 @@
   "title": "checkbox-description",
   "dependencies": [],
   "registryDependencies": [
-    "http://localhost:3000/r/checkbox"
+    "http://localhost:3000/r/checkbox",
+    "http://localhost:3000/r/field"
   ],
   "files": [
     {
       "path": "src/components/samples/checkbox/checkbox-description.tsx",
-      "content": "import { Checkbox } from '@/components/ui/checkbox'\n\nexport default () => {\n  return (\n    <div>\n      <Checkbox description='By checking this box, you agree to the terms and conditions'>\n        Accept Terms and Conditions\n      </Checkbox>\n    </div>\n  )\n}\n",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form>\n      <Checkbox name='term' description='By checking this box, you agree to the terms and conditions'>\n        Accept Terms and Conditions\n      </Checkbox>\n    </Form>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

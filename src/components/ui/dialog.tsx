@@ -43,13 +43,16 @@ const DialogContent = ({
     <Modal
       className={composeRenderProps(className, (className) =>
         cn(
-          'fixed top-1/2 left-1/2 grid max-h-[calc(var(--visual-viewport-height)*0.9)] w-full max-w-[min(90vw,450px)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-popover bg-clip-padding p-4 text-left align-middle text-popover-foreground data-entering:animate-in data-entering:duration-100 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:duration-100 data-exiting:zoom-out-95 forced-colors:bg-[Canvas]',
+          'fixed top-1/2 left-1/2 grid w-full max-w-[min(90vw,450px)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-popover bg-clip-padding p-4 text-left align-middle text-popover-foreground data-entering:animate-in data-entering:duration-100 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:duration-100 data-exiting:zoom-out-95 forced-colors:bg-[Canvas]',
           className,
         ),
       )}
       data-slot='dialog-content'
     >
-      <AriaDialog className='[display:inherit] gap-[inherit] outline-none' data-slot='dialog'>
+      <AriaDialog
+        className='flex size-[inherit] max-h-[calc(var(--visual-viewport-height)*0.9)] w-full flex-col gap-[inherit] outline-none'
+        data-slot='dialog'
+      >
         {children}
         {showCloseButton && (
           <Button className='absolute top-2 right-2' size='icon-sm' variant='ghost' slot='close'>

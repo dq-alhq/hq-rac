@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "collapsible-contolled",
+  "title": "collapsible-contolled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/collapsible"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/disclosure/collapsible-contolled.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\n\nimport { Collapsible } from '@/components/ui/collapsible'\n\nexport default () => {\n  const [expanded, setExpanded] = useState(false)\n\n  return (\n    <Collapsible isExpanded={expanded} onExpandedChange={setExpanded}>\n      <Collapsible.Trigger>Add tax details</Collapsible.Trigger>\n      <Collapsible.Content>\n        You can add your tax information to your invoices, including your company name, tax ID, and billing address.\n      </Collapsible.Content>\n    </Collapsible>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}
