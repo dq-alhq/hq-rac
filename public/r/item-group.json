@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "item-group",
+  "title": "item-group",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/item-group.tsx",
+      "content": "import { IconPlus } from '@tabler/icons-react'\n\nimport { Avatar } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Item } from '@/components/ui/item'\n\nconst people = [\n  {\n    username: 'shadcn',\n    avatar: 'https://github.com/shadcn.png',\n    email: 'shadcn@vercel.com',\n  },\n  {\n    username: 'maxleiter',\n    avatar: 'https://github.com/maxleiter.png',\n    email: 'maxleiter@vercel.com',\n  },\n  {\n    username: 'evilrabbit',\n    avatar: 'https://github.com/evilrabbit.png',\n    email: 'evilrabbit@vercel.com',\n  },\n]\n\nexport default () => {\n  return (\n    <Item.Group className='max-w-sm'>\n      {people.map((person) => (\n        <Item key={person.username} variant='outline'>\n          <Item.Media>\n            <Avatar>\n              <Avatar.Image className='grayscale' src={person.avatar} />\n              <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>\n            </Avatar>\n          </Item.Media>\n          <Item.Content className='gap-1'>\n            <Item.Title>{person.username}</Item.Title>\n            <Item.Description>{person.email}</Item.Description>\n          </Item.Content>\n          <Item.Actions>\n            <Button className='rounded-full' size='icon' variant='ghost'>\n              <IconPlus />\n            </Button>\n          </Item.Actions>\n        </Item>\n      ))}\n    </Item.Group>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

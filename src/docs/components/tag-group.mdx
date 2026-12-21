@@ -1,0 +1,84 @@
+---
+title: Tag Group
+description: A tag group is a focusable list of labels, categories, keywords, filters, or other items, with support for keyboard navigation, selection, and removal.
+references: ['https://react-aria.adobe.com/TagGroup#api']
+published: true
+---
+
+<Demo component='tag-group/tag-group-demo' />
+## Installation
+
+<Install component='tag-group' />
+
+## Usage
+
+```tsx
+import { TagGroup } from '@/components/ui/tag-group'
+```
+
+```tsx
+<TagGroup>
+  <TagGroup.Item>News</TagGroup.Item>
+  <TagGroup.Item>Travel</TagGroup.Item>
+  <TagGroup.Item>Gaming</TagGroup.Item>
+  <TagGroup.Item>Shopping</TagGroup.Item>
+</TagGroup>
+```
+
+Or use the `<Tag>` Component
+
+```tsx
+import { Tag } from '@/components/ui/tag-group'
+```
+
+```tsx
+<Tag.Group>
+  <Tag>News</Tag>
+  <Tag>Travel</Tag>
+  <Tag>Gaming</Tag>
+  <Tag>Shopping</Tag>
+</Tag.Group>
+```
+
+## Composition
+
+```text
+TagGroup
+├─ TagGroup.Item
+└─ TagGroup.Item
+```
+
+Or use the `<Tag>` Component
+
+```text
+Tag.Group
+├─ Tag
+└─ Tag
+```
+
+## Examples
+
+### Selection Actions
+
+Use the `selectionMode` prop to enable single or multiple selection. The selected items can be controlled via the `selectedKeys` prop, matching the id prop of the items.
+If `selectionMode` is `none`, click on a tag to trigger `onAction`, otherwise you have to double-click to trigger `onAction` while selected.
+
+<Demo component='tag-group/tag-group-selection-actions' />
+
+### Controlled
+
+Manage the values of the tag group through the `value` prop.
+
+<Demo component='tag-group/tag-group-controlled' />
+
+### Links
+
+Incorporate a hyperlink within the tag group using the `href` prop.
+
+<Demo component='tag-group/tag-group-href' />
+
+### Disabled
+
+Disable tags either by setting the `isDisabled` prop or using `disabledKeys` on the `TagGroup`.
+
+<Demo component='tag-group/tag-group-disabled' />

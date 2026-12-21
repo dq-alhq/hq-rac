@@ -1,24 +1,24 @@
 ---
 title: Combobox
 description: A combo box combines a text input with a listbox, allowing users to filter a list of options to items matching a query.
-references: ["https://react-aria.adobe.com/ComboBox"]
+references: ['https://react-aria.adobe.com/ComboBox']
 published: true
 ---
 
-<Demo component="combobox/combobox-demo" />
+<Demo component='combobox/combobox-demo' />
 
 ## Installation
 
-<Install component="combobox" />
+<Install component='combobox' />
 
 ## Usage
 
 ```tsx showLineNumbers
-import { Combobox } from "@/components/ui/combobox";
+import { Combobox } from '@/components/ui/combobox'
 ```
 
 ```tsx showLineNumbers
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
+const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
 
 export function Example() {
   return (
@@ -29,7 +29,7 @@ export function Example() {
         </Combobox.Item>
       )}
     </Combobox>
-  );
+  )
 }
 ```
 
@@ -59,36 +59,42 @@ Combobox
 
 A simple combobox with a list of linux distros.
 
-<Demo component="combobox/combobox-basic" />
+<Demo component='combobox/combobox-basic' />
 
-### Controlled
+### Controlled Input
 
-#### Input
+use `defaultInputValue` for uncontrolled input values, or `inputValue` and `onInputChange` to control the input value.
 
-### Selection
+<Demo component='combobox/combobox-controlled-input' />
+
+### Controlled Selection
 
 Use `defaultValue` for uncontrolled comboboxes, or `value` and `onChange` to control the selected item.
 
-<Demo component="combobox/combobox-controlled" />
-
-### Multiple
-
-A combobox with multiple selection using `multiple` and `Combobox.Chips`.
-
-<Demo component="combobox/combobox-multiple" />
+<Demo component='combobox/combobox-controlled-selection' />
 
 ### Invalid
 
 Use the `isInvalid` prop to make the combobox invalid.
 
-<Demo component="combobox/combobox-invalid" />
+<Demo component='combobox/combobox-invalid' />
 
 ### Disabled
 
 Use the `isDisabled` prop to disable the combobox.
 
-<Demo component="combobox/combobox-disabled" />
+<Demo component='combobox/combobox-disabled' />
+
+### Multiple
+
+A combobox with multiple selection using `multiple` and `Combobox.Chips`.
+
+<Demo component='combobox/combobox-multiple' />
+
+### Form
+
+<Demo component='combobox/combobox-form' />
 
 ## API Reference
 
-See the [React Aria](https://react-aria.adobe.com/ComboBox#api) documentation for more information.
+See the [React Aria Combobox](https://react-aria.adobe.com/ComboBox#api) documentation for more information.

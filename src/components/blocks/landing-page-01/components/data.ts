@@ -15,8 +15,8 @@ import {
   IconSettings,
   IconStack2,
   IconTerminal,
-  IconWaveSine
-} from "@tabler/icons-react"
+  IconWaveSine,
+} from '@tabler/icons-react'
 
 export type NavItem = {
   title: string
@@ -39,179 +39,179 @@ export type Team = {
 }
 
 export const user: User = {
-  name: "shadcn",
-  email: "m@example.com",
-  avatar: "https://github.com/dq-alhq.png"
+  name: 'shadcn',
+  email: 'm@example.com',
+  avatar: 'https://github.com/dq-alhq.png',
 }
 
 export const teams: Team[] = [
   {
-    name: "Acme Inc",
+    name: 'Acme Inc',
     logo: IconStack2,
-    plan: "Enterprise"
+    plan: 'Enterprise',
   },
   {
-    name: "Acme Corp.",
+    name: 'Acme Corp.',
     logo: IconWaveSine,
-    plan: "Startup"
+    plan: 'Startup',
   },
   {
-    name: "Evil Corp.",
+    name: 'Evil Corp.',
     logo: IconCommand,
-    plan: "Free"
-  }
+    plan: 'Free',
+  },
 ]
 
 export const navItems: Record<string, NavItem[]> = {
   navMain: [
     {
-      title: "Dashboard",
-      url: "#",
+      title: 'Dashboard',
+      url: '#',
       isActive: true,
-      icon: IconDashboard
+      icon: IconDashboard,
     },
     {
-      title: "Playground",
-      url: "#",
+      title: 'Playground',
+      url: '#',
       icon: IconTerminal,
       items: [
         {
-          title: "History",
-          url: "#"
+          title: 'History',
+          url: '#',
         },
         {
-          title: "Starred",
-          url: "#"
+          title: 'Starred',
+          url: '#',
         },
         {
-          title: "Settings",
-          url: "#"
-        }
-      ]
+          title: 'Settings',
+          url: '#',
+        },
+      ],
     },
     {
-      title: "Models",
-      url: "#",
+      title: 'Models',
+      url: '#',
       icon: IconRobot,
       items: [
         {
-          title: "Genesis",
-          url: "#"
+          title: 'Genesis',
+          url: '#',
         },
         {
-          title: "Explorer",
-          url: "#"
+          title: 'Explorer',
+          url: '#',
         },
         {
-          title: "Quantum",
-          url: "#"
-        }
-      ]
+          title: 'Quantum',
+          url: '#',
+        },
+      ],
     },
     {
-      title: "Documentation",
-      url: "#",
+      title: 'Documentation',
+      url: '#',
       icon: IconBook2,
       items: [
         {
-          title: "Introduction",
-          url: "#"
+          title: 'Introduction',
+          url: '#',
         },
         {
-          title: "Get Started",
-          url: "#"
+          title: 'Get Started',
+          url: '#',
         },
         {
-          title: "Tutorials",
-          url: "#"
+          title: 'Tutorials',
+          url: '#',
         },
         {
-          title: "Changelog",
-          url: "#"
-        }
-      ]
-    }
+          title: 'Changelog',
+          url: '#',
+        },
+      ],
+    },
   ],
   navClouds: [
     {
-      title: "Capture",
+      title: 'Capture',
       icon: IconCamera,
       isActive: true,
-      url: "#",
+      url: '#',
       items: [
         {
-          title: "Active Proposals",
-          url: "#"
+          title: 'Active Proposals',
+          url: '#',
         },
         {
-          title: "Archived",
-          url: "#"
-        }
-      ]
+          title: 'Archived',
+          url: '#',
+        },
+      ],
     },
     {
-      title: "Proposal",
+      title: 'Proposal',
       icon: IconFileDescription,
-      url: "#",
+      url: '#',
       items: [
         {
-          title: "Active Proposals",
-          url: "#"
+          title: 'Active Proposals',
+          url: '#',
         },
         {
-          title: "Archived",
-          url: "#"
-        }
-      ]
+          title: 'Archived',
+          url: '#',
+        },
+      ],
     },
     {
-      title: "Prompts",
+      title: 'Prompts',
       icon: IconFileAi,
-      url: "#",
+      url: '#',
       items: [
         {
-          title: "Active Proposals",
-          url: "#"
+          title: 'Active Proposals',
+          url: '#',
         },
         {
-          title: "Archived",
-          url: "#"
-        }
-      ]
-    }
+          title: 'Archived',
+          url: '#',
+        },
+      ],
+    },
   ],
   navSecondary: [
     {
-      title: "Settings",
-      url: "#",
-      icon: IconSettings
+      title: 'Settings',
+      url: '#',
+      icon: IconSettings,
     },
     {
-      title: "Get Help",
-      url: "#",
-      icon: IconHelp
+      title: 'Get Help',
+      url: '#',
+      icon: IconHelp,
     },
     {
-      title: "Search",
-      url: "#",
-      icon: IconSearch
-    }
+      title: 'Search',
+      url: '#',
+      icon: IconSearch,
+    },
   ],
   documents: [
     {
-      title: "Data Library",
-      url: "#",
-      icon: IconDatabase
+      title: 'Data Library',
+      url: '#',
+      icon: IconDatabase,
     },
     {
-      title: "Reports",
-      url: "#",
-      icon: IconReport
+      title: 'Reports',
+      url: '#',
+      icon: IconReport,
     },
     {
-      title: "Word Assistant",
-      url: "#",
-      icon: IconFileWord
-    }
-  ]
+      title: 'Word Assistant',
+      url: '#',
+      icon: IconFileWord,
+    },
+  ],
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-avatar",
+  "title": "menu-avatar",
+  "dependencies": [
+    "@tabler/icons-react",
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-avatar.tsx",
+      "content": "'use client'\n\nimport { IconHash, IconHelp, IconLogout, IconPlus, IconSettings } from '@tabler/icons-react'\nimport { Button } from 'react-aria-components/Button'\n\nimport { Avatar } from '@/components/ui/avatar'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu>\n      <Button aria-label='Open Menu'>\n        <Avatar>\n          <Avatar.Image src='https://github.com/dq-alhq.png' />\n          <Avatar.Fallback>DQ</Avatar.Fallback>\n        </Avatar>\n      </Button>\n      <Menu.Content className='min-w-54'>\n        <Menu.Header>\n          <span className='block'>DQ Al Haqqi</span>\n          <span className='font-normal text-muted-foreground'>@dq-alhq</span>\n        </Menu.Header>\n        <Menu.Separator />\n        <Menu.Item>\n          <IconSettings />\n          Settings\n        </Menu.Item>\n        <Menu.Item href='#'>\n          <IconPlus />\n          Create Team\n        </Menu.Item>\n        <Menu.Item href='#' shortcut='⌘K'>\n          <IconHash />\n          Command Menu\n        </Menu.Item>\n        <Menu.Separator />\n        <Menu.Item href='#'>\n          <IconHelp />\n          Contact Support\n        </Menu.Item>\n        <Menu.Separator />\n        <Menu.Item>\n          <IconLogout />\n          Log out\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -39,11 +39,12 @@ function Combobox<T, M extends 'single' | 'multiple' = 'single'>({
   return (
     <AriaComboBox
       {...props}
+      data-slot='field'
       menuTrigger={props.menuTrigger ?? 'focus'}
       className={cn('group flex flex-col gap-1', props.className)}
     >
       {label && <Label>{label}</Label>}
-      <Group className={props.selectionMode === 'multiple' ? 'h-auto min-h-8 items-end py-1.25' : ''}>
+      <Group className={props.selectionMode === 'multiple' ? 'h-auto min-h-8 items-center py-0.75' : ''}>
         {props.selectionMode === 'multiple' ? (
           <>
             <ComboBoxValue<T> className='flex w-full flex-wrap items-center'>
@@ -66,7 +67,7 @@ function Combobox<T, M extends 'single' | 'multiple' = 'single'>({
                     )}
                   </TagGroup>
                   <Input
-                    className='-my-1.5'
+                    className='-my-1'
                     onKeyDown={(e) => {
                       if (
                         e.key === 'Backspace' &&

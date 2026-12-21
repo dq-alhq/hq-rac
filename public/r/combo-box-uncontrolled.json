@@ -4,9 +4,7 @@
   "name": "combo-box-uncontrolled",
   "title": "combo-box-uncontrolled",
   "dependencies": [],
-  "registryDependencies": [
-    "http://localhost:3000/r/combo-box"
-  ],
+  "registryDependencies": ["http://localhost:3000/r/combo-box"],
   "files": [
     {
       "path": "src/components/samples/combo-box/combo-box-uncontrolled.tsx",

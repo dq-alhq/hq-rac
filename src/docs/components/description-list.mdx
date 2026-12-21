@@ -1,0 +1,69 @@
+---
+title: Description List
+description: A description list is a list of terms and their corresponding descriptions, often used to display structured information.
+published: true
+---
+
+<Demo component="description-list/description-list-demo" />
+
+## Installation
+
+<Install component="description-list" />
+
+## Usage
+
+```tsx showLineNumbers
+import { DL } from "@/components/ui/description-list";
+```
+
+```tsx showLineNumbers
+<DL>
+  <DL.T>Invoice Number</DL.T>
+  <DL.D>INV-12345</DL.D>
+  <DL.T>status</DL.T>
+  <DL.D>Paid</DL.D>
+</DL>
+```
+
+Or
+
+```tsx showLineNumbers
+<DL>
+  <DL.Item term="Invoice Number" details="INV-12345" />
+  <DL.Item term="status" details="Paid" />
+</DL>
+```
+
+## Composition
+
+Use the following composition to build a `DL`:
+
+```text
+DL
+├── DL.T
+├── DL.D
+├── DL.T
+└── DL.D
+```
+
+Or
+
+```text
+DL
+├── DL.Item
+└── DL.Item
+```
+
+## Sizes
+
+Use the `variant` prop to change the size of the description list.
+
+<Demo component="description-list/description-list-sizes" />
+
+## API Reference
+
+### DL
+
+| Prop      | Type                   | Default |
+| --------- | ---------------------- | ------- |
+| `variant` | `"xs" \| "sm" \| "md"` | `"md"`  |

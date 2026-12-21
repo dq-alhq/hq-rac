@@ -23,7 +23,7 @@
   "files": [
     {
       "path": "src/components/blocks/landing-page-01/page.tsx",
-      "content": "import { Skeleton } from \"@/components/ui/skeleton\"\n\nexport default function NavbarDemo() {\n  return (\n    <div className=\"flex flex-1 flex-col gap-4 p-4\">\n      <div className=\"grid auto-rows-min gap-4 md:grid-cols-3\">\n        <Skeleton className=\"aspect-video\" />\n        <Skeleton className=\"aspect-video\" />\n        <Skeleton className=\"aspect-video\" />\n      </div>\n      <Skeleton className=\"min-h-screen flex-1 md:min-h-full\" />\n    </div>\n  )\n}\n",
+      "content": "import { Skeleton } from '@/components/ui/skeleton'\n\nexport default function NavbarDemo() {\n  return (\n    <div className='flex flex-1 flex-col gap-4 p-4'>\n      <div className='grid auto-rows-min gap-4 md:grid-cols-3'>\n        <Skeleton className='aspect-video' />\n        <Skeleton className='aspect-video' />\n        <Skeleton className='aspect-video' />\n      </div>\n      <Skeleton className='min-h-screen flex-1 md:min-h-full' />\n    </div>\n  )\n}\n",
       "type": "registry:page",
       "target": "app/dashboard/page.tsx"
     },

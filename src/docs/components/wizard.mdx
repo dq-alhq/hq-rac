@@ -1,0 +1,72 @@
+---
+title: Wizard
+description: A Wizard guides users through a multi-step process one step at a time, and allows them to navigate between the steps they have reached.
+references: ["https://react-aria.adobe.com/Wizard"]
+published: true
+status: alpha
+---
+
+<Demo component="wizard/wizard-demo" />
+
+## Installation
+
+<Install component="wizard" />
+
+## Usage
+
+```tsx showLineNumbers
+import { Wizard } from "@/components/ui/wizard";
+```
+
+```tsx showLineNumbers
+<Wizard>
+  <Wizard.StepList aria-label="Create project">
+    <Wizard.Step id="details">Details</Wizard.Step>
+    <Wizard.Step id="members">Members</Wizard.Step>
+    <Wizard.Step id="review">Review</Wizard.Step>
+  </Wizard.StepList>
+  <Wizard.Panels>
+    <Wizard.Panel id="details">Details Panel</Wizard.Panel>
+    <Wizard.Panel id="members">Members Panel</Wizard.Panel>
+    <Wizard.Panel id="review">Review Panel</Wizard.Panel>
+  </Wizard.Panels>
+</Wizard>
+```
+
+## Composition
+
+Use the following composition to build a `Wizard`:
+
+```text
+Wizard
+├── Wizard.StepList
+│   ├── Wizard.Step
+│   └── Wizard.Step
+└── Wizard.Panels
+    ├── Wizard.Panel
+    └── Wizard.Panel
+```
+
+## Examples
+
+### Content
+
+`Wizard.StepList` and `Wizard.Panels` follow the [Collection Components API](https://react-aria.adobe.com/collections), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the `items` prop, and a function to render the children.
+
+<Demo component="wizard/wizard-content" />
+
+### Sequential
+
+<Demo component="wizard/wizard-sequential" />
+
+### Non Sequential
+
+<Demo component="wizard/wizard-non-sequential" />
+
+### Controlled
+
+<Demo component="wizard/wizard-controlled" />
+
+## API Reference
+
+See the [React Aria Wizard](https://react-aria.adobe.com/Wizard#api) documentation.

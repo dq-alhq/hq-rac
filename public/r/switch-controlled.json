@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "switch-controlled",
+  "title": "switch-controlled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/switch"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/switch/switch-controlled.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\n\nimport { Switch } from '@/components/ui/switch'\n\nexport default () => {\n  const [darkMode, setDarkMode] = useState(false)\n  return (\n    <div className='space-y-2'>\n      <Switch isSelected={darkMode} onChange={setDarkMode} value='dark_mode' name='dark'>\n        Dark mode\n      </Switch>\n      <p>Dark mode is {darkMode ? 'enabled' : 'disabled'}.</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

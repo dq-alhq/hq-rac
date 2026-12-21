@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/samples/meter/meter-demo.tsx",
-      "content": "import { Meter } from '@/components/ui/meter'\n\nexport default () => {\n  return <Meter value={80} />\n}\n",
+      "content": "import { Meter } from '@/components/ui/meter'\n\nexport default () => {\n  return (\n    <div className='w-full space-y-2'>\n      <Meter value={35} label='Capacity' />\n      <Meter value={75} label='Volume' />\n      <Meter value={95} label='Usage' />\n    </div>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

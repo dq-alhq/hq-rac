@@ -1,13 +1,13 @@
-import { createFileRoute, notFound } from '@tanstack/react-router';
-import { allDocs } from 'content-collections';
+import { createFileRoute, notFound } from '@tanstack/react-router'
+import { allDocs } from 'content-collections'
 
-import { OpenIn } from '@/components/docs/open-in';
-import { Pager } from '@/components/docs/pager';
-import { DocRefs } from '@/components/docs/references';
-import { Toc } from '@/components/docs/toc';
-import { MDX } from '@/components/mdx';
-import { siteConfig } from '@/config/site';
-import { findNeighbour } from '@/lib/find-neighbour';
+import { OpenIn } from '@/components/docs/open-in'
+import { Pager } from '@/components/docs/pager'
+import { DocRefs } from '@/components/docs/references'
+import { Toc } from '@/components/docs/toc'
+import { MDX } from '@/components/mdx'
+import { siteConfig } from '@/config/site'
+import { findNeighbour } from '@/lib/find-neighbour'
 
 export const Route = createFileRoute('/_app/docs/$')({
   beforeLoad: ({ params }) => {
@@ -45,7 +45,6 @@ function DocContent() {
 
   return (
     <article className='flex w-full items-start'>
-      {/* Center */}
       <div className='w-full min-w-0 py-8 sm:pt-10 sm:pb-24 xl:border-x'>
         <div className='mx-auto flex flex-col gap-6 px-4 sm:px-6 xl:max-w-3xl'>
           <div className='flex flex-col gap-2'>
@@ -66,7 +65,6 @@ function DocContent() {
         </div>
       </div>
 
-      {/* Right side */}
       <div className='sticky top-16 hidden flex-1 flex-col xl:flex'>
         <Toc content={doc.content} />
       </div>

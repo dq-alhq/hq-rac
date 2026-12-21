@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "muted-item-group",
+  "title": "muted-item-group",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/muted-item-group.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Item } from '@/components/ui/item'\n\nexport default () => {\n  return (\n    <Item.Group>\n      <Item variant='muted'>\n        <Item.Content>\n          <Item.Title>Item 1</Item.Title>\n          <Item.Description>First item in muted group.</Item.Description>\n        </Item.Content>\n        <Item.Actions>\n          <Button size='sm' variant='outline'>\n            Action\n          </Button>\n        </Item.Actions>\n      </Item>\n      <Item variant='muted'>\n        <Item.Content>\n          <Item.Title>Item 2</Item.Title>\n          <Item.Description>Second item in muted group.</Item.Description>\n        </Item.Content>\n        <Item.Actions>\n          <Button size='sm' variant='outline'>\n            Action\n          </Button>\n        </Item.Actions>\n      </Item>\n      <Item variant='muted'>\n        <Item.Content>\n          <Item.Title>Item 3</Item.Title>\n          <Item.Description>Third item in muted group.</Item.Description>\n        </Item.Content>\n        <Item.Actions>\n          <Button size='sm' variant='outline'>\n            Action\n          </Button>\n        </Item.Actions>\n      </Item>\n    </Item.Group>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

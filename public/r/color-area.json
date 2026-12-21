@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-area",
+  "title": "color-area",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors",
+    "http://localhost:3000/r/select",
+    "http://localhost:3000/r/tabs"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-area.tsx",
+      "content": "'use client'\n\nimport type { Key } from 'react-aria-components/Collection'\nimport type { ColorChannel } from 'react-aria-components/ColorArea'\n\nimport { useState } from 'react'\nimport { type ColorSpace, parseColor } from 'react-aria-components/ColorArea'\n\nimport { ColorArea, ColorSlider } from '@/components/ui/colors'\nimport { Select } from '@/components/ui/select'\nimport { Tabs } from '@/components/ui/tabs'\n\nconst RGBchannels = ['red', 'green', 'blue'].map((channel) => ({ channel }))\nconst HSLchannels = ['hue', 'saturation', 'lightness'].map((channel) => ({ channel }))\nconst HSBchannels = ['hue', 'saturation', 'brightness'].map((channel) => ({ channel }))\n\nexport default () => {\n  const [color, setColor] = useState(parseColor('hsl(0, 100%, 50%)'))\n  const [space, setSpace] = useState<ColorSpace>('rgb')\n  const [xChannel, setXChannel] = useState<Key | null>(space === 'rgb' ? 'red' : 'hue')\n  const [yChannel, setYChannel] = useState<Key | null>(space === 'rgb' ? 'green' : 'saturation')\n  const [sliderChannel, setSliderChannel] = useState<Key | null>(\n    space === 'rgb' ? 'blue' : space === 'hsl' ? 'lightness' : 'brightness',\n  )\n\n  const onSpaceChange = (v: Key) => {\n    const colorSpace = v as ColorSpace\n    setSpace(colorSpace)\n    setXChannel(colorSpace === 'rgb' ? 'red' : 'hue')\n    setYChannel(colorSpace === 'rgb' ? 'green' : 'saturation')\n    setSliderChannel(colorSpace === 'rgb' ? 'blue' : colorSpace === 'hsl' ? 'lightness' : 'brightness')\n  }\n\n  return (\n    <div className='flex w-full flex-col gap-4'>\n      <Tabs selectedKey={space} onSelectionChange={onSpaceChange}>\n        <Tabs.List variant='line' className='w-full'>\n          <Tabs.Trigger id='rgb'>RGB</Tabs.Trigger>\n          <Tabs.Trigger id='hsl'>HSL</Tabs.Trigger>\n          <Tabs.Trigger id='hsb'>HSB</Tabs.Trigger>\n        </Tabs.List>\n      </Tabs>\n      <div className='grid w-full gap-2 lg:grid-cols-3'>\n        <Select\n          label='X Channel'\n          className='w-full'\n          onChange={(v) => setXChannel(v)}\n          value={xChannel}\n          items={space === 'rgb' ? RGBchannels : space === 'hsl' ? HSLchannels : HSBchannels}\n        >\n          {(item) => <Select.Item id={item.channel}>{item.channel}</Select.Item>}\n        </Select>\n        <Select\n          label='Y Channel'\n          className='w-full'\n          onChange={(v) => setYChannel(v)}\n          value={yChannel}\n          items={space === 'rgb' ? RGBchannels : space === 'hsl' ? HSLchannels : HSBchannels}\n        >\n          {(item) => <Select.Item id={item.channel}>{item.channel}</Select.Item>}\n        </Select>\n        <Select\n          label='Slider Channel'\n          className='w-full'\n          onChange={(v) => setSliderChannel(v)}\n          value={sliderChannel}\n          items={space === 'rgb' ? RGBchannels : space === 'hsl' ? HSLchannels : HSBchannels}\n        >\n          {(item) => <Select.Item id={item.channel}>{item.channel}</Select.Item>}\n        </Select>\n      </div>\n      <div className='flex items-center justify-center gap-2'>\n        <ColorArea\n          className='h-50'\n          colorSpace={space}\n          onChange={setColor}\n          value={color}\n          xChannel={xChannel as ColorChannel}\n          yChannel={yChannel as ColorChannel}\n        />\n        <ColorSlider\n          orientation='vertical'\n          channel={sliderChannel as ColorChannel}\n          colorSpace={space}\n          value={color}\n          onChange={setColor}\n        />\n        <ColorSlider orientation='vertical' channel={'alpha'} colorSpace={space} value={color} onChange={setColor} />\n      </div>\n      <pre className='rounded-lg border p-2 text-xs'>{JSON.stringify(color?.toFormat(space), null, 2)}</pre>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

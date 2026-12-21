@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "src/components/samples/checkbox/checkbox-invalid.tsx",
-      "content": "import { Checkbox } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form>\n      <Checkbox name='term' isInvalid>\n        Accept Terms and Conditions\n      </Checkbox>\n    </Form>\n  )\n}\n",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form>\n      <Checkbox name='term' isInvalid errorMessage='You must accept the terms and conditions to proceed.'>\n        Accept Terms and Conditions\n      </Checkbox>\n    </Form>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

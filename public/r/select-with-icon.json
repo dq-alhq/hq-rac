@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "select-with-icon",
+  "title": "select-with-icon",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/select"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/select/select-with-icon.tsx",
+      "content": "'use client'\n\nimport { IconBrandDiscord, IconBrandGithub, IconBrandGitlab } from '@tabler/icons-react'\n\nimport { Select } from '@/components/ui/select'\n\nexport default function SelectWithIconDemo() {\n  return (\n    <Select aria-label='Devices' defaultValue='desktop' placeholder='Select a device'>\n      <Select.Item id='discord' textValue='Discord'>\n        <IconBrandDiscord />\n        Discord\n      </Select.Item>\n      <Select.Item id='github' textValue='GitHub'>\n        <IconBrandGithub />\n        Github\n      </Select.Item>\n      <Select.Item id='gitlab' textValue='GitLab'>\n        <IconBrandGitlab />\n        GitLab\n      </Select.Item>\n    </Select>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

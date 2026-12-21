@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "skeleton-20",
+  "title": "skeleton-20",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/skeleton"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/skeleton/skeleton-20.tsx",
+      "content": "import { Skeleton } from '@/components/ui/skeleton'\n\nconst Example = () => (\n  <div className='flex w-full max-w-xs flex-col items-center gap-4 rounded-md border p-6 text-center'>\n    <Skeleton className='size-20 rounded-full' />\n    <div className='flex w-full flex-col items-center gap-2'>\n      <Skeleton className='h-5 w-32' />\n      <Skeleton className='h-4 w-24' />\n    </div>\n    <Skeleton className='h-4 w-full' />\n    <Skeleton className='h-4 w-5/6' />\n    <div className='flex gap-2 pt-2'>\n      <Skeleton className='size-8 rounded-full' />\n      <Skeleton className='size-8 rounded-full' />\n      <Skeleton className='size-8 rounded-full' />\n    </div>\n  </div>\n)\n\nexport default Example\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -4,10 +4,7 @@
   "name": "calendar-booked-date",
   "title": "calendar-booked-date",
   "dependencies": [],
-  "registryDependencies": [
-    "http://localhost:3000/r/calendar",
-    "http://localhost:3000/r/card"
-  ],
+  "registryDependencies": ["http://localhost:3000/r/calendar", "http://localhost:3000/r/card"],
   "files": [
     {
       "path": "src/components/samples/calendar/calendar-booked-date.tsx",

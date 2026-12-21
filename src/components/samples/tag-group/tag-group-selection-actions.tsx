@@ -2,7 +2,7 @@ import type { Selection } from 'react-aria-components/TagGroup'
 
 import { useState } from 'react'
 
-import { Tag, TagGroup } from '@/components/ui/tag-group'
+import { TagGroup } from '@/components/ui/tag-group'
 
 export default () => {
   const [selected, setSelected] = useState<Selection>(new Set())
@@ -17,13 +17,13 @@ export default () => {
         onAction={(key) => alert(`Clicked ${key}`)}
         onSelectionChange={setSelected}
       >
-        <Tag id='laundry'>Laundry</Tag>
-        <Tag id='fitness'>Fitness center</Tag>
-        <Tag id='parking' isDisabled>
+        <TagGroup.Item id='laundry'>Laundry</TagGroup.Item>
+        <TagGroup.Item id='fitness'>Fitness center</TagGroup.Item>
+        <TagGroup.Item id='parking' isDisabled>
           Parking
-        </Tag>
-        <Tag id='pool'>Swimming pool</Tag>
-        <Tag id='breakfast'>Breakfast</Tag>
+        </TagGroup.Item>
+        <TagGroup.Item id='pool'>Swimming pool</TagGroup.Item>
+        <TagGroup.Item id='breakfast'>Breakfast</TagGroup.Item>
       </TagGroup>
       <p>Current selection: {selected === 'all' ? 'all' : [...selected].join(', ')}</p>
     </div>

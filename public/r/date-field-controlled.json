@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "date-field-controlled",
+  "title": "date-field-controlled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/date-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/date-field/date-field-controlled.tsx",
+      "content": "'use client'\n\nimport { getLocalTimeZone, parseDate, today, type CalendarDate } from '@internationalized/date'\nimport { useState } from 'react'\n\nimport { DateField } from '@/components/ui/date-field'\n\nexport default () => {\n  const [date, setDate] = useState<CalendarDate>(parseDate(today(getLocalTimeZone()).toString()))\n  return (\n    <div className='space-y-4'>\n      <DateField label='Date' value={date} onChange={(v) => setDate(v!)} />\n      <p>Date: {date?.toString()}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

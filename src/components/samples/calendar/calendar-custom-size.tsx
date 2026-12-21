@@ -1,7 +1,7 @@
 'use client'
 
-import { Calendar } from '@/components/ui/calendar';
-import { Card } from '@/components/ui/card';
+import { Calendar } from '@/components/ui/calendar'
+import { Card } from '@/components/ui/card'
 
 export default function CalendarCustomDays() {
   return (

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tree-async",
+  "title": "tree-async",
+  "dependencies": [
+    "react-aria-components",
+    "react-stately"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/tree"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tree/tree-async.tsx",
+      "content": "'use client'\n\nimport { Collection } from 'react-aria-components'\nimport { useAsyncList } from 'react-stately'\n\nimport { Tree } from '@/components/ui/tree'\n\ninterface StarWarsCharacter {\n  name: string\n  height: number\n  mass: number\n  birth_year: number\n}\n\ninterface Pokemon {\n  name: string\n}\n\nexport default function TreeInfiniteScrollDemo() {\n  const starWarsList = useAsyncList<StarWarsCharacter>({\n    async load({ signal, cursor }) {\n      if (cursor) {\n        cursor = cursor.replace(/^http:\\/\\//i, 'https://')\n      }\n\n      const res = await fetch(cursor || 'https://swapi.py4e.com/api/people/?search=', {\n        signal,\n      })\n      const json = await res.json()\n\n      return {\n        items: json.results,\n        cursor: json.next,\n      }\n    },\n  })\n\n  const pokemonList = useAsyncList<Pokemon>({\n    async load({ signal, cursor }) {\n      const res = await fetch(cursor || `https://pokeapi.co/api/v2/pokemon`, { signal })\n      const json = await res.json()\n\n      return {\n        items: json.results,\n        cursor: json.next,\n      }\n    },\n  })\n\n  return (\n    <div className='max-h-56 overflow-y-auto'>\n      <Tree aria-label='async loading tree' className='h-56 min-w-56 rounded-lg border p-2'>\n        <Tree.Item id='pokemon' title='Pokemon'>\n          <Collection items={pokemonList.items}>\n            {(item: Pokemon) => <Tree.Item id={item.name} title={item.name} />}\n          </Collection>\n          <Tree.LoadMore isLoading={pokemonList.isLoading} onLoadMore={pokemonList.loadMore} />\n        </Tree.Item>\n        <Tree.Item id='starwars' title='Star Wars'>\n          <Collection items={starWarsList.items}>\n            {(item: StarWarsCharacter) => <Tree.Item id={item.name} title={item.name} />}\n          </Collection>\n          <Tree.LoadMore isLoading={starWarsList.isLoading} onLoadMore={starWarsList.loadMore} />\n        </Tree.Item>\n      </Tree>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

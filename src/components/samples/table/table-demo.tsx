@@ -2,7 +2,7 @@ import { Table } from '@/components/ui/table'
 
 export default () => {
   return (
-    <Table aria-label='Files' selectionMode='multiple'>
+    <Table treeColumn='name' aria-label='Files' selectionMode='multiple'>
       <Table.Header>
         <Table.Column id='name' isRowHeader>
           Name

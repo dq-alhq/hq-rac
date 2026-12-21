@@ -30,7 +30,9 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   return (
     <AriaCheckboxGroup
       data-orientation={props.orientation ?? 'vertical'}
-      className={composeRenderProps(props.className, (className) => cn('group flex flex-col gap-1', className))}
+      className={composeRenderProps(props.className, (className) =>
+        cn('group flex flex-col gap-1 data-invalid:*:data-[slot=label]:text-destructive', className),
+      )}
       {...props}
     >
       {props.label && <Label>{props.label}</Label>}
@@ -44,7 +46,7 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
 }
 
 const checkboxStyles = cva(
-  'group/checkbox relative flex items-center gap-2 text-sm [-webkit-tap-highlight-color:transparent]',
+  'group/checkbox relative flex items-center gap-2 rounded text-sm [-webkit-tap-highlight-color:transparent] data-focus-visible:ring-2 data-focus-visible:ring-ring/50 data-focus-visible:ring-offset-2',
   {
     variants: {
       isDisabled: {
@@ -61,11 +63,11 @@ const boxStyles = cva(
     variants: {
       isSelected: {
         false:
-          'border-input bg-transparent group-hover/checkbox:border-ring group-hover/checkbox:bg-accent/10 dark:border-input dark:bg-input/30 dark:group-hover/checkbox:bg-accent/30',
-        true: 'border-accent bg-accent forced-colors:[--color:Highlight]!',
+          'border-input bg-transparent group-hover/checkbox:border-ring group-hover/checkbox:bg-primary/10 dark:border-input dark:bg-input/30 dark:group-hover/checkbox:bg-primary/30',
+        true: 'border-primary bg-primary forced-colors:[--color:Highlight]!',
       },
       isInvalid: {
-        true: 'border-destructive! bg-destructive dark:border-destructive! forced-colors:[--color:Mark]!',
+        true: 'border-destructive! bg-destructive/10! dark:border-destructive! dark:bg-destructive/20! forced-colors:[--color:Mark]! **:[svg]:text-destructive!',
       },
       isDisabled: {
         true: 'forced-colors:[--color:GrayText]!',
@@ -74,7 +76,7 @@ const boxStyles = cva(
   },
 )
 
-const iconStyles = 'size-3.5 text-accent-foreground pointer-events-none'
+const iconStyles = 'size-3.5 text-primary-foreground pointer-events-none'
 
 interface CheckboxProps extends CheckboxFieldProps {
   children?: ReactNode

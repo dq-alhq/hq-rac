@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "kbd-demo",
+  "title": "kbd-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/kbd"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/kbd/kbd-demo.tsx",
+      "content": "import { Kbd } from '@/components/ui/kbd'\n\nexport default () => {\n  return (\n    <div className='flex flex-col items-center justify-center gap-4'>\n      <Kbd.Group>\n        <Kbd>⌘</Kbd>\n        <Kbd>⌥</Kbd>\n        <Kbd>⇪</Kbd>\n        <Kbd>⎇</Kbd>\n        <Kbd>⌃</Kbd>\n      </Kbd.Group>\n      <Kbd.Group>\n        <Kbd>⌃</Kbd>\n        <span>+</span>\n        <Kbd>B</Kbd>\n      </Kbd.Group>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

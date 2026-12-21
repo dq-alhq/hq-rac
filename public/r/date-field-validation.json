@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "date-field-validation",
+  "title": "date-field-validation",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/date-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/date-field/date-field-validation.tsx",
+      "content": "import { getLocalTimeZone, today } from '@internationalized/date'\n\nimport { DateField } from '@/components/ui/date-field'\n\nexport default () => {\n  return (\n    <DateField\n      validate={(date) => (date < today(getLocalTimeZone()) ? 'Pick a future date, please.' : null)}\n      label='Date'\n    />\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

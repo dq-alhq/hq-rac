@@ -2,11 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "combo-box",
   "title": "combo-box",
-  "dependencies": [
-    "@tabler/icons-react",
-    "cn",
-    "react-aria-components"
-  ],
+  "dependencies": ["@tabler/icons-react", "cn", "react-aria-components"],
   "registryDependencies": [
     "http://localhost:3000/r/field",
     "http://localhost:3000/r/list-box",

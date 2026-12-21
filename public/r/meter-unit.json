@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/samples/meter/meter-unit.tsx",
-      "content": "import { Meter } from '@/components/ui/meter'\n\nexport default () => {\n  return <Meter minValue={200} maxValue={500} value={250} formatOptions={{ unit: 'megabyte', style: 'unit' }} />\n}\n",
+      "content": "import { Meter } from '@/components/ui/meter'\n\nexport default () => {\n  return (\n    <div className='w-full space-y-2'>\n      <Meter showOutput label='Spent' minValue={200} maxValue={500} value={275} formatOptions={{ style: 'decimal' }} />\n      <Meter showOutput label='Quota' minValue={200} maxValue={500} value={275} formatOptions={{ style: 'percent' }} />\n      <Meter\n        showOutput\n        label='Size'\n        minValue={200}\n        maxValue={500}\n        value={275}\n        formatOptions={{ unit: 'megabyte', style: 'unit' }}\n      />\n      <Meter\n        showOutput\n        label='Spent'\n        minValue={200}\n        maxValue={500}\n        value={275}\n        formatOptions={{ currency: 'USD', style: 'currency' }}\n      />\n    </div>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

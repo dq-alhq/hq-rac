@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "date-field-time",
+  "title": "date-field-time",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/date-field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/date-field/date-field-time.tsx",
+      "content": "import { DateField } from '@/components/ui/date-field'\n\nexport default () => {\n  return <DateField granularity='second' label='Date Time' />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

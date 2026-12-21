@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "switch-demo",
+  "title": "switch-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/switch"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/switch/switch-demo.tsx",
+      "content": "import { Switch } from '@/components/ui/switch'\n\nexport default () => {\n  return (\n    <div className='flex flex-col gap-2'>\n      <Switch value='profileVisible' name='pp' description='Allow others to see your profile.'>\n        Public profile\n      </Switch>\n      <Switch value='searchEngineIndexing' name='se' description='Allow search engines to index your profile.'>\n        Search engine indexing\n      </Switch>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

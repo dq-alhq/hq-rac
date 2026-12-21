@@ -1,28 +1,28 @@
 import { Button } from '@/components/ui/button'
 import { Checkbox, CheckboxGroup } from '@/components/ui/checkbox'
 import { Form } from '@/components/ui/field'
+import { TextField } from '@/components/ui/field'
 import { Radio, RadioGroup } from '@/components/ui/radio'
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@/components/ui/tabs'
-import { TextField } from '@/components/ui/text-field'
+import { Tabs } from '@/components/ui/tabs'
 
 export default () => {
   return (
     <Tabs>
-      <TabList aria-label='Settings'>
-        <Tab id='general'>General</Tab>
-        <Tab id='appearance'>Appearance</Tab>
-        <Tab id='notifications'>Notifications</Tab>
-        <Tab id='profile'>Profile</Tab>
-      </TabList>
-      <TabPanels>
-        <TabPanel id='general'>
+      <Tabs.List aria-label='Settings'>
+        <Tabs.Trigger id='general'>General</Tabs.Trigger>
+        <Tabs.Trigger id='appearance'>Appearance</Tabs.Trigger>
+        <Tabs.Trigger id='notifications'>Notifications</Tabs.Trigger>
+        <Tabs.Trigger id='profile'>Profile</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Contents>
+        <Tabs.Content id='general'>
           <Form className='flex flex-col gap-4'>
             <TextField label='Homepage' defaultValue='react-aria.adobe.com' />
             <Checkbox defaultSelected>Show sidebar</Checkbox>
             <Checkbox>Show status bar</Checkbox>
           </Form>
-        </TabPanel>
-        <TabPanel id='appearance'>
+        </Tabs.Content>
+        <Tabs.Content id='appearance'>
           <Form>
             <RadioGroup label='Theme' defaultValue='auto'>
               <Radio value='auto'>Auto</Radio>
@@ -35,23 +35,23 @@ export default () => {
               <Radio value='large'>Large</Radio>
             </RadioGroup>
           </Form>
-        </TabPanel>
-        <TabPanel id='notifications'>
+        </Tabs.Content>
+        <Tabs.Content id='notifications'>
           <CheckboxGroup label='Notifications settings' defaultValue={['account', 'dms']}>
             <Checkbox value='account'>Account activity</Checkbox>
             <Checkbox value='mentions'>Mentions</Checkbox>
             <Checkbox value='dms'>Direct message</Checkbox>
             <Checkbox value='marketing'>Marketing emails</Checkbox>
           </CheckboxGroup>
-        </TabPanel>
-        <TabPanel id='profile'>
+        </Tabs.Content>
+        <Tabs.Content id='profile'>
           <Form>
             <TextField label='Name' defaultValue='Devon Govett' />
             <TextField label='Username' defaultValue='@devongovett' />
             <Button>Update profile</Button>
           </Form>
-        </TabPanel>
-      </TabPanels>
+        </Tabs.Content>
+      </Tabs.Contents>
     </Tabs>
   )
 }

@@ -1,0 +1,64 @@
+---
+title: Popover
+description: A popover is an overlay element positioned relative to a trigger.
+references: ["https://react-aria.adobe.com/Popover"]
+published: true
+---
+
+<Demo component="popover/popover-demo" />
+
+## Installation
+
+<Install component="popover" />
+
+## Usage
+
+```tsx showLineNumbers
+import { Popover } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+```
+
+```tsx showLineNumbers
+<Popover>
+  <Button>Open Popover.</Button>
+  <Popover.Content>
+    <Popover.Header>
+      <Popover.Title>Title</Popover.Title>
+      <Popover.Description>Description text here.</Popover.Description>
+    </Popover.Header>
+    Content
+  </Popover.Content>
+</Popover>
+```
+
+## Composition
+
+Use the following composition to build a `Popover`:
+
+```text
+Popover
+├── Button
+└── Popover.Content
+    ├── Popover.Header
+    │   ├── Popover.Title
+    │   └── Popover.Description
+    └── content
+```
+
+## Examples
+
+### Basic
+
+A simple popover with a header, title, and description.
+
+<Demo component="popover/popover-basic" />
+
+### Placement
+
+Use the `placement` prop on `Popover.Content` to control the side.
+
+<Demo component="popover/popover-placement" />
+
+## API Reference
+
+See the [React Aria Popover](https://react-aria.adobe.com/Popover#api) documentation.

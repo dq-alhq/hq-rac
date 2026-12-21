@@ -1,0 +1,73 @@
+---
+title: Tabs
+description: Tabs organize content into multiple sections and allow users to navigate between them.
+references: ['https://react-aria.adobe.com/Tabs']
+published: true
+---
+
+<Demo component='tabs/tabs-demo' />
+
+## Installation
+
+<Install component='tabs' />
+
+## Usage
+
+```tsx showLineNumbers
+import { Tabs } from '@/components/ui/tabs'
+```
+
+```tsx showLineNumbers
+<Tabs defaultValue='account' className='w-100'>
+  <Tabs.List>
+    <Tabs.Trigger id='account'>Account</Tabs.Trigger>
+    <Tabs.Trigger id='password'>Password</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Contents>
+    <Tabs.Content id='account'>Make changes to your account here.</Tabs.Content>
+    <Tabs.Content id='password'>Change your password here.</Tabs.Content>
+  </Tabs.Contents>
+</Tabs>
+```
+
+## Composition
+
+Use the following composition to build `Tabs`:
+
+```text
+Tabs
+├── Tabs.List
+│   ├── Tabs.Trigger
+│   └── Tabs.Trigger
+└── Tabs.Contents
+    ├── Tabs.Content
+    └── Tabs.Content
+```
+
+## Icons
+
+<Demo component='tabs/tabs-icons' />
+
+## Line
+
+Use the `variant="line"` prop on `TabsList` for a line style.
+
+<Demo component='tabs/tabs-line' />
+
+## Controlled
+
+<Demo component='tabs/tabs-selection' />
+
+## Vertical
+
+Use `orientation="vertical"` for vertical tabs.
+
+<Demo component='tabs/tabs-vertical' />
+
+## Disabled
+
+<Demo component='tabs/tabs-disabled' />
+
+## API Reference
+
+See the [React Aria](https://react-aria.adobe.com/Tabs#api) documentation.

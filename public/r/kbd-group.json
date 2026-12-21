@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "kbd-group",
+  "title": "kbd-group",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/kbd"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/kbd/kbd-group.tsx",
+      "content": "import { Kbd } from '@/components/ui/kbd'\n\nexport default () => {\n  return (\n    <div className='flex flex-col items-center gap-4'>\n      <p className='text-sm text-muted-foreground'>\n        Use{' '}\n        <Kbd.Group>\n          <Kbd>Ctrl + B</Kbd>\n          <Kbd>Ctrl + K</Kbd>\n        </Kbd.Group>{' '}\n        to open the command palette\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

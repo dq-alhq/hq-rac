@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "empty-card",
+  "title": "empty-card",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/empty"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/empty/empty-card.tsx",
+      "content": "import { IconArrowUpRight, IconFolder } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Empty } from '@/components/ui/empty'\n\nexport default () => {\n  return (\n    <Empty>\n      <Empty.Header>\n        <Empty.Media variant='icon'>\n          <IconFolder />\n        </Empty.Media>\n        <Empty.Title>No projects yet</Empty.Title>\n        <Empty.Description>\n          You haven&apos;t created any projects yet. Get started by creating your first project.\n        </Empty.Description>\n      </Empty.Header>\n      <Empty.Content>\n        <div className='flex gap-2'>\n          <Button nativeButton={false} render={<a href='#' />}>\n            Create project\n          </Button>\n          <Button variant='outline'>Import project</Button>\n        </div>\n        <Button className='text-muted-foreground' nativeButton={false} render={<a href='#' />} variant='link'>\n          Learn more <IconArrowUpRight />\n        </Button>\n      </Empty.Content>\n    </Empty>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

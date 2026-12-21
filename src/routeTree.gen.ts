@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
-import { Route as SidebarRouteImport } from './routes/sidebar'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppDocsRouteImport } from './routes/_app/docs'
 import { Route as AppThemesRouteImport } from './routes/_app/themes'
@@ -21,11 +20,6 @@ import { Route as AppDocsChar123Char125DotmdRouteImport } from './routes/_app/do
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SidebarRoute = SidebarRouteImport.update({
-  id: '/sidebar',
-  path: '/sidebar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -67,7 +61,6 @@ const AppDocsChar123Char125DotmdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
-  '/sidebar': typeof SidebarRoute
   '/docs': typeof AppDocsRouteWithChildren
   '/themes': typeof AppThemesRoute
   '/block/$slug': typeof BlockSlugRoute
@@ -76,7 +69,6 @@ export interface FileRoutesByFullPath {
   '/docs/': typeof AppDocsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/sidebar': typeof SidebarRoute
   '/themes': typeof AppThemesRoute
   '/block/$slug': typeof BlockSlugRoute
   '/': typeof AppIndexRoute
@@ -87,7 +79,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
-  '/sidebar': typeof SidebarRoute
   '/_app/docs': typeof AppDocsRouteWithChildren
   '/_app/themes': typeof AppThemesRoute
   '/block/$slug': typeof BlockSlugRoute
@@ -100,7 +91,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/sidebar'
     | '/docs'
     | '/themes'
     | '/block/$slug'
@@ -108,18 +98,10 @@ export interface FileRouteTypes {
     | '/docs/{$}.md'
     | '/docs/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/sidebar'
-    | '/themes'
-    | '/block/$slug'
-    | '/'
-    | '/docs/$'
-    | '/docs/{$}.md'
-    | '/docs'
+  to: '/themes' | '/block/$slug' | '/' | '/docs/$' | '/docs/{$}.md' | '/docs'
   id:
     | '__root__'
     | '/_app'
-    | '/sidebar'
     | '/_app/docs'
     | '/_app/themes'
     | '/block/$slug'
@@ -131,7 +113,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
-  SidebarRoute: typeof SidebarRoute
   BlockSlugRoute: typeof BlockSlugRoute
 }
 
@@ -142,13 +123,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sidebar': {
-      id: '/sidebar'
-      path: '/sidebar'
-      fullPath: '/sidebar'
-      preLoaderRoute: typeof SidebarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/': {
@@ -234,7 +208,6 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
-  SidebarRoute: SidebarRoute,
   BlockSlugRoute: BlockSlugRoute,
 }
 export const routeTree = rootRouteImport

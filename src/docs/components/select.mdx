@@ -1,0 +1,103 @@
+---
+title: Select
+description: A select displays a collapsible list of options and allows a user to select one of them.
+references: ["https://react-aria.adobe.com/Select"]
+published: true
+---
+
+<Demo component="select/select-demo" />
+
+## Installation
+
+<Install component="select" />
+
+## Usage
+
+```tsx showLineNumbers
+import { Select } from "@/components/ui/select";
+```
+
+```tsx showLineNumbers
+const items = [
+  { id: "light", label: "Light" },
+  { id: "dark", label: "Dark" },
+  { id: "system", label: "System" },
+]
+
+<Select items={items}>
+  {(item) => (
+    <Select.Item>
+      {item.label}
+    </Select.Item>
+  )}
+</Select>
+```
+
+With section
+
+```tsx showLineNumbers
+
+```
+
+## Composition
+
+Use the following composition to build a `Select`:
+
+```text
+Select
+├── Select.Group
+│   ├── Select.Item
+│   └── Select.Item
+└── Select.Group
+    ├── Select.Item
+    └── Select.Item
+
+```
+
+## Examples
+
+### Section
+
+A select component can display items grouped together in sections.
+
+<Demo component="select/select-section" />
+
+### Searchable select
+
+Sometimes, you may need to search for an item in a select component. Here's how you can do it.
+
+<Demo component="select/select-searchable" />
+
+### With icon
+
+<Demo component="select/select-with-icon" />
+
+### With avatar
+
+<Demo component="select/select-with-avatar" />
+
+### Multiple select
+
+Enable selecting more than one option by setting `selectionMode` to `multiple`.
+
+<Demo component="select/select-multiple" />
+
+### Controlled
+
+You can control the select component by passing the `selectedKey` prop.
+
+<Demo component="select/select-controlled" />
+
+### Disabled
+
+When the select component is disabled, it cannot be interacted with.
+
+<Demo component="select/select-disabled" />
+
+### Form
+
+<Demo component="select/select-form" />
+
+## API Reference
+
+See the [React Aria Select](https://react-aria.adobe.com/Select#api) documentation.

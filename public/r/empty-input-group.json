@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "empty-input-group",
+  "title": "empty-input-group",
+  "dependencies": [],
+  "registryDependencies": ["http://localhost:3000/r/empty", "http://localhost:3000/r/search-field"],
+  "files": [
+    {
+      "path": "src/components/samples/empty/empty-input-group.tsx",
+      "content": "import { Empty } from '@/components/ui/empty'\nimport { SearchField } from '@/components/ui/search-field'\n\nexport default () => {\n  return (\n    <Empty>\n      <Empty.Header>\n        <Empty.Title>404 - Not Found</Empty.Title>\n        <Empty.Description>\n          The page you&apos;re looking for doesn&apos;t exist. Try searching for what you need below.\n        </Empty.Description>\n      </Empty.Header>\n      <Empty.Content>\n        <SearchField className='sm:w-3/4' placeholder='Try searching for pages...' />\n        <Empty.Description>\n          Need help? <a href='#'>Contact support</a>\n        </Empty.Description>\n      </Empty.Content>\n    </Empty>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

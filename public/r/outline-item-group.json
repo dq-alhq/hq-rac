@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "outline-item-group",
+  "title": "outline-item-group",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/outline-item-group.tsx",
+      "content": "import { IconInbox } from '@tabler/icons-react'\n\nimport { Item } from '@/components/ui/item'\n\nexport default () => {\n  return (\n    <Item.Group>\n      <Item variant='outline'>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Item 1</Item.Title>\n          <Item.Description>First item with icon.</Item.Description>\n        </Item.Content>\n      </Item>\n      <Item variant='outline'>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Item 2</Item.Title>\n          <Item.Description>Second item with icon.</Item.Description>\n        </Item.Content>\n      </Item>\n      <Item variant='outline'>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Item 3</Item.Title>\n          <Item.Description>Third item with icon.</Item.Description>\n        </Item.Content>\n      </Item>\n    </Item.Group>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

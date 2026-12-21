@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "list-box-controlled",
+  "title": "list-box-controlled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/list-box"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/list-box/list-box-controlled.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\n\nimport { ListBox, type Selection } from '@/components/ui/list-box'\n\nexport default function ListBoxControlledDemo() {\n  const [selected, setSelected] = useState<Selection>(new Set([1]))\n  return (\n    <div className='space-y-4'>\n      <ListBox\n        aria-label='Fruits'\n        items={fruits}\n        onSelectionChange={setSelected}\n        selectedKeys={selected}\n        selectionMode='single'\n      >\n        {(fruit) => (\n          <ListBox.Item id={fruit.id} textValue={fruit.name}>\n            {fruit.name}\n          </ListBox.Item>\n        )}\n      </ListBox>\n\n      {selected && (\n        <p className='[&>strong]:text-fg mt-4 block [&>strong]:font-medium'>\n          Selected: <strong>{selected}</strong>\n        </p>\n      )}\n    </div>\n  )\n}\n\nconst fruits = [\n  {\n    id: 1,\n    name: 'Apple',\n  },\n  {\n    id: 2,\n    name: 'Banana',\n  },\n  {\n    id: 3,\n    name: 'Orange',\n  },\n  {\n    id: 4,\n    name: 'Strawberry',\n  },\n  {\n    id: 5,\n    name: 'Grapes',\n  },\n  {\n    id: 6,\n    name: 'Mango',\n  },\n  {\n    id: 7,\n    name: 'Pineapple',\n  },\n]\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

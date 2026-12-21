@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-swatch-hsl",
+  "title": "color-swatch-hsl",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-swatch/color-swatch-hsl.tsx",
+      "content": "import { ColorSwatch } from '@/components/ui/colors'\n\nexport default function ColorSwatchHSLDemo() {\n  return (\n    <div className='flex gap-2'>\n      <ColorSwatch color={'hsl(0, 100%, 50%)'} />\n      <ColorSwatch color={'hsl(120, 100%, 50%)'} />\n      <ColorSwatch color={'hsl(240, 100%, 50%)'} />\n      <ColorSwatch color={'hsl(0, 0%, 0%)'} />\n      <ColorSwatch color={'hsl(0, 0%, 100%)'} />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

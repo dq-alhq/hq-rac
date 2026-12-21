@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { DL } from '@/components/ui/description-list'
 import { isValid } from '@/components/ui/field'
-import { TextField } from '@/components/ui/text-field'
+import { TextField } from '@/components/ui/field'
 import { Wizard } from '@/components/ui/wizard'
 
 export default () => {

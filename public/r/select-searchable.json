@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "select-searchable",
+  "title": "select-searchable",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/select"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/select/select-searchable.tsx",
+      "content": "'use client'\nimport { Select } from '@/components/ui/select'\n\nconst languages = [\n  { id: 'en', name: 'English' },\n  { id: 'es', name: 'Spanish' },\n  { id: 'fr', name: 'French' },\n  { id: 'de', name: 'German' },\n  { id: 'it', name: 'Italian' },\n  { id: 'pt', name: 'Portuguese' },\n  { id: 'ru', name: 'Russian' },\n  { id: 'ja', name: 'Japanese' },\n  { id: 'zh', name: 'Chinese' },\n  { id: 'ar', name: 'Arabic' },\n  { id: 'hi', name: 'Hindi' },\n  { id: 'ko', name: 'Korean' },\n  { id: 'sv', name: 'Swedish' },\n  { id: 'nl', name: 'Dutch' },\n  { id: 'tr', name: 'Turkish' },\n  { id: 'pl', name: 'Polish' },\n  { id: 'cs', name: 'Czech' },\n  { id: 'el', name: 'Greek' },\n  { id: 'he', name: 'Hebrew' },\n]\n\nexport default () => {\n  return (\n    <Select isSearchable items={languages} label='Language'>\n      {(item) => <Select.Item>{item.name}</Select.Item>}\n    </Select>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

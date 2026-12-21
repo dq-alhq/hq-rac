@@ -1,0 +1,14 @@
+'use client'
+
+import { useState } from 'react'
+
+import { Toggle } from '@/components/ui/toggle'
+
+export default () => {
+  const [isSelected, setSelected] = useState<boolean>(false)
+  return (
+    <Toggle isSelected={isSelected} onChange={setSelected}>
+      {({ isSelected }) => <>{isSelected ? 'Select' : 'Not selected'}</>}
+    </Toggle>
+  )
+}

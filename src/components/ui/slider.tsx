@@ -37,7 +37,7 @@ const fillStyles = cva('rounded-lg', {
 })
 
 const thumbStyles = cva(
-  'size-3 rounded-lg border border-ring bg-white transition-[color,box-shadow] group-data-[orientation=horizontal]:mt-3 group-data-[orientation=vertical]:ml-1.5 focus-visible:ring-2 focus-visible:ring-ring/50',
+  'size-3 rounded-lg border border-ring bg-white transition-[color,box-shadow] group-data-[orientation=horizontal]:mt-3 group-data-[orientation=vertical]:ml-2.5 focus-visible:ring-2 focus-visible:ring-ring/50',
   {
     variants: {
       isHovered: {
@@ -79,7 +79,7 @@ export function Slider<T extends number | number[]>({ label, thumbLabels, fillOf
       )}
     >
       {label && <Label>{label}</Label>}
-      {props.showOutput && (
+      {props.showOutput && props.orientation !== 'vertical' && (
         <SliderOutput
           className={
             'ms-auto text-sm text-muted-foreground data-[orientation=vertical]:hidden ' + (!label ? '-me-2' : '')
@@ -98,6 +98,9 @@ export function Slider<T extends number | number[]>({ label, thumbLabels, fillOf
           </>
         )}
       </SliderTrack>
+      {props.showOutput && props.orientation === 'vertical' && (
+        <SliderOutput className='mx-auto text-sm text-muted-foreground' />
+      )}
     </AriaSlider>
   )
 }

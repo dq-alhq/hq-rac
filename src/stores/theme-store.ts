@@ -80,6 +80,9 @@ export const useTheme = () => {
     }
     updateTheme(theme)
     syncTheme(preset[theme])
+    for (const [key, value] of Object.entries(preset[theme])) {
+      updateVar({ key, value, theme })
+    }
   }
 
   const setVar = (attr: ThemeVar) => {

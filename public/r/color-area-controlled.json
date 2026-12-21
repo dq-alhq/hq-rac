@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-area-controlled",
+  "title": "color-area-controlled",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors",
+    "http://localhost:3000/r/select"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-area/color-area-controlled.tsx",
+      "content": "'use client'\n\nimport type { Key } from 'react-aria-components/Collection'\nimport type { ColorChannel } from 'react-aria-components/ColorArea'\n\nimport { useState } from 'react'\nimport { type ColorSpace, parseColor } from 'react-aria-components/ColorArea'\n\nimport { ColorArea } from '@/components/ui/colors'\nimport { Select } from '@/components/ui/select'\n\nconst RGBchannels = ['red', 'green', 'blue'].map((channel) => ({ channel }))\nconst HSLchannels = ['hue', 'saturation', 'lightness'].map((channel) => ({ channel }))\nconst HSBchannels = ['hue', 'saturation', 'brightness'].map((channel) => ({ channel }))\n\nexport default function ColorAreaControlledDemo() {\n  const [color, setColor] = useState(parseColor('hsl(0, 100%, 50%)'))\n  const [colorSpace, setColorSpace] = useState<Key | null>('rgb')\n  const [xChannel, setXChannel] = useState<Key | null>(colorSpace === 'rgb' ? 'red' : 'hue')\n  const [yChannel, setYChannel] = useState<Key | null>(colorSpace === 'rgb' ? 'green' : 'saturation')\n\n  return (\n    <div className='flex w-full flex-col items-center gap-4'>\n      <Select\n        className='w-full'\n        onChange={(v) => {\n          setColorSpace(v)\n          setXChannel(v === 'rgb' ? 'red' : 'hue')\n          setYChannel(v === 'rgb' ? 'green' : 'saturation')\n        }}\n        value={colorSpace}\n        label='Color Space'\n      >\n        <Select.Item id='rgb'>RGB</Select.Item>\n        <Select.Item id='hsl'>HSL</Select.Item>\n        <Select.Item id='hsb'>HSB</Select.Item>\n      </Select>\n      <div className='grid w-full grid-cols-2 gap-2'>\n        <Select\n          label='X Channel'\n          className='w-full'\n          onChange={(v) => setXChannel(v)}\n          value={xChannel}\n          items={colorSpace === 'rgb' ? RGBchannels : colorSpace === 'hsl' ? HSLchannels : HSBchannels}\n        >\n          {(item) => <Select.Item id={item.channel}>{item.channel}</Select.Item>}\n        </Select>\n        <Select\n          label='Y Channel'\n          className='w-full'\n          onChange={(v) => setYChannel(v)}\n          value={yChannel}\n          items={colorSpace === 'rgb' ? RGBchannels : colorSpace === 'hsl' ? HSLchannels : HSBchannels}\n        >\n          {(item) => <Select.Item id={item.channel}>{item.channel}</Select.Item>}\n        </Select>\n      </div>\n      <ColorArea\n        className='max-w-56'\n        colorSpace={colorSpace as ColorSpace}\n        onChange={setColor}\n        value={color}\n        xChannel={xChannel as ColorChannel}\n        yChannel={yChannel as ColorChannel}\n      />\n      <pre className='text-xs'>{JSON.stringify({ color }, null, 2)}</pre>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -34,7 +34,7 @@ export const useFont = () => {
   const updateFontSans = useFontStore((s) => s.setFontSans)
 
   const setFontSans = (key: string) => {
-    applyStyle('font-sans', `'${key}', sans-serif`)
+    applyStyle('font-sans', key)
     updateFontSans(key)
   }
 
@@ -42,7 +42,7 @@ export const useFont = () => {
   const updateFontMono = useFontStore((s) => s.setFontMono)
 
   const setFontMono = (key: string) => {
-    applyStyle('font-mono', `'${key}', monospace`)
+    applyStyle('font-mono', key)
     updateFontMono(key)
   }
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "kbd-tooltip",
+  "title": "kbd-tooltip",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/kbd",
+    "http://localhost:3000/r/tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/kbd/kbd-tooltip.tsx",
+      "content": "import { Kbd } from '@/components/ui/kbd'\nimport { Tooltip } from '@/components/ui/tooltip'\n\nexport default () => {\n  return (\n    <div className='flex flex-wrap gap-4'>\n      <Tooltip>\n        <Tooltip.Trigger>Save</Tooltip.Trigger>\n        <Tooltip.Content>\n          Save Changes <Kbd>S</Kbd>\n        </Tooltip.Content>\n      </Tooltip>\n      <Tooltip>\n        <Tooltip.Trigger>Print</Tooltip.Trigger>\n        <Tooltip.Content>\n          Print Document{' '}\n          <Kbd.Group>\n            <Kbd>Ctrl</Kbd>\n            <Kbd>P</Kbd>\n          </Kbd.Group>\n        </Tooltip.Content>\n      </Tooltip>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "item-header",
+  "title": "item-header",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/item-header.tsx",
+      "content": "import { Item } from '@/components/ui/item'\n\nconst models = [\n  {\n    name: 'v0-1.5-sm',\n    description: 'Everyday tasks and UI generation.',\n    image: 'https://images.unsplash.com/photo-1650804068570-7fb2e3dbf888?q=80&w=640&auto=format&fit=crop',\n    credit: 'Valeria Reverdo on Unsplash',\n  },\n  {\n    name: 'v0-1.5-lg',\n    description: 'Advanced thinking or reasoning.',\n    image: 'https://images.unsplash.com/photo-1610280777472-54133d004c8c?q=80&w=640&auto=format&fit=crop',\n    credit: 'Michael Oeser on Unsplash',\n  },\n  {\n    name: 'v0-2.0-mini',\n    description: 'Open Source model for everyone.',\n    image: 'https://images.unsplash.com/photo-1602146057681-08560aee8cde?q=80&w=640&auto=format&fit=crop',\n    credit: 'Cherry Laithang on Unsplash',\n  },\n]\n\nexport default () => {\n  return (\n    <div className='flex w-full max-w-xl flex-col gap-6'>\n      <Item.Group className='grid grid-cols-3 gap-4'>\n        {models.map((model) => (\n          <Item key={model.name} variant='outline'>\n            <Item.Header>\n              <img\n                alt={model.name}\n                className='aspect-square w-full rounded-sm object-cover'\n                height={128}\n                src={model.image}\n                width={128}\n              />\n            </Item.Header>\n            <Item.Content>\n              <Item.Title>{model.name}</Item.Title>\n              <Item.Description>{model.description}</Item.Description>\n            </Item.Content>\n          </Item>\n        ))}\n      </Item.Group>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

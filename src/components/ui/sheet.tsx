@@ -43,15 +43,19 @@ const sheetStyles = cva(
 export interface SheetProps extends Omit<SheetOverlayProps, 'children'> {
   children?: DialogProps['children']
   overscrollPadding?: boolean
+  backdropClassName?: string
 }
 
-const SheetContent = ({ children, ...props }: SheetProps) => {
+const SheetContent = ({ children, className, backdropClassName, ...props }: SheetProps) => {
   const { snapPoints } = props
   return (
     <>
       <SheetOverlay {...props} className='group/sheet z-50'>
         <SheetBackdrop
-          className="data-[stack-index='0']:bg-black/10 supports-backdrop-filter:data-[stack-index='0']:backdrop-blur-xs motion-reduce:backdrop-blur-none"
+          className={cn(
+            "data-[stack-index='0']:bg-black/10 supports-backdrop-filter:data-[stack-index='0']:backdrop-blur-xs motion-reduce:backdrop-blur-none",
+            backdropClassName,
+          )}
           swipeAnimation='sheet-backdrop'
           swipeAnimationRange={snapPoints ? { start: snapPoints.length - 1 } : undefined}
         />
@@ -64,7 +68,7 @@ const SheetContent = ({ children, ...props }: SheetProps) => {
           <AriaSheetContent
             className={cn(
               'box-border flex h-full flex-col gap-4 overflow-hidden overscroll-auto p-4 pb-[calc(var(--spacing(6))+var(--sheet-scroll-padding-y))] outline-hidden group-data-expanded/sheet:overflow-auto',
-              props.className,
+              className,
             )}
           >
             {children}

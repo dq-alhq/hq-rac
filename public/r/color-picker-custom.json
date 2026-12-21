@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-picker-custom",
+  "title": "color-picker-custom",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-picker/color-picker-custom.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\n\nimport { ColorField, ColorPicker, ColorSlider } from '@/components/ui/colors'\n\nexport default () => {\n  const [color, setColor] = useState('#d231fa')\n  return (\n    <ColorPicker label='Pick a Color' defaultValue={color} onChange={setColor}>\n      <ColorSlider showOutput label='Hue' channel='hue' colorSpace='hsl' />\n      <ColorSlider showOutput label='Saturation' channel='saturation' colorSpace='hsl' />\n      <ColorSlider showOutput label='Lightness' channel='lightness' colorSpace='hsl' />\n      <ColorField aria-label='Color' />\n    </ColorPicker>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

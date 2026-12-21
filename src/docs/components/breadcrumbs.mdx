@@ -4,20 +4,23 @@ description: Breadcrumbs display a hierarchy of links to the current page or res
 references: ['https://react-aria.adobe.com/Breadcrumbs']
 published: true
 ---
+
 <Demo component='breadcrumbs/breadcrumbs-demo' />
 
 ## Installation
+
 <Install component='breadcrumbs' />
 
 ## Usage
+
 ```tsx showLineNumbers
-import { Breadcrumbs } from "@/components/ui/breadcrumbs"
+import { Breadcrumbs } from '@/components/ui/breadcrumbs'
 ```
 
 ```tsx showLineNumbers
 <Breadcrumbs>
-  <Breadcrumbs.Item href="/">Home</Breadcrumbs.Item>
-  <Breadcrumbs.Item href="/components">Components</Breadcrumbs.Item>
+  <Breadcrumbs.Item href='/'>Home</Breadcrumbs.Item>
+  <Breadcrumbs.Item href='/components'>Components</Breadcrumbs.Item>
   <Breadcrumbs.Item>Breadcrumb</Breadcrumbs.Item>
 </Breadcrumbs>
 ```
@@ -39,18 +42,20 @@ Breadcrumbs
 
 A basic breadcrumb.
 
-<Demo component="breadcrumbs/breadcrumbs-basic" />
+<Demo component='breadcrumbs/breadcrumbs-basic' />
 
 ### Menu
 
 You can compose `<Breadcrumb.Item />` with a `<Menu />` to create a dropdown menu in the breadcrumb.
 
-<Demo component="breadcrumbs/breadcrumbs-menu" />
+<Demo component='breadcrumbs/breadcrumbs-menu' />
 
 ### Collections Content
+
 `Breadcrumbs` follows the [Collection Components API](https://react-aria.adobe.com/collections), accepting both static and dynamic collections. This example shows a dynamic collection, passing a list of objects to the items prop, and a function to render the children. The onAction event is called when a user presses a breadcrumb.
 
-<Demo component="breadcrumbs/breadcrumbs-content" />
+<Demo component='breadcrumbs/breadcrumbs-content' />
 
 ## API Reference
+
 See the [Breadcrumbs](https://react-aria.adobe.com/Breadcrumbs) documentation for more information on the `Breadcrumbs` component.

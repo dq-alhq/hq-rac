@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tabs-icons",
+  "title": "tabs-icons",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/tabs"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tabs/tabs-icons.tsx",
+      "content": "'use client'\n\nimport { IconBell, IconKey, IconPalette } from '@tabler/icons-react'\n\nimport { Tabs } from '@/components/ui/tabs'\n\nexport default () => {\n  return (\n    <Tabs aria-label='Settings'>\n      <Tabs.List>\n        <Tabs.Trigger id='security'>\n          <IconKey /> Security\n        </Tabs.Trigger>\n        <Tabs.Trigger id='notification'>\n          <IconBell /> Notification\n        </Tabs.Trigger>\n        <Tabs.Trigger id='appearance'>\n          <IconPalette /> Appearance\n        </Tabs.Trigger>\n      </Tabs.List>\n      <Tabs.Contents>\n        <Tabs.Content id='security'>Security Settings</Tabs.Content>\n        <Tabs.Content id='notification'>Notification Settings</Tabs.Content>\n        <Tabs.Content id='appearance'>Appearance Settings</Tabs.Content>\n      </Tabs.Contents>\n    </Tabs>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "list-box-disabled",
+  "title": "list-box-disabled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/list-box"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/list-box/list-box-disabled.tsx",
+      "content": "'use client'\n\nimport { ListBox } from '@/components/ui/list-box'\n\nexport default () => {\n  return (\n    <ListBox aria-label='Fruits' disabledKeys={[2, 3, 4, 5]} items={fruits} selectionMode='multiple'>\n      {(fruit) => <ListBox.Item id={fruit.id}>{fruit.name}</ListBox.Item>}\n    </ListBox>\n  )\n}\n\nconst fruits = [\n  {\n    id: 1,\n    name: 'Apple',\n  },\n  {\n    id: 2,\n    name: 'Banana',\n  },\n  {\n    id: 3,\n    name: 'Orange',\n  },\n  {\n    id: 4,\n    name: 'Strawberry',\n  },\n  {\n    id: 5,\n    name: 'Grapes',\n  },\n  {\n    id: 6,\n    name: 'Mango',\n  },\n  {\n    id: 7,\n    name: 'Pineapple',\n  },\n]\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-picker-complex",
+  "title": "color-picker-complex",
+  "dependencies": [
+    "react-aria-components",
+    "@/lib/str"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors",
+    "http://localhost:3000/r/tabs"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-picker/color-picker-complex.tsx",
+      "content": "'use client'\n\nimport type { Key } from 'react-aria-components'\n\nimport { useState } from 'react'\nimport { type ColorChannel, parseColor, type ColorSpace } from 'react-aria-components/ColorArea'\n\nimport { ColorArea, ColorField, ColorPicker, ColorSlider } from '@/components/ui/colors'\nimport { Tabs } from '@/components/ui/tabs'\nimport { titleCase } from '@/lib/str'\n\nexport default () => {\n  const [color, setColor] = useState(parseColor('#123456'))\n  const [space, setSpace] = useState<ColorSpace>('hsl')\n  const [channels, setChannels] = useState<ColorChannel[]>(['hue', 'saturation', 'lightness', 'alpha'])\n\n  const onSpaceChange = (e: Key) => {\n    const colorSpace = e as ColorSpace\n    setSpace(colorSpace)\n    setChannels(\n      colorSpace === 'rgb'\n        ? ['red', 'green', 'blue', 'alpha']\n        : colorSpace === 'hsl'\n          ? ['hue', 'saturation', 'lightness', 'alpha']\n          : ['hue', 'saturation', 'brightness', 'alpha'],\n    )\n  }\n\n  return (\n    <ColorPicker label='Pick a Color' defaultValue='rgb(120,140,200)' onChange={setColor} value={color}>\n      <Tabs selectedKey={space} onSelectionChange={onSpaceChange}>\n        <Tabs.List className='w-full'>\n          <Tabs.Trigger id='rgb'>RGB</Tabs.Trigger>\n          <Tabs.Trigger id='hsl'>HSL</Tabs.Trigger>\n          <Tabs.Trigger id='hsb'>HSB</Tabs.Trigger>\n        </Tabs.List>\n      </Tabs>\n      <ColorArea colorSpace={space} xChannel={channels[2]} yChannel={channels[1]} className='w-full' />\n      <ColorSlider showOutput label={titleCase(channels[0])} channel={channels[0]} colorSpace={space} />\n      <ColorSlider showOutput label={titleCase(channels[3])} channel={channels[3]} colorSpace={space} />\n      <ColorField aria-label='Color' />\n    </ColorPicker>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

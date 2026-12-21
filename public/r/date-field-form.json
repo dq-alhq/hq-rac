@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "date-field-form",
+  "title": "date-field-form",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/date-field",
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/date-field/date-field-form.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { DatePicker } from '@/components/ui/date-field'\nimport { Form } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <Form\n      onSubmit={(e) => {\n        e.preventDefault()\n        const formData = new FormData(e.currentTarget)\n        alert(`Date: ${formData.get('date')}`)\n      }}\n    >\n      <DatePicker isRequired label='Date' name='date' />\n      <Button type='submit'>Submit</Button>\n    </Form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

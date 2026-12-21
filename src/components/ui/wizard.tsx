@@ -24,7 +24,7 @@ function Wizard(props: WizardProps) {
     <AriaWizard
       {...props}
       className={composeRenderProps(props.className, (className) =>
-        cn('flex max-w-full flex-col gap-4 text-sm', className),
+        cn('flex w-full flex-col gap-4 text-sm', className),
       )}
     />
   )

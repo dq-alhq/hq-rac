@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "field-number",
+  "title": "field-number",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/field/field-number.tsx",
+      "content": "import { IconCurrencyDollar } from '@tabler/icons-react'\n\nimport { NumberField } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <div className='flex w-full flex-col gap-2'>\n      <NumberField label='Quantity' placeholder='20' />\n      <NumberField\n        prefix={<IconCurrencyDollar />}\n        label='Price'\n        placeholder='100.00'\n        description='Please enter the price'\n      />\n\n      <p>State</p>\n      <NumberField isReadOnly label='Readonly' defaultValue={10} />\n      <NumberField isInvalid label='Invalid' defaultValue={10} errorMessage='This field is invalid' />\n      <NumberField isDisabled label='Disabled' defaultValue={10} />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

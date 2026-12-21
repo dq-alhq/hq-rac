@@ -12,14 +12,43 @@
 - [Badge](http://localhost:3000/docs/components/badge.md): A Chip is a small block of essential information that represent an input, attribute, or action.
 - [Breadcrumbs](http://localhost:3000/docs/components/breadcrumbs.md): Breadcrumbs display a hierarchy of links to the current page or resource in an application.
 - [Button](http://localhost:3000/docs/components/button.md): A button allows a user to perform an action, with mouse, touch, and keyboard interactions.
+- [Calendar](http://localhost:3000/docs/components/calendar.md): A calendar displays one or more date grids and allows users to select a single date.
 - [Card](http://localhost:3000/docs/components/card.md): Cards are a flexible and extensible content container. They are commonly used within a page layout or as part of a related group of content.
+- [Chart](http://localhost:3000/docs/components/chart.md): Beautiful charts. Built using Recharts. Copy and paste into your apps.
 - [Checkbox](http://localhost:3000/docs/components/checkbox.md): A checkbox allows a user to select multiple items from a list of individual items, or to mark one individual item as selected.
 - [Collapsible (Disclosure)](http://localhost:3000/docs/components/collapsible.md): An interactive component which expands/collapses a panel.
+- [Colors](http://localhost:3000/docs/components/colors.md): Color components provide a way to select and adjust colors.
 - [Combobox](http://localhost:3000/docs/components/combobox.md): A combo box combines a text input with a listbox, allowing users to filter a list of options to items matching a query.
 - [Command](http://localhost:3000/docs/components/command.md): A command is like a button with a twist, it opens a menu of options. It's a cooler version of a combobox, ideal for command palettes, menus, and more.
+- [Date Field](http://localhost:3000/docs/components/date-field.md): A date field allows users to enter and edit date and time values using a keyboard. Each part of a date value is displayed in an individually editable segment.
+- [Description List](http://localhost:3000/docs/components/description-list.md): A description list is a list of terms and their corresponding descriptions, often used to display structured information.
 - [Dialog](http://localhost:3000/docs/components/dialog.md): Pop up a dialog box, demanding attention like a traffic stop sign, ideal for critical interactions.
+- [Drop Zone](http://localhost:3000/docs/components/drop-zone.md): A drop zone is an area into which one or multiple objects can be dragged and dropped.
+- [Empty](http://localhost:3000/docs/components/empty.md): The Empty component is used to display a message when there is no content to display.
+- [Field](http://localhost:3000/docs/components/field.md): Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+- [Grid List](http://localhost:3000/docs/components/grid-list.md): A grid list displays a list of interactive items, with support for keyboard navigation, single or multiple selection, and row actions.
+- [Item](http://localhost:3000/docs/components/item.md): A versatile component for displaying content with media, title, description, and actions.
+- [Kbd](http://localhost:3000/docs/components/kbd.md): Kbd is a component to display which key or combination of keys performs a given action.
+- [List Box](http://localhost:3000/docs/components/list-box.md): A listbox displays a list of options and allows a user to select one or more of them.
+- [Menu](http://localhost:3000/docs/components/menu.md): Menus display a list of actions or options that a user can choose.
+- [Meter](http://localhost:3000/docs/components/meter.md): A meter represents a quantity within a known range, or a fractional value.
+- [Popover](http://localhost:3000/docs/components/popover.md): A popover is an overlay element positioned relative to a trigger.
+- [Progress](http://localhost:3000/docs/components/progress.md): Progress show either determinate or indeterminate progress of an operation over time.
+- [Radio](http://localhost:3000/docs/components/radio.md): A radio group allows a user to select a single item from a list of mutually exclusive options.
+- [Select](http://localhost:3000/docs/components/select.md): A select displays a collapsible list of options and allows a user to select one of them.
 - [Sheet](http://localhost:3000/docs/components/sheet.md): Sheet is like modal, but it's used to display content that complements the main content of the screen.
-- [Calendar](http://localhost:3000/docs/components/calendar.md): A calendar displays one or more date grids and allows users to select a single date.
+- [Skeleton](http://localhost:3000/docs/components/skeleton.md): Skeleton is a placeholder to show a loading state and the expected shape of a component.
+- [Slider](http://localhost:3000/docs/components/slider.md): A slider allows a user to select one or more values within a range.
+- [Switch](http://localhost:3000/docs/components/switch.md): A switch allows a user to turn a setting on or off.
+- [Table](http://localhost:3000/docs/components/table.md): A table displays data in rows and columns and enables a user to navigate its contents via directional navigation keys, and optionally supports row selection and sorting.
+- [Tabs](http://localhost:3000/docs/components/tabs.md): Tabs organize content into multiple sections and allow users to navigate between them.
+- [Tag Group](http://localhost:3000/docs/components/tag-group.md): A tag group is a focusable list of labels, categories, keywords, filters, or other items, with support for keyboard navigation, selection, and removal.
+- [Toast](http://localhost:3000/docs/components/toast.md): A non-intrusive, auto-dismissable notification component used to display brief status updates, alerts, or confirmation messages.
+- [Toggle](http://localhost:3000/docs/components/toggle.md): A toggle button allows a user to toggle a selection on or off, for example switching between two states or modes.
+- [Toolbar](http://localhost:3000/docs/components/toolbar.md): A toolbar is a container for a set of interactive controls, such as buttons, dropdown menus, or checkboxes, with arrow key navigation.
+- [Tooltip](http://localhost:3000/docs/components/tooltip.md): Hover to reveal details, like a secret whispering info, perfect for extra hints or help where needed.
+- [Tree](http://localhost:3000/docs/components/tree.md): A tree provides users with a way to navigate nested hierarchical information, with support for keyboard navigation and selection.
+- [Wizard](http://localhost:3000/docs/components/wizard.md): A Wizard guides users through a multi-step process one step at a time, and allows them to navigate between the steps they have reached.
 
 ## Utils
 - [scroll-fade](http://localhost:3000/docs/utils/scroll-fade.md): Utilities for adding a fade effect to the edges of a scroll container.

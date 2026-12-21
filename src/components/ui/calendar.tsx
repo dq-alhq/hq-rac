@@ -23,7 +23,6 @@ import {
 import { RangeCalendar as AriaRangeCalendar, type RangeCalendarProps } from 'react-aria-components/RangeCalendar'
 
 import { Select } from './select'
-import { Toolbar } from './toolbar'
 
 const cellStyles = cva(
   'group/day relative mt-2 flex aspect-square w-(--cell-size) flex-col items-center justify-center rounded-(--cell-radius) text-center text-sm select-none hover:bg-muted data-selected:bg-accent data-selected:text-accent-foreground data-selected:hover:bg-accent/80 data-selected:not-data-selection-end:not-data-selection-start:data-[range=true]:rounded-none',
@@ -143,15 +142,29 @@ const CalendarInner = ({
     {Array.from({ length: numberOfMonths }, (_, i) => (
       <div className='flex w-full flex-col gap-4' key={i}>
         <div className='flex h-(--cell-size) w-full items-center justify-center gap-1 px-(--cell-size)'>
-          {captionLayout === 'dropdown' ? (
-            <Toolbar className='w-full *:w-full **:data-[slot=indicator]:hidden **:data-[slot=value]:whitespace-nowrap'>
+          {captionLayout === 'dropdown' && numberOfMonths === 1 ? (
+            <div className='flex w-full divide-x *:w-full **:data-[slot=indicator]:hidden **:data-[slot=value]:*:justify-center'>
               <CalendarMonthPicker data-slot='field'>
-                {(props) => <Select {...props}>{(item) => <Select.Item>{item.formatted}</Select.Item>}</Select>}
+                {(props) => (
+                  <Select
+                    className='*:data-[slot=control]:rounded-e-none *:data-[slot=control]:border-e-transparent'
+                    {...props}
+                  >
+                    {(item) => <Select.Item>{item.formatted}</Select.Item>}
+                  </Select>
+                )}
               </CalendarMonthPicker>
               <CalendarYearPicker data-slot='field'>
-                {(props) => <Select {...props}>{(item) => <Select.Item>{item.formatted}</Select.Item>}</Select>}
+                {(props) => (
+                  <Select
+                    className='*:data-[slot=control]:rounded-s-none *:data-[slot=control]:border-s-transparent'
+                    {...props}
+                  >
+                    {(item) => <Select.Item>{item.formatted}</Select.Item>}
+                  </Select>
+                )}
               </CalendarYearPicker>
-            </Toolbar>
+            </div>
           ) : (
             <CalendarHeading className='text-sm font-medium select-none' format={headerFormat} offset={{ months: i }} />
           )}

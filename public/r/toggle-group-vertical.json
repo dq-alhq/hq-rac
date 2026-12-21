@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toggle-group-vertical",
+  "title": "toggle-group-vertical",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toggle/toggle-group-vertical.tsx",
+      "content": "import { IconBold, IconItalic, IconUnderline } from '@tabler/icons-react'\n\nimport { ToggleGroup } from '@/components/ui/toggle'\n\nexport default () => {\n  return (\n    <ToggleGroup defaultSelectedKeys={['bold', 'italic']} orientation='vertical' selectionMode='multiple'>\n      <ToggleGroup.Item aria-label='Toggle bold' id='bold'>\n        <IconBold />\n      </ToggleGroup.Item>\n      <ToggleGroup.Item aria-label='Toggle italic' id='italic'>\n        <IconItalic />\n      </ToggleGroup.Item>\n      <ToggleGroup.Item aria-label='Toggle underline' id='underline'>\n        <IconUnderline />\n      </ToggleGroup.Item>\n    </ToggleGroup>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

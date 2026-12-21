@@ -1,24 +1,24 @@
 'use client'
 
-import { IconX } from '@tabler/icons-react';
-import { cva } from 'class-variance-authority';
-import { cn } from 'cn';
-import { composeRenderProps } from 'react-aria-components/composeRenderProps';
+import { IconX } from '@tabler/icons-react'
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
+import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 import {
-    Tag as AriaTag,
-    TagGroup as AriaTagGroup,
-    type TagGroupProps as AriaTagGroupProps,
-    Button,
-    TagList,
-    type TagListProps,
-    Text,
-    type TagProps,
-} from 'react-aria-components/TagGroup';
+  Tag as AriaTag,
+  TagGroup as AriaTagGroup,
+  type TagGroupProps as AriaTagGroupProps,
+  Button,
+  TagList,
+  type TagListProps,
+  Text,
+  type TagProps,
+} from 'react-aria-components/TagGroup'
 
-import { Description, Label } from './field';
+import { Description, Label } from './field'
 
 const tagStyles = cva(
-  'flex cursor-default flex-wrap items-center gap-1 gap-x-1.5 rounded-sm px-2 py-0.5 text-xs transition [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring/50 *:[svg]:size-3 *:[svg]:shrink-0',
+  'flex cursor-default flex-wrap items-center gap-1 gap-x-1.5 rounded-sm border px-2 py-0.5 text-xs transition [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring/50 *:[svg]:size-3 *:[svg]:shrink-0',
   {
     variants: {
       isHovered: {
@@ -28,8 +28,8 @@ const tagStyles = cva(
         true: 'pr-0.5',
       },
       isSelected: {
-        false: 'bg-secondary text-secondary-foreground',
-        true: 'bg-accent text-accent-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+        false: 'border-border bg-background text-secondary-foreground',
+        true: 'border-accent bg-accent text-accent-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
       },
       isDisabled: {
         true: 'opacity-50 forced-colors:text-[GrayText]',
@@ -45,20 +45,12 @@ export interface TagGroupProps<T>
   errorMessage?: string
 }
 
-export function TagGroup<T>({
-  label,
-  description,
-  errorMessage,
-  items,
-  children,
-  renderEmptyState,
-  ...props
-}: TagGroupProps<T>) {
+function TagGroup<T>({ label, description, errorMessage, items, renderEmptyState, ...props }: TagGroupProps<T>) {
   return (
     <AriaTagGroup {...props} className={cn('flex flex-col gap-1', props.className)}>
       {label && <Label>{label}</Label>}
       <TagList items={items} renderEmptyState={renderEmptyState} className='flex flex-wrap gap-1'>
-        {children}
+        {props.children}
       </TagList>
       {description && <Description>{description}</Description>}
       {errorMessage && (
@@ -70,7 +62,7 @@ export function TagGroup<T>({
   )
 }
 
-export function Tag({ children, ...props }: TagProps) {
+function Tag({ children, ...props }: TagProps) {
   const textValue = typeof children === 'string' ? children : undefined
   return (
     <AriaTag
@@ -97,3 +89,8 @@ export function Tag({ children, ...props }: TagProps) {
     </AriaTag>
   )
 }
+
+TagGroup.Item = Tag
+Tag.Group = TagGroup
+
+export { TagGroup, Tag }

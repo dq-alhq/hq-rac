@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toggle-controlled",
+  "title": "toggle-controlled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toggle/toggle-controlled.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\n\nimport { Toggle } from '@/components/ui/toggle'\n\nexport default () => {\n  const [isSelected, setSelected] = useState<boolean>(false)\n  return (\n    <Toggle isSelected={isSelected} onChange={setSelected}>\n      {({ isSelected }) => <>{isSelected ? 'Select' : 'Not selected'}</>}\n    </Toggle>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

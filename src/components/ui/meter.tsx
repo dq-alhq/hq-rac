@@ -46,7 +46,7 @@ export function Meter({ label, showOutput, ...props }: MeterProps) {
 }
 
 function getColor(percentage: number) {
-  if (percentage < 70) {
+  if (percentage < 50) {
     return 'bg-[oklch(from_var(--primary)_l_0.5_145)]'
   }
 

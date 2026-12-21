@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toggle-group-controlled",
+  "title": "toggle-group-controlled",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toggle/toggle-group-controlled.tsx",
+      "content": "import { IconBold, IconItalic, IconUnderline } from '@tabler/icons-react'\nimport { useState } from 'react'\n\nimport { type Key, Toggle, ToggleGroup } from '@/components/ui/toggle'\n\nexport default () => {\n  const [selectedKey, setSelectedKey] = useState(new Set<Key>(['left']))\n\n  return (\n    <div className='space-y-4'>\n      <ToggleGroup\n        selectedKeys={selectedKey}\n        onSelectionChange={setSelectedKey}\n        selectionMode='multiple'\n        aria-label='Text style'\n      >\n        <Toggle id='bold'>\n          <IconBold />\n        </Toggle>\n        <Toggle id='italic'>\n          <IconItalic />\n        </Toggle>\n        <Toggle id='underline'>\n          <IconUnderline />\n        </Toggle>\n      </ToggleGroup>\n      <p>Selected: {Array.from(selectedKey).join(', ')}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

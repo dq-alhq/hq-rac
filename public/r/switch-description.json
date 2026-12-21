@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "switch-description",
+  "title": "switch-description",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/switch"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/switch/switch-description.tsx",
+      "content": "import { Switch } from '@/components/ui/switch'\n\nexport default () => {\n  return <Switch description='Toggle dark mode for this site.'>Dark Mode</Switch>\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

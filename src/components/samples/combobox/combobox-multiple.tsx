@@ -37,8 +37,20 @@ const distros = [
 
 export default () => {
   return (
-    <Form>
-      <Combobox items={distros} label='Favorite Distros' placeholder='Select distros' selectionMode='multiple'>
+    <Form
+      onSubmit={(e) => {
+        e.preventDefault()
+        const formData = new FormData(e.currentTarget)
+        alert('Distros: ' + formData.getAll('distros'))
+      }}
+    >
+      <Combobox
+        name='distros'
+        items={distros}
+        label='Favorite Distros'
+        placeholder='Select distros'
+        selectionMode='multiple'
+      >
         {(distro) => (
           <Combobox.Item key={distro.id} textValue={distro.name}>
             {distro.name}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-slider",
+  "title": "color-slider",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors",
+    "http://localhost:3000/r/tabs"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-slider.tsx",
+      "content": "'use client'\n\nimport type { Key } from 'react-aria-components'\n\nimport { useState } from 'react'\nimport { type Color, type ColorChannel, type ColorSpace, parseColor } from 'react-aria-components/ColorField'\n\nimport { ColorSlider } from '@/components/ui/colors'\nimport { Tabs } from '@/components/ui/tabs'\n\nexport default () => {\n  const [color, setColor] = useState<Color>(parseColor('hsl(0, 100%, 50%)'))\n  const [space, setSpace] = useState<ColorSpace>('hsl')\n  const [channels, setChannels] = useState<ColorChannel[]>(['hue', 'saturation', 'lightness', 'alpha'])\n\n  const onSpaceChange = (e: Key) => {\n    const colorSpace = e as ColorSpace\n    setSpace(colorSpace)\n    setChannels(\n      colorSpace === 'rgb'\n        ? ['red', 'green', 'blue', 'alpha']\n        : colorSpace === 'hsl'\n          ? ['hue', 'saturation', 'lightness', 'alpha']\n          : ['hue', 'saturation', 'brightness', 'alpha'],\n    )\n  }\n  return (\n    <div className='flex w-full flex-col gap-4'>\n      <Tabs selectedKey={space} onSelectionChange={onSpaceChange}>\n        <Tabs.List variant='line' className='w-full'>\n          <Tabs.Trigger id='rgb'>RGB</Tabs.Trigger>\n          <Tabs.Trigger id='hsl'>HSL</Tabs.Trigger>\n          <Tabs.Trigger id='hsb'>HSB</Tabs.Trigger>\n        </Tabs.List>\n      </Tabs>\n      <div className='flex flex-col gap-2'>\n        {channels.map((channel) => (\n          <ColorSlider\n            key={channel}\n            label={channel}\n            channel={channel}\n            colorSpace={space}\n            onChange={setColor}\n            value={color}\n          />\n        ))}\n      </div>\n      <pre className='rounded-lg border p-2 text-xs'>{JSON.stringify(color?.toFormat(space), null, 2)}</pre>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

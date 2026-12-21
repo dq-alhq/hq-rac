@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { FieldGroup, Form } from '@/components/ui/field'
-import { TextField } from '@/components/ui/text-field'
+import { TextField } from '@/components/ui/field'
 
 export default () => {
   return (

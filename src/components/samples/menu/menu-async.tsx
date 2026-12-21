@@ -24,6 +24,7 @@ export default () => {
     <Menu>
       <Button>Select Character</Button>
       <Menu.Content
+        isPending={list.loadingState === 'loadingMore' || list.loadingState === 'loading'}
         isSearchable
         aria-label='Characters'
         renderEmptyState={() => (list.loadingState === 'loading' ? 'Loading…' : 'No characters found')}

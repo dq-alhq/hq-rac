@@ -2,6 +2,7 @@
 
 import { IconLoader2 } from '@tabler/icons-react'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { cn } from 'cn'
 import { Button as AriaButton, type ButtonProps } from 'react-aria-components/Button'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 
@@ -53,10 +54,10 @@ const buttonStyles = cva(
 
 const Button = (props: ButtonProps & VariantProps<typeof buttonStyles> & { ref?: React.Ref<HTMLButtonElement> }) => (
   <AriaButton
-    data-slot='control'
     {...props}
+    data-slot='control'
     className={composeRenderProps(props.className, (className, renderProps) =>
-      buttonStyles({ ...renderProps, variant: props.variant, size: props.size, className }),
+      cn(buttonStyles({ ...renderProps, variant: props.variant, size: props.size }), className),
     )}
   >
     {composeRenderProps(props.children, (children, { isPending }) => (
@@ -70,10 +71,10 @@ const Button = (props: ButtonProps & VariantProps<typeof buttonStyles> & { ref?:
 
 const LinkButton = (props: LinkProps & VariantProps<typeof buttonStyles>) => (
   <Link
-    className={composeRenderProps(props.className, (className, renderProps) =>
-      buttonStyles({ ...renderProps, variant: props.variant, size: props.size, className }),
-    )}
     {...props}
+    className={composeRenderProps(props.className, (className, renderProps) =>
+      cn(buttonStyles({ ...renderProps, variant: props.variant, size: props.size }), className),
+    )}
   />
 )
 

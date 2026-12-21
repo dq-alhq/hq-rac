@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-slider-rgb-channel",
+  "title": "color-slider-rgb-channel",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-slider/color-slider-rgb-channel.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\nimport { type Color, parseColor } from 'react-aria-components/ColorSlider'\n\nimport { ColorSlider, ColorSwatch } from '@/components/ui/colors'\n\nexport default function ColorSliderChannelsDemo() {\n  const [color, setColor] = useState<Color>(parseColor('rgb(255, 0, 0)'))\n\n  return (\n    <div className='flex w-full flex-col gap-2'>\n      <ColorSwatch className='w-full rounded-lg border' color={color.toString('hex')} />\n      <ColorSlider label='Red' channel='red' colorSpace='rgb' onChange={setColor} value={color} />\n      <ColorSlider label='Green' channel='green' colorSpace='rgb' onChange={setColor} value={color} />\n      <ColorSlider label='Blue' channel='blue' colorSpace='rgb' onChange={setColor} value={color} />\n      <ColorSlider label='Alpha' channel='alpha' colorSpace='rgb' onChange={setColor} value={color} />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

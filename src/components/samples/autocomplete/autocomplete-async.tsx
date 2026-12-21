@@ -1,8 +1,8 @@
 import { useAsyncList } from 'react-aria-components/useAsyncList'
 
 import { Autocomplete } from '@/components/ui/autocomplete'
+import { SearchField } from '@/components/ui/field'
 import { ListBox, ListBoxItem } from '@/components/ui/list-box'
-import { SearchField } from '@/components/ui/search-field'
 
 export default () => {
   const list = useAsyncList<{ name: string }>({

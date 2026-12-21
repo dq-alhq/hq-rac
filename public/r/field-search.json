@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "field-search",
+  "title": "field-search",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/field/field-search.tsx",
+      "content": "import { useState } from 'react'\n\nimport { SearchField } from '@/components/ui/field'\n\nexport default () => {\n  const [isSearching, setIsSearching] = useState(false)\n  const onSearch = () => {\n    setIsSearching(true)\n    setTimeout(() => {\n      setIsSearching(false)\n    }, 3000)\n  }\n  return (\n    <div className='flex w-full flex-col gap-2'>\n      <SearchField label='Search' placeholder='Enter keywords' isPending={isSearching} onChange={onSearch} />\n\n      <p>State</p>\n      <SearchField isPending label='Pending' defaultValue='Pending Field' />\n      <SearchField isReadOnly label='Readonly' defaultValue='Readonly Field' />\n      <SearchField isInvalid label='Invalid' defaultValue='Invalid Field' errorMessage='This field is invalid' />\n      <SearchField isDisabled label='Disabled' defaultValue='Disabled Field' />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "progress-demo",
+  "title": "progress-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/progress"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/progress/progress-demo.tsx",
+      "content": "import { ProgressBar, ProgressCircle, ProgressList } from '@/components/ui/progress'\n\nexport default () => {\n  return (\n    <div className='flex w-full flex-col items-center gap-4'>\n      <ProgressBar isIndeterminate />\n      <ProgressCircle isIndeterminate />\n      <ProgressList aria-label='Checkout' selectedKey='payment'>\n        <ProgressList.Item id='cart'>Cart</ProgressList.Item>\n        <ProgressList.Item id='shipping'>Shipping</ProgressList.Item>\n        <ProgressList.Item id='payment'>Payment</ProgressList.Item>\n        <ProgressList.Item id='review'>Review</ProgressList.Item>\n      </ProgressList>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

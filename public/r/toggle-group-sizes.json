@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toggle-group-sizes",
+  "title": "toggle-group-sizes",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toggle/toggle-group-sizes.tsx",
+      "content": "import { ToggleGroup } from '@/components/ui/toggle'\n\nexport default () => {\n  return (\n    <div className='flex flex-col gap-4'>\n      <ToggleGroup defaultSelectedKeys={['left']} size='xs'>\n        <ToggleGroup.Item aria-label='Toggle left' id='left'>\n          Left\n        </ToggleGroup.Item>\n        <ToggleGroup.Item aria-label='Toggle right' id='right'>\n          Right\n        </ToggleGroup.Item>\n      </ToggleGroup>\n      <ToggleGroup defaultSelectedKeys={['left']} size='sm'>\n        <ToggleGroup.Item aria-label='Toggle left' id='left'>\n          Left\n        </ToggleGroup.Item>\n        <ToggleGroup.Item aria-label='Toggle right' id='right'>\n          Right\n        </ToggleGroup.Item>\n      </ToggleGroup>\n      <ToggleGroup defaultSelectedKeys={['top']} size='md'>\n        <ToggleGroup.Item aria-label='Toggle top' id='top'>\n          Top\n        </ToggleGroup.Item>\n        <ToggleGroup.Item aria-label='Toggle bottom' id='bottom'>\n          Bottom\n        </ToggleGroup.Item>\n      </ToggleGroup>\n      <ToggleGroup defaultSelectedKeys={['top']} size='lg'>\n        <ToggleGroup.Item aria-label='Toggle top' id='top'>\n          Top\n        </ToggleGroup.Item>\n        <ToggleGroup.Item aria-label='Toggle bottom' id='bottom'>\n          Bottom\n        </ToggleGroup.Item>\n      </ToggleGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

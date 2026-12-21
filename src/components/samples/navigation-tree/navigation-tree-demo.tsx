@@ -2,8 +2,8 @@ import { IconDots, IconFolder, IconHome, IconPhoto, IconShare, IconVideo } from 
 
 import { Autocomplete } from '@/components/ui/autocomplete'
 import { Button } from '@/components/ui/button'
+import { SearchField } from '@/components/ui/field'
 import { Nav } from '@/components/ui/navigation-tree'
-import { SearchField } from '@/components/ui/search-field'
 
 import { Link, Router } from './router'
 

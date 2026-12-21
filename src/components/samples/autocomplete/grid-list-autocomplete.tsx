@@ -2,8 +2,8 @@ import { Text } from 'react-aria-components'
 
 import { Autocomplete } from '@/components/ui/autocomplete'
 import { Description } from '@/components/ui/field'
+import { SearchField } from '@/components/ui/field'
 import { GridList } from '@/components/ui/grid-list'
-import { SearchField } from '@/components/ui/search-field'
 
 const images = [
   {

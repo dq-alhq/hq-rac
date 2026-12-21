@@ -37,7 +37,7 @@ export default () => {
         <img src={droppedImage} alt='Dropped' className='mx-auto max-h-40' />
       ) : (
         <div className='grid space-y-3'>
-          <div className='mx-auto grid size-12 place-content-center rounded-full border bg-secondary/70 group-drop-target:border-primary/70 group-drop-target:bg-primary/20'>
+          <div className='group-drop-target:border-primary/70 group-drop-target:bg-primary/20 mx-auto grid size-12 place-content-center rounded-full border bg-secondary/70'>
             <IconPhoto className='size-5' />
           </div>
           <div className='flex justify-center'>

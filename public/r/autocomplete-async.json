@@ -8,13 +8,13 @@
   ],
   "registryDependencies": [
     "http://localhost:3000/r/autocomplete",
-    "http://localhost:3000/r/list-box",
-    "http://localhost:3000/r/search-field"
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/list-box"
   ],
   "files": [
     {
       "path": "src/components/samples/autocomplete/autocomplete-async.tsx",
-      "content": "import { useAsyncList } from 'react-aria-components/useAsyncList'\n\nimport { Autocomplete } from '@/components/ui/autocomplete'\nimport { ListBox, ListBoxItem } from '@/components/ui/list-box'\nimport { SearchField } from '@/components/ui/search-field'\n\nexport default () => {\n  const list = useAsyncList<{ name: string }>({\n    async load({ signal, filterText }) {\n      const res = await fetch(`https://swapi.py4e.com/api/people/?search=${filterText}`, { signal })\n\n      const json = await res.json()\n      return {\n        items: json.results,\n      }\n    },\n  })\n\n  return (\n    <Autocomplete inputValue={list.filterText} onInputChange={list.setFilterText}>\n      <SearchField\n        className='*:data-[slot=field-group]:rounded-b-none'\n        isPending={list.isLoading}\n        label='Search Star Wars Characters'\n        placeholder='Search'\n      />\n      <ListBox\n        className='rounded-t-none border-t-0'\n        items={list.items}\n        selectionMode='multiple'\n        renderEmptyState={() => 'No results found.'}\n      >\n        {(item) => <ListBoxItem id={item.name}>{item.name}</ListBoxItem>}\n      </ListBox>\n    </Autocomplete>\n  )\n}\n",
+      "content": "import { useAsyncList } from 'react-aria-components/useAsyncList'\n\nimport { Autocomplete } from '@/components/ui/autocomplete'\nimport { SearchField } from '@/components/ui/field'\nimport { ListBox, ListBoxItem } from '@/components/ui/list-box'\n\nexport default () => {\n  const list = useAsyncList<{ name: string }>({\n    async load({ signal, filterText }) {\n      const res = await fetch(`https://swapi.py4e.com/api/people/?search=${filterText}`, { signal })\n\n      const json = await res.json()\n      return {\n        items: json.results,\n      }\n    },\n  })\n\n  return (\n    <Autocomplete inputValue={list.filterText} onInputChange={list.setFilterText}>\n      <SearchField\n        className='*:data-[slot=field-group]:rounded-b-none'\n        isPending={list.isLoading}\n        label='Search Star Wars Characters'\n        placeholder='Search'\n      />\n      <ListBox\n        className='rounded-t-none border-t-0'\n        items={list.items}\n        selectionMode='multiple'\n        renderEmptyState={() => 'No results found.'}\n      >\n        {(item) => <ListBoxItem id={item.name}>{item.name}</ListBoxItem>}\n      </ListBox>\n    </Autocomplete>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-picker",
+  "title": "color-picker",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-picker/color-picker.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\n\nimport { ColorPicker } from '@/components/ui/colors'\n\nexport default () => {\n  const [color, setColor] = useState<string>('#123456')\n  return <ColorPicker label='Pick a Color' defaultValue={color} onChange={(v) => setColor(v)} />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -3,12 +3,8 @@
   "extends": "none",
   "name": "range-calendar-controlled",
   "title": "range-calendar-controlled",
-  "dependencies": [
-    "react-aria/useDateFormatter"
-  ],
-  "registryDependencies": [
-    "http://localhost:3000/r/calendar"
-  ],
+  "dependencies": ["react-aria/useDateFormatter"],
+  "registryDependencies": ["http://localhost:3000/r/calendar"],
   "files": [
     {
       "path": "src/components/samples/calendar/range-calendar-controlled.tsx",

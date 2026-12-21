@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/samples/tag-group/tag-group-demo.tsx",
-      "content": "import { Tag, TagGroup } from '@/components/ui/tag-group'\n\nexport default () => {\n  return (\n    <TagGroup label='Categories' selectionMode='multiple'>\n      <Tag>News</Tag>\n      <Tag>Travel</Tag>\n      <Tag>Gaming</Tag>\n      <Tag>Shopping</Tag>\n    </TagGroup>\n  )\n}\n",
+      "content": "import { TagGroup } from '@/components/ui/tag-group'\n\nexport default () => {\n  return (\n    <TagGroup label='Categories' selectionMode='multiple'>\n      <TagGroup.Item>News</TagGroup.Item>\n      <TagGroup.Item>Travel</TagGroup.Item>\n      <TagGroup.Item>Gaming</TagGroup.Item>\n      <TagGroup.Item>Shopping</TagGroup.Item>\n      <TagGroup.Item>Study</TagGroup.Item>\n    </TagGroup>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

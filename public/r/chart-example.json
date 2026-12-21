@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "chart-example",
+  "title": "chart-example",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/chart"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/chart/chart-example.tsx",
+      "content": "\"use client\"\n\nimport { Bar, BarChart } from \"recharts\"\nimport { type ChartConfig, ChartContainer } from \"@/components/ui/chart\"\n\nconst chartData = [\n  { month: \"January\", desktop: 186, mobile: 80 },\n  { month: \"February\", desktop: 305, mobile: 200 },\n  { month: \"March\", desktop: 237, mobile: 120 },\n  { month: \"April\", desktop: 73, mobile: 190 },\n  { month: \"May\", desktop: 209, mobile: 130 },\n  { month: \"June\", desktop: 214, mobile: 140 }\n]\n\nconst chartConfig = {\n  desktop: {\n    label: \"Desktop\",\n    color: \"#2563eb\"\n  },\n  mobile: {\n    label: \"Mobile\",\n    color: \"#60a5fa\"\n  }\n} satisfies ChartConfig\n\nexport default function ChartExample() {\n  return (\n    <ChartContainer className=\"min-h-50 w-full\" config={chartConfig}>\n      <BarChart accessibilityLayer data={chartData}>\n        <Bar dataKey=\"desktop\" fill=\"var(--color-desktop)\" radius={4} />\n        <Bar dataKey=\"mobile\" fill=\"var(--color-mobile)\" radius={4} />\n      </BarChart>\n    </ChartContainer>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

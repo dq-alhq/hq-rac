@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "kbd-button",
+  "title": "kbd-button",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/kbd"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/kbd/kbd-button.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Kbd } from '@/components/ui/kbd'\n\nexport default () => {\n  return (\n    <Button variant='outline'>\n      Accept{' '}\n      <Kbd className='translate-x-0.5' data-icon='inline-end'>\n        ⏎\n      </Kbd>\n    </Button>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

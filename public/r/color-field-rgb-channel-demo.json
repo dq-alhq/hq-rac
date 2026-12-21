@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-field-rgb-channel-demo",
+  "title": "color-field-rgb-channel-demo",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/input"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-field/color-field-rgb-channel-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { type Color, parseColor } from \"react-aria-components/ColorField\"\nimport { ColorField, ColorSwatch } from \"@/components/ui/colors\"\nimport { Label } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\nexport default function ColorFieldChannelsDemo() {\n  const [color, setColor] = useState<Color | null>(parseColor(\"rgb(255, 0, 0)\"))\n\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <ColorSwatch className=\"w-full rounded-lg border\" color={color?.toString(\"hex\")} />\n      <ColorField channel=\"red\" colorSpace=\"rgb\" onChange={setColor} value={color}>\n        <Label>Red</Label>\n        <Input />\n      </ColorField>\n      <ColorField channel=\"green\" colorSpace=\"rgb\" onChange={setColor} value={color}>\n        <Label>Green</Label>\n        <Input />\n      </ColorField>\n      <ColorField channel=\"blue\" colorSpace=\"rgb\" onChange={setColor} value={color}>\n        <Label>Blue</Label>\n        <Input />\n      </ColorField>\n      <ColorField channel=\"alpha\" colorSpace=\"rgb\" onChange={setColor} value={color}>\n        <Label>Alpha</Label>\n        <Input />\n      </ColorField>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

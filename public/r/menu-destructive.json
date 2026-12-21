@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-destructive",
+  "title": "menu-destructive",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-destructive.tsx",
+      "content": "import { IconDots } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu>\n      <Button aria-label='Actions' variant='secondary'>\n        <IconDots />\n      </Button>\n      <Menu.Content>\n        <Menu.Item onAction={() => alert('open')}>Open</Menu.Item>\n        <Menu.Item onAction={() => alert('rename')}>Rename…</Menu.Item>\n        <Menu.Item variant='destructive' onAction={() => alert('delete')}>\n          Delete…\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

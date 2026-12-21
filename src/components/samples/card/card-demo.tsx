@@ -3,7 +3,7 @@ import { IconBrandGoogle, IconLogin } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { FieldGroup } from '@/components/ui/field'
-import { PasswordField, TextField } from '@/components/ui/text-field'
+import { PasswordField, TextField } from '@/components/ui/field'
 
 export default () => {
   return (

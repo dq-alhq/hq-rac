@@ -20,7 +20,7 @@ export interface PopoverContentProps extends AriaPopoverProps {
 }
 
 const popoverStyles = cva(
-  'group/popover rounded-lg border border-border bg-popover text-popover-foreground shadow-sm outline-0 duration-100 has-[[slot=popover-header]]:p-4 forced-colors:bg-[Canvas]',
+  'group/popover rounded-lg border border-border bg-popover text-popover-foreground shadow-sm outline-0 duration-100 forced-colors:bg-[Canvas]',
   {
     variants: {
       isEntering: {
@@ -59,7 +59,7 @@ function PopoverContent({ children, showArrow, className, ...props }: PopoverCon
           )}
           <div
             data-slot='popover-inner'
-            className='flex max-h-[inherit] flex-col overflow-y-auto has-[[slot=popover-header]]:gap-4'
+            className='flex max-h-[inherit] flex-col gap-[inherit] overflow-y-auto has-[[slot=popover-header]]:p-4'
           >
             {typeof children === 'function' ? children(values) : children}
           </div>
@@ -70,7 +70,11 @@ function PopoverContent({ children, showArrow, className, ...props }: PopoverCon
 }
 
 const PopoverHeader = (props: ComponentProps<'div'>) => (
-  <div className={cn('flex flex-col gap-0.5 text-sm', props.className)} slot='popover-header' {...props} />
+  <div
+    className={cn('flex flex-col gap-0.5 text-sm not-last:mb-4', props.className)}
+    slot='popover-header'
+    {...props}
+  />
 )
 
 const PopoverTitle = (props: ComponentProps<typeof Heading>) => (

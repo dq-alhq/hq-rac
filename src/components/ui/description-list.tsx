@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import { Fragment, type ComponentProps, type FragmentProps } from 'react'
 
-const dlStyles = cva('grid grid-cols-1 text-base/6 sm:grid-cols-[min(50%,--spacing(80))_auto] sm:text-sm/6', {
+const dlStyles = cva('grid w-full grid-cols-1 text-base/6 sm:grid-cols-[min(50%,--spacing(80))_auto] sm:text-sm/6', {
   variants: {
     variant: {
       xs: '**:text-xs **:[dd]:gap-1 **:[dd]:pt-0 **:[dd]:pb-0.5 sm:**:[dd]:py-0.5 **:[dt]:pt-0.5 sm:**:[dt]:py-0.5',

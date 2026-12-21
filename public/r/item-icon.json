@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "item-icon",
+  "title": "item-icon",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/item-icon.tsx",
+      "content": "import { IconShield } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Item } from '@/components/ui/item'\n\nexport default () => {\n  return (\n    <div className='flex w-full max-w-lg flex-col gap-6'>\n      <Item variant='outline'>\n        <Item.Media variant='icon'>\n          <IconShield />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Security Alert</Item.Title>\n          <Item.Description>New login detected from unknown device.</Item.Description>\n        </Item.Content>\n        <Item.Actions>\n          <Button size='sm' variant='outline'>\n            Review\n          </Button>\n        </Item.Actions>\n      </Item>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

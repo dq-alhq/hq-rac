@@ -3,7 +3,7 @@ import type { Key } from 'react-aria-components/Tabs'
 import { IconFolder, IconHome, IconSearch, IconSettings } from '@tabler/icons-react'
 import { useState } from 'react'
 
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@/components/ui/tabs'
+import { Tabs } from '@/components/ui/tabs'
 
 export default () => {
   const [tab, setTab] = useState<Key>('files')
@@ -11,31 +11,35 @@ export default () => {
   return (
     <div className='flex flex-col gap-4'>
       <Tabs selectedKey={tab} onSelectionChange={setTab}>
-        <TabList aria-label='Tabs' className='w-full'>
-          <Tab id='home'>
+        <Tabs.List aria-label='Tabs' className='w-full'>
+          <Tabs.Trigger id='home'>
             <IconHome />
             Home
-          </Tab>
-          <Tab id='files'>Files</Tab>
-          <Tab id='search' isDisabled>
+          </Tabs.Trigger>
+          <Tabs.Trigger id='files'>
+            <IconFolder />
+            Files
+          </Tabs.Trigger>
+          <Tabs.Trigger id='search'>
+            <IconSearch />
             Search
-          </Tab>
-          <Tab id='settings'>Settings</Tab>
-        </TabList>
-        <TabPanels>
-          <TabPanel className='flex items-center justify-center' id='home'>
+          </Tabs.Trigger>
+          <Tabs.Trigger id='settings'>Settings</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Contents>
+          <Tabs.Content className='flex items-center justify-center' id='home'>
             <IconHome size={48} />
-          </TabPanel>
-          <TabPanel className='flex items-center justify-center' id='files'>
+          </Tabs.Content>
+          <Tabs.Content className='flex items-center justify-center' id='files'>
             <IconFolder size={48} />
-          </TabPanel>
-          <TabPanel className='flex items-center justify-center' id='search'>
+          </Tabs.Content>
+          <Tabs.Content className='flex items-center justify-center' id='search'>
             <IconSearch size={48} />
-          </TabPanel>
-          <TabPanel className='flex items-center justify-center' id='settings'>
+          </Tabs.Content>
+          <Tabs.Content className='flex items-center justify-center' id='settings'>
             <IconSettings size={48} />
-          </TabPanel>
-        </TabPanels>
+          </Tabs.Content>
+        </Tabs.Contents>
       </Tabs>
       <p>Selected tab: {tab}</p>
     </div>

@@ -1,0 +1,36 @@
+---
+title: Grid List
+description: A grid list displays a list of interactive items, with support for keyboard navigation, single or multiple selection, and row actions.
+references: ['https://react-aria.adobe.com/GridList']
+published: true
+---
+
+<Demo component='grid-list/grid-list-demo' />
+
+## Installation
+
+<Install component='grid-list' />
+
+## Examples
+
+### Drag and drop
+
+The grid list supports drag and drop functionalities if you use the `dragAndDropHooks` prop along with the `useDragAndDrop` hook. You can drop data on the entire list, individual items, add new items between existing ones, or rearrange items.
+
+<Demo component='grid-list/grid-list-drag-drop' />
+
+### Dragging between items
+
+You can move items between positions within the grid list.
+
+<Demo component='grid-list/grid-list-drag-drop-between' />
+
+### Async Infinite scrolling
+
+The grid list can handle large datasets efficiently with infinite scrolling. This allows for loading more data as the user scrolls down, improving performance and user experience.
+
+<Demo component='grid-list/grid-list-async' />
+
+## API Reference
+
+See the [React Aria GridList](https://react-aria.adobe.com/GridList#api) for the full API reference.

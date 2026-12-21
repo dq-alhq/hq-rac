@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-field",
+  "title": "color-field",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors",
+    "http://localhost:3000/r/tabs"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-field.tsx",
+      "content": "'use client'\n\nimport type { Key } from 'react-aria-components'\n\nimport { useState } from 'react'\nimport { type Color, type ColorChannel, type ColorSpace, parseColor } from 'react-aria-components/ColorField'\n\nimport { ColorField } from '@/components/ui/colors'\nimport { Tabs } from '@/components/ui/tabs'\n\nexport default () => {\n  const [color, setColor] = useState<Color | null>(parseColor('hsl(0, 100%, 50%)'))\n  const [space, setSpace] = useState<ColorSpace | 'hex'>('hsl')\n  const [channels, setChannels] = useState<ColorChannel[]>(['hue', 'saturation', 'lightness'])\n\n  const onSpaceChange = (e: Key) => {\n    const colorSpace = e as ColorSpace\n    setSpace(colorSpace)\n    setChannels(\n      colorSpace === 'rgb'\n        ? ['red', 'green', 'blue']\n        : colorSpace === 'hsl'\n          ? ['hue', 'saturation', 'lightness']\n          : ['hue', 'saturation', 'brightness'],\n    )\n  }\n  return (\n    <div className='flex w-full flex-col gap-4'>\n      <Tabs selectedKey={space} onSelectionChange={onSpaceChange}>\n        <Tabs.List variant='line' className='w-full'>\n          <Tabs.Trigger id='hex'>HEX</Tabs.Trigger>\n          <Tabs.Trigger id='rgb'>RGB</Tabs.Trigger>\n          <Tabs.Trigger id='hsl'>HSL</Tabs.Trigger>\n          <Tabs.Trigger id='hsb'>HSB</Tabs.Trigger>\n        </Tabs.List>\n      </Tabs>\n      <div className='grid grid-cols-4 gap-1'>\n        {space === 'hex' ? (\n          <ColorField label='hex' className='col-span-3' onChange={setColor} value={color} />\n        ) : (\n          channels.map((channel) => (\n            <ColorField\n              key={channel}\n              label={channel}\n              onChange={setColor}\n              value={color}\n              colorSpace={space}\n              channel={channel}\n            />\n          ))\n        )}\n        <ColorField label='alpha' onChange={setColor} value={color} channel='alpha' />\n      </div>\n      <pre className='rounded-lg border p-2 text-xs'>\n        {JSON.stringify(space === 'hex' ? color?.toString('hexa') : color?.toFormat(space), null, 2)}\n      </pre>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-swatch-picker-hsl",
+  "title": "color-swatch-picker-hsl",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-swatch-picker/color-swatch-picker-hsl.tsx",
+      "content": "import { ColorSwatchPicker, ColorSwatchPickerItem } from '@/components/ui/colors'\n\nexport default function ColorSwatchPickerHSLDemo() {\n  return (\n    <ColorSwatchPicker>\n      <ColorSwatchPickerItem color={'hsl(0, 100%, 50%)'} />\n      <ColorSwatchPickerItem color={'hsl(120, 100%, 50%)'} />\n      <ColorSwatchPickerItem color={'hsl(240, 100%, 50%)'} />\n      <ColorSwatchPickerItem color={'hsl(0, 0%, 0%)'} />\n      <ColorSwatchPickerItem color={'hsl(0, 0%, 100%)'} />\n    </ColorSwatchPicker>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

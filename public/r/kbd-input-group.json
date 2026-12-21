@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "kbd-input-group",
+  "title": "kbd-input-group",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/kbd"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/kbd/kbd-input-group.tsx",
+      "content": "import { TextField } from '@/components/ui/field'\nimport { Kbd } from '@/components/ui/kbd'\n\nexport default () => {\n  return (\n    <div className='flex w-full max-w-xs flex-col gap-6'>\n      <TextField placeholder='Search...' suffix={<Kbd>⌘K</Kbd>} />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

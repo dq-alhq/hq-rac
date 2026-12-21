@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "field-text",
+  "title": "field-text",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/field/field-text.tsx",
+      "content": "import { IconMail, IconWorld } from '@tabler/icons-react'\n\nimport { TextField } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <div className='flex w-full flex-col gap-2'>\n      <TextField label='Name' placeholder='Your name' />\n      <TextField\n        prefix={<IconMail />}\n        suffix='@example.com'\n        label='Email'\n        placeholder='yoursafeemail'\n        description='Please enter your email'\n      />\n      <TextField\n        prefix={<IconWorld />}\n        label='Website'\n        placeholder='www.example.com'\n        description='Please enter your website'\n      />\n      <TextField label='Phone' placeholder='Your phone number' prefix='+62' />\n\n      <TextField isReadOnly label='Readonly' defaultValue='Readonly Field' />\n      <TextField isInvalid label='Invalid' defaultValue='Invalid Field' errorMessage='This field is invalid' />\n      <TextField isDisabled label='Disabled' defaultValue='Disabled Field' />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

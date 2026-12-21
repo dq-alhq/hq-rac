@@ -3,21 +3,22 @@ title: Avatar
 description: The Avatar component is used to represent a user, and displays the profile picture, initials or fallback icon.
 published: true
 ---
+
 <Demo component='avatar/avatar-demo' />
 
 ## Installation
-<Install component='avatar' />
 
+<Install component='avatar' />
 
 ## Usage
 
 ```tsx showLineNumbers
-import { Avatar } from "@/components/ui/avatar"
+import { Avatar } from '@/components/ui/avatar'
 ```
 
 ```tsx showLineNumbers
 <Avatar>
-  <Avatar.Image src="https://github.com/shadcn.png" />
+  <Avatar.Image src='https://github.com/shadcn.png' />
   <Avatar.Fallback>CN</Avatar.Fallback>
 </Avatar>
 ```
@@ -65,8 +66,8 @@ Use the `Avatar.Badge` component to add a badge to the avatar. The badge is posi
 Use the `className` prop to add custom styles to the badge such as custom colors, sizes, etc.
 
 ```tsx showLineNumbers
-<Avatar src="https://github.com/shadcn.png" alt="@shadcn" fallback="CN">
-  <Avatar.Badge className="bg-green-600 dark:bg-green-800" />
+<Avatar src='https://github.com/shadcn.png' alt='@shadcn' fallback='CN'>
+  <Avatar.Badge className='bg-green-600 dark:bg-green-800' />
 </Avatar>
 ```
 

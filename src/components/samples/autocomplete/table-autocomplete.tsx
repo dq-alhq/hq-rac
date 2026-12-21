@@ -1,6 +1,6 @@
-import { Autocomplete } from '@/components/ui/autocomplete';
-import { SearchField } from '@/components/ui/search-field';
-import { Table } from '@/components/ui/table';
+import { Autocomplete } from '@/components/ui/autocomplete'
+import { SearchField } from '@/components/ui/field'
+import { Table } from '@/components/ui/table'
 
 const stocks = [
   {

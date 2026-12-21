@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/samples/radio/radio-demo.tsx",
-      "content": "import { Radio, RadioGroup } from '@/components/ui/radio'\n\nexport default () => {\n  return (\n    <RadioGroup label='Favorite pet' name='pet'>\n      <Radio value='dog'>Dog</Radio>\n      <Radio value='cat'>Cat</Radio>\n      <Radio value='dragon'>Dragon</Radio>\n    </RadioGroup>\n  )\n}\n",
+      "content": "'use client'\n\nimport { Radio, RadioGroup } from '@/components/ui/radio'\n\nexport default () => {\n  return (\n    <RadioGroup\n      className='min-w-56'\n      description=\"Select how often you'd like to be billed\"\n      label='Billing Cycle'\n      name='billing'\n    >\n      <Radio value='monthly' description='Billed every month'>\n        Monthly\n      </Radio>\n      <Radio value='quarterly' description='Billed every 3 months'>\n        Quarterly\n      </Radio>\n      <Radio value='yearly' description='Billed once per year with a discount'>\n        Yearly\n      </Radio>\n    </RadioGroup>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

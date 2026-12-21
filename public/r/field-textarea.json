@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "field-textarea",
+  "title": "field-textarea",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/field/field-textarea.tsx",
+      "content": "import { TextareaField } from '@/components/ui/field'\n\nexport default () => {\n  return (\n    <div className='flex w-full flex-col gap-2'>\n      <TextareaField label='About' placeholder='Tell us about yourself' />\n\n      <p>State</p>\n      <TextareaField isReadOnly label='Readonly' defaultValue='Readonly Field' />\n      <TextareaField isInvalid label='Invalid' defaultValue='Invalid Field' errorMessage='This field is invalid' />\n      <TextareaField isDisabled label='Disabled' defaultValue='Disabled Field' />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/samples/avatar/avatar-badge.tsx",
-      "content": "import { Avatar } from \"@/components/ui/avatar\"\n\nexport default () => {\n  return (\n    <Avatar>\n      <Avatar.Image alt=\"@shadcn\" src=\"https://github.com/shadcn.png\" />\n      <Avatar.Fallback>CN</Avatar.Fallback>\n      <Avatar.Badge className=\"bg-green-600 dark:bg-green-800\" />\n    </Avatar>\n  )\n}\n",
+      "content": "import { Avatar } from '@/components/ui/avatar'\n\nexport default () => {\n  return (\n    <Avatar>\n      <Avatar.Image alt='@shadcn' src='https://github.com/shadcn.png' />\n      <Avatar.Fallback>CN</Avatar.Fallback>\n      <Avatar.Badge className='bg-green-600 dark:bg-green-800' />\n    </Avatar>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/samples/avatar/avatar-size.tsx",
-      "content": "import { Avatar } from \"@/components/ui/avatar\"\n\nexport default () => {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2 grayscale\">\n      <Avatar size=\"sm\">\n        <Avatar.Image alt=\"@shadcn\" src=\"https://github.com/shadcn.png\" />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt=\"@shadcn\" src=\"https://github.com/shadcn.png\" />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n      <Avatar size=\"lg\">\n        <Avatar.Image alt=\"@shadcn\" src=\"https://github.com/shadcn.png\" />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n    </div>\n  )\n}\n",
+      "content": "import { Avatar } from '@/components/ui/avatar'\n\nexport default () => {\n  return (\n    <div className='flex flex-wrap items-center gap-2 grayscale'>\n      <Avatar size='sm'>\n        <Avatar.Image alt='@shadcn' src='https://github.com/shadcn.png' />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt='@shadcn' src='https://github.com/shadcn.png' />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n      <Avatar size='lg'>\n        <Avatar.Image alt='@shadcn' src='https://github.com/shadcn.png' />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n    </div>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

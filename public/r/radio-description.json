@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "radio-description",
+  "title": "radio-description",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/radio"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/radio/radio-description.tsx",
+      "content": "import { Radio, RadioGroup } from '@/components/ui/radio'\n\nexport default () => {\n  return (\n    <RadioGroup description='Select your shipping option' label='Shipping options'>\n      <Radio value='standard' description='Delivers in 5-7 business days'>\n        Standard Shipping (Free)\n      </Radio>\n      <Radio value='expedited' description='Delivers in 2-3 business days'>\n        Expedited Shipping ($9.99)\n      </Radio>\n      <Radio value='dragon' description='Next-day delivery'>\n        Overnight Shipping ($19.99)\n      </Radio>\n    </RadioGroup>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

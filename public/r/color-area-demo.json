@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-area-demo",
+  "title": "color-area-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-area/color-area-demo.tsx",
+      "content": "import { ColorArea } from \"@/components/ui/colors\"\n\nexport default function ColorAreaDemo() {\n  return <ColorArea />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

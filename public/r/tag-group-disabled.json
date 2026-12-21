@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tag-group-disabled",
+  "title": "tag-group-disabled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/tag-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tag-group/tag-group-disabled.tsx",
+      "content": "'use client'\n\nimport { TagGroup } from '@/components/ui/tag-group'\n\nconst androidBrands = [\n  { id: '1', name: 'Samsung', available: false },\n  { id: '2', name: 'OnePlus', available: true },\n  { id: '3', name: 'Google', available: true },\n  { id: '4', name: 'Xiaomi', available: false },\n]\n\nexport default () => {\n  return (\n    <div className='space-y-6'>\n      <TagGroup\n        disabledKeys={androidBrands.filter((brand) => !brand.available).map((brand) => brand.id)}\n        selectionMode='multiple'\n        items={androidBrands}\n        label='Disabled Key'\n      >\n        {(item) => <TagGroup.Item>{item.name}</TagGroup.Item>}\n      </TagGroup>\n\n      <TagGroup selectionMode='multiple' label='Disabled by Tag' items={androidBrands}>\n        {(item) => <TagGroup.Item isDisabled={item.available}>{item.name}</TagGroup.Item>}\n      </TagGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

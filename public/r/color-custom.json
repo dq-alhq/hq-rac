@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-custom",
+  "title": "color-custom",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-custom.tsx",
+      "content": "import { useState } from 'react'\n\nimport { ColorPicker, formatColor } from '@/components/ui/colors'\n\nexport default () => {\n  const [color, setColor] = useState('#3b82f6')\n  return (\n    <div className='w-full space-y-4'>\n      <ColorPicker defaultValue={color} onChange={setColor} />\n      <dl className='mt-2 grid w-full grid-cols-[90px_auto] gap-2 rounded-lg border p-2 font-mono text-sm'>\n        <dt>HEX</dt>\n        <dd>{formatColor(color, 'hex')}</dd>\n        <dt>RGB</dt>\n        <dd>{formatColor(color, 'rgb')}</dd>\n        <dt>HSL</dt>\n        <dd>{formatColor(color, 'hsl')}</dd>\n        <dt>HSB</dt>\n        <dd>{formatColor(color, 'hsb')}</dd>\n        <dt>OKLCH</dt>\n        <dd>{formatColor(color, 'oklch')}</dd>\n      </dl>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

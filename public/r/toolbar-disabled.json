@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toolbar-disabled",
+  "title": "toolbar-disabled",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/select",
+    "http://localhost:3000/r/toggle",
+    "http://localhost:3000/r/toolbar"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toolbar/toolbar-disabled.tsx",
+      "content": "import {\n  IconAlignCenter,\n  IconAlignJustified,\n  IconAlignLeft,\n  IconAlignRight,\n  IconBold,\n  IconClipboard,\n  IconCopy,\n  IconCut,\n  IconItalic,\n  IconUnderline,\n} from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Select } from '@/components/ui/select'\nimport { Toggle, ToggleGroup } from '@/components/ui/toggle'\nimport { Toolbar } from '@/components/ui/toolbar'\n\nexport default () => {\n  return (\n    <Toolbar>\n      <Toolbar.Group isDisabled>\n        <Toggle aria-label='Bold'>\n          <IconBold />\n        </Toggle>\n        <Toggle aria-label='Italic'>\n          <IconItalic />\n        </Toggle>\n        <Toggle aria-label='Underline'>\n          <IconUnderline />\n        </Toggle>\n      </Toolbar.Group>\n      <Toolbar.Separator />\n      <ToggleGroup>\n        <Toggle aria-label='Align Left'>\n          <IconAlignLeft />\n        </Toggle>\n        <Toggle aria-label='Align Center'>\n          <IconAlignCenter />\n        </Toggle>\n        <Toggle aria-label='Align Right'>\n          <IconAlignRight />\n        </Toggle>\n        <Toggle aria-label='Align Justify'>\n          <IconAlignJustified />\n        </Toggle>\n      </ToggleGroup>\n      <Toolbar.Separator />\n      <Toolbar.Group aria-label='Text formatting'>\n        <Button aria-label='Copy' variant='outline'>\n          <IconCopy />\n        </Button>\n        <Button aria-label='Cut' variant='outline'>\n          <IconCut />\n        </Button>\n        <Button aria-label='Paste' variant='outline'>\n          <IconClipboard />\n        </Button>\n        <Select aria-label='Font' defaultValue='helvetica'>\n          <Select.Item id='helvetica'>Helvetica</Select.Item>\n          <Select.Item id='times'>Times</Select.Item>\n          <Select.Item id='comic-sans'>Comic Sans</Select.Item>\n        </Select>\n      </Toolbar.Group>\n    </Toolbar>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

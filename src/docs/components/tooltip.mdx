@@ -1,0 +1,46 @@
+---
+title: Tooltip
+description: Hover to reveal details, like a secret whispering info, perfect for extra hints or help where needed.
+references: ['https://react-aria.adobe.com/Tooltip']
+published: true
+---
+
+<Demo component='tooltip/tooltip-demo' />
+
+## Installation
+
+<Install component='tooltip' />
+
+## Usage
+
+```tsx showLineNumbers
+import { Tooltip } from '@/components/ui/tooltip'
+import { Button } from '@/components/ui/button'
+```
+
+```tsx showLineNumbers
+<Tooltip>
+  <Button>Hover</Button>
+  <Tooltip.Content>Add to library</Tooltip.Content>
+</Tooltip>
+```
+
+## Composition
+
+Use the following composition to build a `Tooltip`:
+
+```text
+Tooltip
+├── Button or Tooltip.Trigger
+└── Tooltip.Content
+```
+
+## Placement
+
+Use the `placement` prop to change the position of the tooltip.
+
+<Demo component='tooltip/tooltip-placement' />
+
+## API Reference
+
+See the [React Aria Tooltip](https://react-aria.adobe.com/Tooltip#api) documentation.

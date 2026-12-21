@@ -1,0 +1,92 @@
+---
+title: Toggle
+description: A toggle button allows a user to toggle a selection on or off, for example switching between two states or modes.
+references: ['https://react-aria.adobe.com/ToggleButtonGroup']
+published: true
+---
+
+<Demo component='toggle/toggle-demo' />
+
+## Installation
+
+<Install component='toggle' />
+
+## Usage
+
+### Toggle Group
+
+```tsx
+import { ToggleGroup } from '@/components/ui/toggle'
+```
+
+```tsx
+<ToggleGroup selectionMode='single'>
+  <ToggleGroup.Item value='a'>A</ToggleGroup.Item>
+  <ToggleGroup.Item value='b'>B</ToggleGroup.Item>
+  <ToggleGroup.Item value='c'>C</ToggleGroup.Item>
+</ToggleGroup>
+```
+
+### Toggle
+
+```tsx
+import { Toggle } from '@/components/ui/toggle'
+```
+
+```tsx
+<Toggle>Toggle</Toggle>
+```
+
+## Composition
+
+Use the following composition to build a `ToggleGroup`:
+
+```text
+ToggleGroup
+├── ToggleGroup.Item
+└── ToggleGroup.Item
+```
+
+## Examples
+
+## Toggle Group
+
+### Size
+
+Use the `size` prop to change the size of the toggle group.
+
+<Demo component='toggle/toggle-group-sizes' />
+
+### Vertical
+
+Use `orientation="vertical"` for vertical toggle groups.
+
+<Demo component='toggle/toggle-group-vertical' />
+
+### Controlled
+
+<Demo component='toggle/toggle-group-controlled' />
+
+### Disabled
+
+<Demo component='toggle/toggle-group-disabled' />
+
+## Toggle
+
+### Size
+
+Use the `size` prop to change the size of the toggle.
+
+<Demo component='toggle/toggle-sizes' />
+
+### Controlled
+
+<Demo component='toggle/toggle-controlled' />
+
+### Disabled
+
+<Demo component='toggle/toggle-disabled' />
+
+## API Reference
+
+See the [React Aria Toggle Group](https://react-aria.adobe.com/ToggleButtonGroup#api) and [React Aria Toggle](https://react-aria.adobe.com/ToggleButton#api) documentation.

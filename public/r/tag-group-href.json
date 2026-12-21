@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "tag-group-href",
+  "title": "tag-group-href",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/tag-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/tag-group/tag-group-href.tsx",
+      "content": "'use client'\n\nimport { TagGroup } from '@/components/ui/tag-group'\n\nexport default () => {\n  return (\n    <TagGroup label='Photo categories'>\n      <TagGroup.Item href='https://en.wikipedia.org/wiki/Landscape_photography' target='_blank'>\n        Landscape\n      </TagGroup.Item>\n      <TagGroup.Item href='https://en.wikipedia.org/wiki/Portrait_photography' target='_blank'>\n        Portrait\n      </TagGroup.Item>\n      <TagGroup.Item href='https://en.wikipedia.org/wiki/Macro_photography' target='_blank'>\n        Macro\n      </TagGroup.Item>\n      <TagGroup.Item href='https://en.wikipedia.org/wiki/Night_photography' target='_blank'>\n        Night\n      </TagGroup.Item>\n      <TagGroup.Item href='https://en.wikipedia.org/wiki/Dualphotography' target='_blank'>\n        Dual\n      </TagGroup.Item>\n      <TagGroup.Item href='https://en.wikipedia.org/wiki/Golden_hour_(photography)' target='_blank'>\n        Golden Hour\n      </TagGroup.Item>\n    </TagGroup>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

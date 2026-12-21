@@ -56,7 +56,7 @@ function DateInput(props: Omit<DateInputProps, 'children'>) {
   return (
     <AriaDateInput
       className={cn(
-        'h-9 min-w-37.5 cursor-text scrollbar-none overflow-x-auto px-3 text-sm leading-8.5 whitespace-nowrap disabled:cursor-default',
+        'h-8 min-w-37.5 cursor-text scrollbar-none overflow-x-auto px-3 text-sm leading-8 whitespace-nowrap disabled:cursor-default',
         props.className,
       )}
       {...props}
@@ -77,8 +77,9 @@ function DateField<T extends DateValue>({ label, description, errorMessage, ...p
   return (
     <AriaDateField
       {...props}
+      data-slot='field'
       className={cn(
-        'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+        'group flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring',
         props.className,
       )}
     >
@@ -106,8 +107,9 @@ function TimeField<T extends TimeValue>({ label, description, errorMessage, ...p
   return (
     <AriaTimeField
       {...props}
+      data-slot='field'
       className={cn(
-        'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+        'flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring',
         props.className,
       )}
     >
@@ -134,13 +136,14 @@ function DatePicker<T extends DateValue>({ label, description, errorMessage, ...
   return (
     <AriaDatePicker
       {...props}
+      data-slot='field'
       className={cn(
-        'group flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+        'group flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring',
         props.className,
       )}
     >
       {label && <Label>{label}</Label>}
-      <Group className='w-auto min-w-52 cursor-text disabled:cursor-default'>
+      <Group className='w-auto min-w-52 cursor-text'>
         {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
         <DateInput className='min-w-37.5 flex-1 px-3 text-sm' />
         <FieldButton>
@@ -150,7 +153,7 @@ function DatePicker<T extends DateValue>({ label, description, errorMessage, ...
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
       <PopoverContent className='p-2'>
-        <Calendar />
+        <Calendar captionLayout='dropdown' />
       </PopoverContent>
     </AriaDatePicker>
   )
@@ -167,24 +170,23 @@ function DateRangePicker<T extends DateValue>({ label, description, errorMessage
   return (
     <AriaDateRangePicker
       {...props}
+      data-slot='field'
       className={cn(
-        'group flex max-w-full flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring data-invalid:*:data-[slot=label]:text-destructive',
+        'group flex max-w-full flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring',
         props.className,
       )}
     >
       {label && <Label>{label}</Label>}
       <Group className='w-auto min-w-52 cursor-text disabled:cursor-default'>
         {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
-        <div className='flex w-fit flex-1 scrollbar-none items-center overflow-x-auto overflow-y-clip'>
-          <DateInput slot='start' className='ps-3 pe-2 text-sm' />
-          <span
-            aria-hidden='true'
-            className='text-muted-foreground group-disabled:opacity-50 group-has-aria-[valuenow]:text-foreground forced-colors:text-[ButtonText] forced-colors:group-disabled:text-[GrayText]'
-          >
-            -
-          </span>
-          <DateInput slot='end' className='flex-1 ps-2 pe-3 text-sm' />
-        </div>
+        <DateInput slot='start' className='ps-3 pe-2 text-sm' />
+        <span
+          aria-hidden='true'
+          className='text-muted-foreground group-disabled:opacity-50 group-has-aria-[valuenow]:text-foreground forced-colors:text-[ButtonText] forced-colors:group-disabled:text-[GrayText]'
+        >
+          -
+        </span>
+        <DateInput slot='end' className='flex-1 ps-2 pe-3 text-sm' />
         <FieldButton>
           <IconCalendar aria-hidden />
         </FieldButton>
@@ -192,7 +194,7 @@ function DateRangePicker<T extends DateValue>({ label, description, errorMessage
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
       <PopoverContent className='p-2'>
-        <RangeCalendar />
+        <RangeCalendar captionLayout='dropdown' />
       </PopoverContent>
     </AriaDateRangePicker>
   )

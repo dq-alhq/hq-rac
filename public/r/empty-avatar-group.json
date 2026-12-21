@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "empty-avatar-group",
+  "title": "empty-avatar-group",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/empty"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/empty/empty-avatar-group.tsx",
+      "content": "import { IconPlus } from '@tabler/icons-react'\n\nimport { Avatar } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Empty } from '@/components/ui/empty'\n\nexport default () => {\n  return (\n    <Empty>\n      <Empty.Header>\n        <Empty.Media>\n          <div className='flex -space-x-2 *:data-[slot=avatar]:size-12 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background *:data-[slot=avatar]:grayscale'>\n            <Avatar>\n              <Avatar.Image alt='@shadcn' src='https://github.com/shadcn.png' />\n              <Avatar.Fallback>CN</Avatar.Fallback>\n            </Avatar>\n            <Avatar>\n              <Avatar.Image alt='@maxleiter' src='https://github.com/maxleiter.png' />\n              <Avatar.Fallback>LR</Avatar.Fallback>\n            </Avatar>\n            <Avatar>\n              <Avatar.Image alt='@evilrabbit' src='https://github.com/evilrabbit.png' />\n              <Avatar.Fallback>ER</Avatar.Fallback>\n            </Avatar>\n          </div>\n        </Empty.Media>\n        <Empty.Title>No Team Members</Empty.Title>\n        <Empty.Description>Invite your team to collaborate on this project.</Empty.Description>\n      </Empty.Header>\n      <Empty.Content>\n        <Button size='sm'>\n          <IconPlus />\n          Invite Members\n        </Button>\n      </Empty.Content>\n    </Empty>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

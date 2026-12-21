@@ -5,6 +5,8 @@ import { Suspense, useId } from 'react'
 
 import docs from '@/components-search.json'
 
+import { Badge } from '../ui/badge'
+
 export default function Aside() {
   const id = useId()
   return (
@@ -28,6 +30,11 @@ export default function Aside() {
                   ) : (
                     <AsideLink key={item.slug} params={{ _splat: item.slug }} to={'/docs/$'}>
                       {item.title}
+                      {item.status && (
+                        <Badge className='ml-auto' variant='destructive'>
+                          {item.status}
+                        </Badge>
+                      )}
                     </AsideLink>
                   ),
                 )}

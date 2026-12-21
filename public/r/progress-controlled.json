@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "src/components/samples/progress/progress-controlled.tsx",
-      "content": "import { useState } from 'react'\n\nimport { ProgressBar, ProgressCircle } from '@/components/ui/progress'\nimport { Slider } from '@/components/ui/slider'\n\nexport default () => {\n  const [value, setValue] = useState<number>(90)\n  return (\n    <>\n      <Slider value={value} onChange={setValue} />\n      <div className='flex items-center gap-4'>\n        <ProgressBar value={value} />\n        <ProgressCircle value={value} />\n      </div>\n    </>\n  )\n}\n",
+      "content": "import { useState } from 'react'\n\nimport { ProgressBar, ProgressCircle } from '@/components/ui/progress'\nimport { Slider } from '@/components/ui/slider'\n\nexport default () => {\n  const [value, setValue] = useState<number>(90)\n  return (\n    <div className='flex w-full flex-col gap-4'>\n      <Slider value={value} onChange={setValue} />\n      <div className='flex items-center gap-4'>\n        <ProgressBar value={value} showOutput />\n        <ProgressCircle value={value} showOutput />\n      </div>\n    </div>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

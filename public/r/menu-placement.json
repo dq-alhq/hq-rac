@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-placement",
+  "title": "menu-placement",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-placement.tsx",
+      "content": "'use client'\n\nimport { Button } from '@/components/ui/button'\nimport { Menu } from '@/components/ui/menu'\n\nconst placements = [\n  '',\n  'top start',\n  'top',\n  'top end',\n  '',\n  'start top',\n  '',\n  '',\n  '',\n  'end top',\n  'start',\n  '',\n  '',\n  '',\n  'end',\n  'start bottom',\n  '',\n  '',\n  '',\n  'end bottom',\n  '',\n  'bottom start',\n  'bottom',\n  'bottom end',\n] as const\n\nexport default () => {\n  return (\n    <div className='grid size-fit grid-cols-5 gap-0.5'>\n      {placements.map((placement, index) =>\n        placement ? (\n          <Menu key={index} aria-label={`${placement} Menu`} placement={placement}>\n            <Button size='icon-sm' />\n            <Menu.Content>\n              <Menu.Header>{placement}</Menu.Header>\n              <Menu.Item>Rename…</Menu.Item>\n              <Menu.Item>Duplicate</Menu.Item>\n              <Menu.Item>Delete…</Menu.Item>\n            </Menu.Content>\n          </Menu>\n        ) : (\n          <div key={index} />\n        ),\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

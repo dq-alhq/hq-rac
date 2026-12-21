@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "item-avatar",
+  "title": "item-avatar",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/item-avatar.tsx",
+      "content": "import { IconPlus } from '@tabler/icons-react'\n\nimport { Avatar } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Item } from '@/components/ui/item'\n\nexport default () => {\n  return (\n    <div className='flex w-full max-w-lg flex-col gap-6'>\n      <Item variant='outline'>\n        <Item.Media>\n          <Avatar className='size-10'>\n            <Avatar.Image src='https://github.com/evilrabbit.png' />\n            <Avatar.Fallback>ER</Avatar.Fallback>\n          </Avatar>\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Evil Rabbit</Item.Title>\n          <Item.Description>Last seen 5 months ago</Item.Description>\n        </Item.Content>\n        <Item.Actions>\n          <Button aria-label='Invite' className='rounded-full' size='icon-sm' variant='outline'>\n            <IconPlus />\n          </Button>\n        </Item.Actions>\n      </Item>\n      <Item variant='outline'>\n        <Item.Media>\n          <div className='flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background *:data-[slot=avatar]:grayscale'>\n            <Avatar className='hidden sm:flex'>\n              <Avatar.Image alt='@shadcn' src='https://github.com/shadcn.png' />\n              <Avatar.Fallback>CN</Avatar.Fallback>\n            </Avatar>\n            <Avatar className='hidden sm:flex'>\n              <Avatar.Image alt='@maxleiter' src='https://github.com/maxleiter.png' />\n              <Avatar.Fallback>LR</Avatar.Fallback>\n            </Avatar>\n            <Avatar>\n              <Avatar.Image alt='@evilrabbit' src='https://github.com/evilrabbit.png' />\n              <Avatar.Fallback>ER</Avatar.Fallback>\n            </Avatar>\n          </div>\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>No Team Members</Item.Title>\n          <Item.Description>Invite your team to collaborate on this project.</Item.Description>\n        </Item.Content>\n        <Item.Actions>\n          <Button size='sm' variant='outline'>\n            Invite\n          </Button>\n        </Item.Actions>\n      </Item>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

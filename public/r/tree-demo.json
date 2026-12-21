@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/samples/tree/tree-demo.tsx",
-      "content": "import { Tree, TreeItem } from '@/components/ui/tree'\n\nexport default () => {\n  return (\n    <Tree selectionMode='multiple' aria-label='Files'>\n      <TreeItem title='Documents'>\n        <TreeItem title='Project'>\n          <TreeItem title='Weekly Report' />\n        </TreeItem>\n      </TreeItem>\n      <TreeItem title='Photos'>\n        <TreeItem title='Image 1' />\n        <TreeItem title='Image 2' />\n      </TreeItem>\n    </Tree>\n  )\n}\n",
+      "content": "import { Tree } from '@/components/ui/tree'\n\nexport default () => {\n  return (\n    <Tree selectionMode='multiple' aria-label='Files'>\n      <Tree.Item title='Documents'>\n        <Tree.Item title='Project'>\n          <Tree.Item title='Weekly Report' />\n        </Tree.Item>\n      </Tree.Item>\n      <Tree.Item title='Photos'>\n        <Tree.Item title='Image 1' />\n        <Tree.Item title='Image 2' />\n      </Tree.Item>\n    </Tree>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

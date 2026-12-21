@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-radio",
+  "title": "menu-radio",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-radio.tsx",
+      "content": "import { IconAlignCenter, IconAlignJustified, IconAlignLeft, IconAlignRight, IconDots } from '@tabler/icons-react'\nimport { useState } from 'react'\n\nimport { Button } from '@/components/ui/button'\nimport { Menu, type Selection } from '@/components/ui/menu'\n\nexport default () => {\n  const [selected, setSelected] = useState<Selection>(new Set(['left']))\n\n  return (\n    <Menu>\n      <Button aria-label='Actions' variant='secondary'>\n        <IconDots />\n      </Button>\n      <Menu.Content selectionMode='single' onSelectionChange={setSelected} selectedKeys={selected}>\n        <Menu.Item id='left'>\n          <IconAlignLeft />\n          Align Left\n        </Menu.Item>\n        <Menu.Item id='center'>\n          <IconAlignCenter />\n          Align Center\n        </Menu.Item>\n        <Menu.Item id='right'>\n          <IconAlignRight />\n          Align Right\n        </Menu.Item>\n        <Menu.Item id='justify'>\n          <IconAlignJustified />\n          Align Justify\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

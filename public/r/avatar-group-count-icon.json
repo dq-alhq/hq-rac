@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "src/components/samples/avatar/avatar-group-count-icon.tsx",
-      "content": "import { IconPlus } from \"@tabler/icons-react\"\nimport { Avatar } from \"@/components/ui/avatar\"\n\nexport default () => {\n  return (\n    <Avatar.Group className=\"grayscale\">\n      <Avatar>\n        <Avatar.Image alt=\"@shadcn\" src=\"https://github.com/shadcn.png\" />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt=\"@maxleiter\" src=\"https://github.com/maxleiter.png\" />\n        <Avatar.Fallback>LR</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt=\"@evilrabbit\" src=\"https://github.com/evilrabbit.png\" />\n        <Avatar.Fallback>ER</Avatar.Fallback>\n      </Avatar>\n      <Avatar.GroupCount>\n        <IconPlus />\n      </Avatar.GroupCount>\n    </Avatar.Group>\n  )\n}\n",
+      "content": "import { IconPlus } from '@tabler/icons-react'\n\nimport { Avatar } from '@/components/ui/avatar'\n\nexport default () => {\n  return (\n    <Avatar.Group className='grayscale'>\n      <Avatar>\n        <Avatar.Image alt='@shadcn' src='https://github.com/shadcn.png' />\n        <Avatar.Fallback>CN</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt='@maxleiter' src='https://github.com/maxleiter.png' />\n        <Avatar.Fallback>LR</Avatar.Fallback>\n      </Avatar>\n      <Avatar>\n        <Avatar.Image alt='@evilrabbit' src='https://github.com/evilrabbit.png' />\n        <Avatar.Fallback>ER</Avatar.Fallback>\n      </Avatar>\n      <Avatar.GroupCount>\n        <IconPlus />\n      </Avatar.GroupCount>\n    </Avatar.Group>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

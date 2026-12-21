@@ -22,14 +22,15 @@ import {
   type SubmenuTriggerProps as SubMenuProps,
   type MenuTriggerProps as AriaMenuTriggerProps,
   Keyboard,
+  type Selection,
   type MenuLoadMoreItemProps,
   MenuLoadMoreItem as AriaMenuLoadMoreItem,
 } from 'react-aria-components/Menu'
 
 import { Autocomplete } from './autocomplete'
+import { SearchField } from './field'
 import { dropdownItemStyles } from './list-box'
 import { PopoverContent, type PopoverContentProps } from './popover'
-import { SearchField } from './search-field'
 
 interface MenuProps extends AriaMenuTriggerProps {
   placement?: PopoverContentProps['placement']
@@ -55,7 +56,7 @@ function MenuContent<T>(
     <Autocomplete {...props}>
       <SearchField
         isPending={props.isPending}
-        className='sticky top-0 z-10 border-b backdrop-blur-md supports-[-moz-appearance:none]:bg-popover'
+        className='sticky top-0 z-10 rounded-t-lg border-b backdrop-blur-md supports-[-moz-appearance:none]:bg-popover'
         aria-label='Search'
         placeholder='Search...'
         autoFocus
@@ -87,7 +88,9 @@ function MenuItem(props: MenuItemProps & { shortcut?: string; variant?: 'default
       data-variant={props.variant ?? 'default'}
       textValue={textValue}
       {...props}
-      className={dropdownItemStyles}
+      className={composeRenderProps(props.className, (className, renderProps) =>
+        cn(dropdownItemStyles(renderProps), className),
+      )}
     >
       {composeRenderProps(props.children, (children, { selectionMode, isSelected, hasSubmenu }) => (
         <>
@@ -133,7 +136,7 @@ function MenuSection<T>(props: MenuSectionProps<T>) {
 function MenuHeader(props: ComponentProps<typeof Header>) {
   return (
     <Header
-      className={cn('px-2.5 py-1 text-xs font-medium text-muted-foreground', props.className)}
+      className={cn('px-1.5 py-1 text-xs font-medium text-muted-foreground', props.className)}
       data-slot='menu-header'
       {...props}
     />
@@ -170,3 +173,4 @@ Menu.SubMenu = SubMenu
 Menu.LoadMore = MenuLoadMoreItem
 
 export { Menu, SubMenu, MenuContent, MenuItem, MenuSeparator, MenuSection, MenuLoadMoreItem }
+export type { Selection }

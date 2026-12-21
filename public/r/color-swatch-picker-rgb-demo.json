@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-swatch-picker-rgb-demo",
+  "title": "color-swatch-picker-rgb-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-swatch-picker/color-swatch-picker-rgb-demo.tsx",
+      "content": "import { ColorSwatch, ColorSwatchPicker, ColorSwatchPickerItem } from \"@/components/ui/colors\"\n\nexport default function ColorSwatchPickerRGBDemo() {\n  return (\n    <ColorSwatchPicker>\n      <ColorSwatchPickerItem color={\"rgb(255, 0, 0)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n      <ColorSwatchPickerItem color={\"rgb(0, 255, 0)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n      <ColorSwatchPickerItem color={\"rgb(0, 0, 255)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n      <ColorSwatchPickerItem color={\"rgb(0, 0, 0)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n      <ColorSwatchPickerItem color={\"rgb(255, 255, 255)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n    </ColorSwatchPicker>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

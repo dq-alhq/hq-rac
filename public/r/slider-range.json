@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "slider-range",
+  "title": "slider-range",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/slider"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/slider/slider-range.tsx",
+      "content": "'use client'\n\nimport { Slider } from '@/components/ui/slider'\n\nexport default () => {\n  return <Slider label='Distance Range' defaultValue={[25, 75]} />\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

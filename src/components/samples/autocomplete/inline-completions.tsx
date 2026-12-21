@@ -3,9 +3,9 @@ import { flushSync } from 'react-dom'
 import getCaretRect from 'textarea-caret'
 
 import { Autocomplete } from '@/components/ui/autocomplete'
+import { TextareaField } from '@/components/ui/field'
 import { MenuContent, MenuItem } from '@/components/ui/menu'
 import { Popover } from '@/components/ui/popover'
-import { TextAreaField } from '@/components/ui/text-field'
 
 const usernames = [
   'alexmiller',
@@ -65,7 +65,7 @@ export default () => {
 
   return (
     <Autocomplete inputValue={filterValue}>
-      <TextAreaField
+      <TextareaField
         label='Comment'
         placeholder='Type @ for autocomplete'
         style={{ width: '100%' }}

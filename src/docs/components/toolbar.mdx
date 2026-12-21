@@ -1,0 +1,76 @@
+---
+title: Toolbar
+description: A toolbar is a container for a set of interactive controls, such as buttons, dropdown menus, or checkboxes, with arrow key navigation.
+references: ['https://react-aria.adobe.com/Toolbar#api']
+published: true
+---
+
+<Demo component='toolbar/toolbar-demo' />
+
+## Installation
+
+<Install component='toolbar' />
+
+## Usage
+
+```tsx
+import { Toolbar } from '@/components/ui/toolbar'
+import { Toggle } from '@/components/ui/toggle'
+```
+
+```tsx
+<Toolbar>
+  <Toolbar.Group>
+    <Toggle>
+      <IconBold />
+    </Toggle>
+    <Toggle>
+      <IconItalic />
+    </Toggle>
+    <Toggle>
+      <IconUnderline />
+    </Toggle>
+  </Toolbar.Group>
+  <Toolbar.Group>
+    <Toggle>
+      <IconAlignLeft />
+    </Toggle>
+    <Toggle>
+      <IconAlignCenter />
+    </Toggle>
+    <Toggle>
+      <IconAlignRight />
+    </Toggle>
+    <Toggle>
+      <IconAlignJustify />
+    </Toggle>
+  </Toolbar.Group>
+</Toolbar>
+```
+
+## Composition
+
+```text
+Toolbar
+├── Toolbar.Group / ToggleGroup
+│   ├── Toggle
+│   └── Toggle
+└── Toolbar.Group
+    ├── Toggle
+    ├── Button
+    └── Select
+        ├── Select.Item
+        └── Select.Item
+```
+
+## Orientation
+
+<Demo component='toolbar/toolbar-orientation' />
+
+## Disabled
+
+<Demo component='toolbar/toolbar-disabled' />
+
+## API References
+
+See the [React Aria Toolbar](https://react-aria.adobe.com/Toolbar#api) documentation.

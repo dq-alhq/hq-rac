@@ -46,7 +46,7 @@ const CardAction = ({ className, ...props }: ComponentProps<'div'>) => (
 )
 
 const CardContent = ({ className, ...props }: ComponentProps<'div'>) => (
-  <div className={cn('px-(--card-spacing)', className)} data-slot='card-content' {...props} />
+  <div className={cn('px-(--card-spacing) has-[table]:px-0', className)} data-slot='card-content' {...props} />
 )
 
 const CardFooter = ({ className, ...props }: ComponentProps<'div'>) => (

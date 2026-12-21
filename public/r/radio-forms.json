@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "src/components/samples/radio/radio-forms.tsx",
-      "content": "import { Button } from '@/components/ui/button'\nimport { Form } from '@/components/ui/field'\nimport { Radio, RadioGroup } from '@/components/ui/radio'\n\nexport default () => {\n  return (\n    <Form>\n      <RadioGroup label='Favorite pet' name='pet' isRequired>\n        <Radio value='dog'>Dog</Radio>\n        <Radio value='cat'>Cat</Radio>\n        <Radio value='dragon'>Dragon</Radio>\n      </RadioGroup>\n      <Button type='submit'>Submit</Button>\n    </Form>\n  )\n}\n",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Form } from '@/components/ui/field'\nimport { Radio, RadioGroup } from '@/components/ui/radio'\n\nexport default () => {\n  return (\n    <Form\n      onSubmit={(e) => {\n        e.preventDefault()\n        const formData = new FormData(e.currentTarget)\n        alert('Pet: ' + formData.get('pet'))\n      }}\n    >\n      <RadioGroup label='Favorite pet' name='pet' isRequired>\n        <Radio value='dog'>Dog</Radio>\n        <Radio value='cat'>Cat</Radio>\n        <Radio value='dragon'>Dragon</Radio>\n      </RadioGroup>\n      <Button type='submit'>Submit</Button>\n    </Form>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

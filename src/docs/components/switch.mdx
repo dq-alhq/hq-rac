@@ -1,0 +1,55 @@
+---
+title: Switch
+description: A switch allows a user to turn a setting on or off.
+references: ['https://react-aria.adobe.com/Switch']
+published: true
+---
+
+<Demo component='switch/switch-demo' />
+
+## Installation
+
+<Install component='switch' />
+
+## Usage
+
+```tsx
+import { Switch } from '@/components/ui/switch'
+```
+
+```tsx
+<Switch />
+```
+
+## Examples
+
+### Basic
+
+<Demo component='switch/switch-basic' />
+
+### Description
+
+<Demo component='switch/switch-description' />
+
+### Disabled
+
+Add the `isDisabled` prop to the `Switch` component to disable the switch.
+
+<Demo component='switch/switch-disabled' />
+
+### Invalid
+
+Add the `isInvalid` prop to the `Switch` component to indicate an invalid state.
+
+<Demo component='switch/switch-invalid' />
+
+### Controlled
+
+Use `defaultSelected` for uncontrolled checkboxes, or `isSelected` and
+`onChange` to control the state.
+
+<Demo component='switch/switch-controlled' />
+
+## API Reference
+
+See the [React Aria Switch](https://react-aria.adobe.com/Switch#api) documentation.

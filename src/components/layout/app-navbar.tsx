@@ -1,5 +1,8 @@
 import { IconBrandGithub } from '@tabler/icons-react'
-import { Link } from '@tanstack/react-router'
+import { Link, type LinkProps } from '@tanstack/react-router'
+import { motion } from 'motion/react'
+
+import { siteConfig } from '@/config/site'
 
 import { IconApp } from '../icons'
 import { ThemeToggle } from '../theme-toggle'
@@ -19,18 +22,12 @@ export default function AppNavbar() {
               </span>
             </Link>
             <div className='hidden items-center gap-1.5 sm:flex'>
-              {/* <NavLink to={'/docs'}>Docs</NavLink>
-              <NavLink to={'/themes'}>Themes</NavLink> */}
+              <NavLink to={'/docs'}>Docs</NavLink>
+              <NavLink to={'/themes'}>Themes</NavLink>
             </div>
           </div>
           <div className='flex items-center gap-x-1.5'>
-            <LinkButton
-              size='icon'
-              variant='outline'
-              href='https://github.com/hq-kit/ui-base'
-              rel='noopener'
-              target='_blank'
-            >
+            <LinkButton size='icon' variant='outline' href={siteConfig.repo.url} rel='noopener' target='_blank'>
               <IconBrandGithub />
             </LinkButton>
             <ThemeToggle variant={'outline'} />
@@ -38,5 +35,35 @@ export default function AppNavbar() {
         </div>
       </div>
     </header>
+  )
+}
+
+function NavLink(props: LinkProps) {
+  return (
+    <Link
+      {...props}
+      activeOptions={{ exact: false }}
+      activeProps={{ className: 'font-medium text-accent-foreground pointer-events-none' }}
+      inactiveProps={{ className: 'hover:text-accent' }}
+      className='group relative flex items-center gap-x-2 rounded-lg px-2 py-1 text-sm transition focus:outline-hidden *:[svg]:size-4.5'
+    >
+      {({ isActive }) => (
+        <>
+          {isActive && (
+            <motion.span
+              className='absolute inset-0 -z-1 size-full rounded-lg bg-accent'
+              layoutId='currentIndicator'
+              transition={{
+                type: 'spring',
+                stiffness: 450,
+                damping: 35,
+                mass: 0.8,
+              }}
+            />
+          )}
+          {props.children}
+        </>
+      )}
+    </Link>
   )
 }

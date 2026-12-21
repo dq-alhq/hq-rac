@@ -3,12 +3,8 @@
   "extends": "none",
   "name": "toggle-group-spacing",
   "title": "toggle-group-spacing",
-  "dependencies": [
-    "@tabler/icons-react"
-  ],
-  "registryDependencies": [
-    "http://localhost:3000/r/toggle"
-  ],
+  "dependencies": ["@tabler/icons-react"],
+  "registryDependencies": ["http://localhost:3000/r/toggle"],
   "files": [
     {
       "path": "src/components/samples/toggle/toggle-group-spacing.tsx",

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "item-demo",
+  "title": "item-demo",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/item-demo.tsx",
+      "content": "import { IconChevronRight, IconShieldCheck } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Item } from '@/components/ui/item'\n\nexport default () => {\n  return (\n    <div className='flex w-full max-w-md flex-col gap-6'>\n      <Item variant='outline'>\n        <Item.Content>\n          <Item.Title>Basic Item</Item.Title>\n          <Item.Description>A simple item with title and description.</Item.Description>\n        </Item.Content>\n        <Item.Actions>\n          <Button size='sm' variant='outline'>\n            Action\n          </Button>\n        </Item.Actions>\n      </Item>\n      <Item href='#' size='sm' variant='outline'>\n        <Item.Media>\n          <IconShieldCheck className='size-5' />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Your profile has been verified.</Item.Title>\n        </Item.Content>\n        <Item.Actions>\n          <IconChevronRight className='size-4' />\n        </Item.Actions>\n      </Item>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

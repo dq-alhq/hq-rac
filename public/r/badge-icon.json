@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "src/components/samples/badge/badge-icon.tsx",
-      "content": "import { IconBookmark, IconShieldCheck } from \"@tabler/icons-react\"\nimport { Badge } from \"@/components/ui/badge\"\n\nexport default function BadgeWithIconLeft() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <Badge variant=\"secondary\">\n        <IconShieldCheck data-icon=\"inline-start\" />\n        Verified\n      </Badge>\n      <Badge variant=\"outline\">\n        Bookmark\n        <IconBookmark data-icon=\"inline-end\" />\n      </Badge>\n    </div>\n  )\n}\n",
+      "content": "import { IconBookmark, IconShieldCheck } from '@tabler/icons-react'\n\nimport { Badge } from '@/components/ui/badge'\n\nexport default function BadgeWithIconLeft() {\n  return (\n    <div className='flex flex-wrap gap-2'>\n      <Badge variant='secondary'>\n        <IconShieldCheck data-icon='inline-start' />\n        Verified\n      </Badge>\n      <Badge variant='outline'>\n        Bookmark\n        <IconBookmark data-icon='inline-end' />\n      </Badge>\n    </div>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

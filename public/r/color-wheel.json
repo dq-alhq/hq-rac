@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-wheel",
+  "title": "color-wheel",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-wheel.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\nimport { parseColor } from 'react-aria-components/ColorArea'\n\nimport { ColorWheel } from '@/components/ui/colors'\n\nexport default () => {\n  const [color, setColor] = useState(parseColor('hsl(0, 100%, 50%)'))\n\n  return (\n    <div className='flex w-full flex-row items-center justify-center gap-4'>\n      <ColorWheel className='absolute inset-0' value={color} onChange={setColor} />\n\n      <pre className='w-32 rounded-lg border p-2 text-xs'>{JSON.stringify(color.toFormat('rgb'), null, 2)}</pre>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

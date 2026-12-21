@@ -1,6 +1,8 @@
 'use client'
 
 import { cva } from 'class-variance-authority'
+import { createContext, use } from 'react'
+import { ToolbarContext, useSlottedContext } from 'react-aria-components'
 import { composeRenderProps } from 'react-aria-components/composeRenderProps'
 import { ToggleButton as AriaToggleButton, type ToggleButtonProps } from 'react-aria-components/ToggleButton'
 import {
@@ -8,6 +10,39 @@ import {
   type ToggleButtonGroupProps,
   type Key,
 } from 'react-aria-components/ToggleButtonGroup'
+
+type Size = 'md' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'
+
+const ToggleGroupContext = createContext<{
+  size?: Size
+}>({
+  size: 'md',
+})
+
+const toggleGroupStyles = cva('group/toggle-group flex gap-0', {
+  variants: {
+    orientation: {
+      horizontal:
+        'flex-row *:data-[slot=control]:rounded-none *:data-[slot=control]:not-first:border-s-0 *:data-[slot=control]:first:rounded-s-lg *:data-[slot=control]:last:rounded-e-lg in-data-[slot=toolbar]:*:data-[slot=control]:first:rounded-s-md in-data-[slot=toolbar]:*:data-[slot=control]:last:rounded-e-md',
+      vertical:
+        'flex-col *:data-[slot=control]:rounded-none *:data-[slot=control]:not-first:border-t-0 *:data-[slot=control]:first:rounded-t-lg *:data-[slot=control]:last:rounded-b-lg in-data-[slot=toolbar]:*:data-[slot=control]:first:rounded-t-md in-data-[slot=toolbar]:*:data-[slot=control]:last:rounded-b-md',
+    },
+  },
+})
+
+function ToggleGroup(props: ToggleButtonGroupProps & { size?: Size }) {
+  const { orientation } = useSlottedContext(ToolbarContext)!
+  return (
+    <ToggleGroupContext.Provider value={{ size: props.size }}>
+      <AriaToggleButtonGroup
+        {...props}
+        className={composeRenderProps(props.className, (className, renderProps) =>
+          toggleGroupStyles({ ...renderProps, orientation: props.orientation ?? orientation, className }),
+        )}
+      />
+    </ToggleGroupContext.Provider>
+  )
+}
 
 const toggleStyles = cva(
   "relative box-border inline-flex cursor-default items-center justify-center rounded-lg border text-center text-sm outline-hidden transition forced-color-adjust-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring/50 data-pressed:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -37,42 +72,21 @@ const toggleStyles = cva(
   },
 )
 
-function Toggle(
-  props: ToggleButtonProps & { size?: 'md' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' },
-) {
+function Toggle(props: ToggleButtonProps & { size?: Size }) {
+  const context = use(ToggleGroupContext)
   return (
     <AriaToggleButton
       {...props}
       data-slot='control'
       className={composeRenderProps(props.className, (className, renderProps) =>
-        toggleStyles({ ...renderProps, size: props.size ?? 'md', className }),
-      )}
-    />
-  )
-}
-
-const toggleGroupStyles = cva('group/toggle-group flex gap-0', {
-  variants: {
-    orientation: {
-      horizontal:
-        'flex-row **:data-[slot=control]:rounded-none **:data-[slot=control]:not-first:border-l-0 **:data-[slot=control]:first:rounded-l-lg **:data-[slot=control]:last:rounded-r-lg',
-      vertical: 'flex-col',
-    },
-  },
-})
-
-function ToggleGroup(props: ToggleButtonGroupProps) {
-  return (
-    <AriaToggleButtonGroup
-      {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        toggleGroupStyles({ ...renderProps, className }),
+        toggleStyles({ ...renderProps, size: props?.size || context?.size || 'md', className }),
       )}
     />
   )
 }
 
 ToggleGroup.Item = Toggle
+Toggle.Group = ToggleGroup
 
 export { Toggle, ToggleGroup }
 export type { Key }

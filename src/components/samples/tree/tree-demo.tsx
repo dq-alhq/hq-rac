@@ -1,17 +1,17 @@
-import { Tree, TreeItem } from '@/components/ui/tree'
+import { Tree } from '@/components/ui/tree'
 
 export default () => {
   return (
     <Tree selectionMode='multiple' aria-label='Files'>
-      <TreeItem title='Documents'>
-        <TreeItem title='Project'>
-          <TreeItem title='Weekly Report' />
-        </TreeItem>
-      </TreeItem>
-      <TreeItem title='Photos'>
-        <TreeItem title='Image 1' />
-        <TreeItem title='Image 2' />
-      </TreeItem>
+      <Tree.Item title='Documents'>
+        <Tree.Item title='Project'>
+          <Tree.Item title='Weekly Report' />
+        </Tree.Item>
+      </Tree.Item>
+      <Tree.Item title='Photos'>
+        <Tree.Item title='Image 1' />
+        <Tree.Item title='Image 2' />
+      </Tree.Item>
     </Tree>
   )
 }

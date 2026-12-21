@@ -1,9 +1,11 @@
 'use client'
 
-import { IconChevronRight } from '@tabler/icons-react'
+import type { ReactNode } from 'react'
+
+import { IconChevronRight, IconLoader2 } from '@tabler/icons-react'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { composeRenderProps } from 'react-aria-components'
+import { composeRenderProps, TreeLoadMoreItem, type TreeLoadMoreItemProps } from 'react-aria-components'
 import {
   Tree as AriaTree,
   TreeItem as AriaTreeItem,
@@ -23,7 +25,7 @@ function Tree<T>({ children, ...props }: TreeProps<T>) {
       className={composeRenderProps(props.className, (className) =>
         cn(
           className,
-          "relative max-w-full overflow-auto rounded-lg border [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "relative max-w-full overflow-auto rounded-lg border **:data-drop-target:h-7 **:data-drop-target:rounded-lg **:data-drop-target:outline-2 **:data-drop-target:-outline-offset-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         ),
       )}
     >
@@ -37,7 +39,7 @@ const itemStyles = cva(
   {
     variants: {
       isDropTarget: {
-        true: 'z-20 border-y-ring',
+        true: 'z-20',
       },
       isSelected: {
         false: 'pressed:bg-accent/50 hover:bg-muted',
@@ -52,16 +54,18 @@ const itemStyles = cva(
 
 export interface TreeItemProps extends Partial<AriaTreeItemProps> {
   title: string
+  icon?: ReactNode | ReactNode[]
 }
 
-function TreeItem(props: TreeItemProps) {
+function TreeItem({ id, icon, title, children, ...props }: TreeItemProps) {
   return (
     <AriaTreeItem
+      {...props}
+      id={id}
+      textValue={title}
       className={composeRenderProps(props.className, (className, renderProps) =>
         cn(itemStyles({ ...renderProps }), className),
       )}
-      textValue={props.title}
-      {...props}
     >
       <AriaTreeItemContent {...props}>
         {({ selectionMode, selectionBehavior, hasChildItems, isExpanded }) => (
@@ -78,20 +82,42 @@ function TreeItem(props: TreeItemProps) {
                 <IconChevronRight
                   data-expanded={isExpanded}
                   aria-hidden
-                  className='text-muted-foreground transition-transform duration-200 ease-in-out data-expanded:rotate-90'
+                  className='text-muted-foreground transition-transform duration-200 ease-in-out data-[expanded=true]:rotate-90'
                 />
               </Button>
             )}
-            {props.title}
+            {icon}
+            {title}
           </div>
         )}
       </AriaTreeItemContent>
-      {props.children}
+      {children}
     </AriaTreeItem>
   )
 }
 
-Tree.Item = TreeItem
+function TreeLoadMore({ ...props }: TreeLoadMoreItemProps) {
+  return (
+    <TreeLoadMoreItem {...props}>
+      {({ level }) => {
+        return (
+          <IconLoader2
+            aria-label='Loading more...'
+            style={{
+              animation: 'spin 1s linear infinite',
+              marginLeft: `${level * 16}px`,
+              marginBottom: '8px',
+              marginTop: '8px',
+            }}
+          />
+        )
+      }}
+    </TreeLoadMoreItem>
+  )
+}
 
-export { Tree, TreeItem }
+Tree.Item = TreeItem
+Tree.LoadMore = TreeLoadMore
+
+export { Tree, TreeItem, TreeLoadMore }
 export type { Selection }

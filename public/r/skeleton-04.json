@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "skeleton-04",
+  "title": "skeleton-04",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/skeleton"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/skeleton/skeleton-04.tsx",
+      "content": "import { Skeleton } from '@/components/ui/skeleton'\n\nconst Example = () => (\n  <div className='flex w-full max-w-sm flex-col gap-3 overflow-hidden rounded-md border'>\n    <Skeleton className='h-40 w-full rounded-none' />\n    <div className='flex flex-col gap-3 p-4'>\n      <Skeleton className='h-5 w-2/3' />\n      <Skeleton className='h-4 w-full' />\n      <Skeleton className='h-4 w-5/6' />\n      <Skeleton className='h-4 w-4/6' />\n      <div className='mt-2 flex items-center justify-between'>\n        <Skeleton className='h-6 w-20' />\n        <Skeleton className='h-9 w-24' />\n      </div>\n    </div>\n  </div>\n)\n\nexport default Example\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

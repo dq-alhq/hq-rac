@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "src/components/samples/list-box/list-box-demo.tsx",
-      "content": "import { ListBox } from '@/components/ui/list-box'\n\nexport default () => {\n  return (\n    <ListBox aria-label='Favorite animal' selectionMode='multiple'>\n      <ListBox.Item>Aardvark</ListBox.Item>\n      <ListBox.Item>Cat</ListBox.Item>\n      <ListBox.Item>Dog</ListBox.Item>\n      <ListBox.Item>Kangaroo</ListBox.Item>\n      <ListBox.Item>Panda</ListBox.Item>\n      <ListBox.Item>Snake</ListBox.Item>\n    </ListBox>\n  )\n}\n",
+      "content": "import { ListBox } from '@/components/ui/list-box'\n\nexport default () => {\n  return (\n    <ListBox aria-label='Favorite animal'>\n      <ListBox.Item>Aardvark</ListBox.Item>\n      <ListBox.Item>Cat</ListBox.Item>\n      <ListBox.Item>Dog</ListBox.Item>\n      <ListBox.Item>Kangaroo</ListBox.Item>\n      <ListBox.Item>Panda</ListBox.Item>\n      <ListBox.Item>Snake</ListBox.Item>\n    </ListBox>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

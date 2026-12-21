@@ -1,0 +1,83 @@
+---
+title: Radio
+description: A radio group allows a user to select a single item from a list of mutually exclusive options.
+references: ['https://react-aria.adobe.com/RadioGroup']
+published: true
+---
+
+<Demo component='radio/radio-demo' />
+
+## Installation
+
+<Install component='radio' />
+
+## Usage
+
+```tsx showLineNumbers
+import { RadioGroup, Radio } from '@/components/ui/radio'
+```
+
+```tsx showLineNumbers
+<RadioGroup defaultValue='option-one'>
+  <Radio value='option-one'>Option One</Radio>
+  <Radio value='option-two'>Option Two</Radio>
+</RadioGroup>
+```
+
+## Composition
+
+Use the following composition to build a `Radio`:
+
+```text
+RadioGroup
+├── Radio
+└── Radio
+```
+
+## Examples
+
+### Basic
+
+Use `Radio` and `RadioGroup` to create a basic radio group.
+
+<Demo component='radio/radio-basic' />
+
+### Horizontal
+
+Use `orientation="horizontal"` to create a horizontal radio group.
+
+<Demo component='radio/radio-horizontal' />
+
+### Description
+
+Radio group items with a description using the `description` prop.
+
+<Demo component='radio/radio-description' />
+
+### Controlled
+
+Use `defaultValue` for uncontrolled groups, or `value` and `onChange` on `RadioGroup` to control the state.
+
+<Demo component='radio/radio-controlled' />
+
+### Disabled
+
+Use the `isDisabled` prop on `RadioGroup` to disable all items or `isDisabled` on `Radio` to disable individual items.
+
+<Demo component='radio/radio-disabled' />
+
+### Invalid
+
+Use `isInvalid` on `RadioGroup` to show validation errors.
+
+<Demo component='radio/radio-invalid' />
+
+### Form
+
+Use `RadioGroup` in a form to submit the selected value.
+
+<Demo component='radio/radio-forms' />
+
+## API Reference
+
+See the [React Aria Radio Group](https://react-aria.adobe.com/RadioGroup#api) documentation.

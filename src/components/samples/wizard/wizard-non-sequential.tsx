@@ -1,11 +1,11 @@
 import { IconMail } from '@tabler/icons-react'
 import { useState } from 'react'
-import { Wizard, WizardPanel, WizardPanels, WizardStep, WizardStepList, type Key } from 'react-aria-components/Wizard'
 
 import { Button } from '@/components/ui/button'
 import { DL } from '@/components/ui/description-list'
 import { isValid } from '@/components/ui/field'
-import { TextField } from '@/components/ui/text-field'
+import { TextField } from '@/components/ui/field'
+import { Wizard } from '@/components/ui/wizard'
 
 export default () => {
   const [step, setStep] = useState<Key>('details')
@@ -33,16 +33,16 @@ export default () => {
       allowsSelectingIncompleteSteps
       completedKeys={completedKeys}
     >
-      <WizardStepList aria-label='Create project'>
-        <WizardStep id='details'>Details</WizardStep>
-        <WizardStep id='members'>Members</WizardStep>
-        <WizardStep id='review'>Review</WizardStep>
-      </WizardStepList>
-      <WizardPanels>
-        <WizardPanel id='details'>
+      <Wizard.StepList aria-label='Create project'>
+        <Wizard.Step id='details'>Details</Wizard.Step>
+        <Wizard.Step id='members'>Members</Wizard.Step>
+        <Wizard.Step id='review'>Review</Wizard.Step>
+      </Wizard.StepList>
+      <Wizard.Panels>
+        <Wizard.Panel id='details'>
           <TextField name='name' label='Name' isRequired value={name} onChange={setName} autoFocus={focusField} />
-        </WizardPanel>
-        <WizardPanel id='members'>
+        </Wizard.Panel>
+        <Wizard.Panel id='members'>
           <TextField
             name='email'
             label='Email'
@@ -54,14 +54,14 @@ export default () => {
             onChange={setEmail}
             autoFocus={focusField}
           />
-        </WizardPanel>
-        <WizardPanel id='review'>
+        </Wizard.Panel>
+        <Wizard.Panel id='review'>
           <DL>
             <DL.Item term='Name' details={name || 'None'} />
             <DL.Item term='Email' details={email || 'None'} />
           </DL>
-        </WizardPanel>
-      </WizardPanels>
+        </Wizard.Panel>
+      </Wizard.Panels>
       <div className='flex justify-between'>
         <Button slot='previous' variant='outline'>
           Back

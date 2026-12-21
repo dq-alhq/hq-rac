@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "item-variant",
+  "title": "item-variant",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/item-variant.tsx",
+      "content": "import { IconInbox } from '@tabler/icons-react'\n\nimport { Item } from '@/components/ui/item'\n\nexport default () => {\n  return (\n    <div className='flex w-full max-w-md flex-col gap-6'>\n      <Item>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Default Variant</Item.Title>\n          <Item.Description>Transparent background with no border.</Item.Description>\n        </Item.Content>\n      </Item>\n      <Item variant='outline'>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Outline Variant</Item.Title>\n          <Item.Description>Outlined style with a visible border.</Item.Description>\n        </Item.Content>\n      </Item>\n      <Item variant='muted'>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Muted Variant</Item.Title>\n          <Item.Description>Muted background for secondary content.</Item.Description>\n        </Item.Content>\n      </Item>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

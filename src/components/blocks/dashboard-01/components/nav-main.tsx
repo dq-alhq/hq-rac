@@ -1,10 +1,10 @@
 'use client'
 
-import { IconCirclePlus, IconMail } from '@tabler/icons-react';
+import { IconCirclePlus, IconMail } from '@tabler/icons-react'
 
-import { Sidebar } from '@/components/ui/sidebar';
+import { Sidebar } from '@/components/ui/sidebar'
 
-import type { NavItem } from './data';
+import type { NavItem } from './data'
 
 export function NavMain({ items }: { items: NavItem[] }) {
   return (

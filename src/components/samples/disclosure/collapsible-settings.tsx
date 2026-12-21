@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Collapsible } from '@/components/ui/collapsible'
 import { FieldGroup } from '@/components/ui/field'
-import { NumberField } from '@/components/ui/number-field'
+import { NumberField } from '@/components/ui/field'
 
 export default () => {
   const [isOpen, setIsOpen] = useState(false)

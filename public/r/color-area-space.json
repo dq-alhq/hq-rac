@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-area-space",
+  "title": "color-area-space",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors",
+    "http://localhost:3000/r/select"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-area/color-area-space.tsx",
+      "content": "'use client'\n\nimport type { Key } from 'react-aria-components/Collection'\nimport type { ColorSpace } from 'react-aria-components/ColorArea'\n\nimport { useState } from 'react'\n\nimport { ColorArea } from '@/components/ui/colors'\nimport { Select } from '@/components/ui/select'\n\nconst spaces = ['rgb', 'hsb', 'hsl'].map((space) => ({ space }))\n\nexport default function ColorAreaSpaceDemo() {\n  const [colorSpace, setColorSpace] = useState<Key | null>('rgb')\n  return (\n    <div className='flex w-full flex-col gap-4'>\n      <Select className='w-full' onChange={setColorSpace} value={colorSpace} items={spaces} label='Color Space'>\n        {(item) => <Select.Item id={item.space}>{item.space}</Select.Item>}\n      </Select>\n      <ColorArea colorSpace={colorSpace as ColorSpace} />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

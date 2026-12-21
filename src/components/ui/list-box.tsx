@@ -15,6 +15,7 @@ import {
   type ListBoxSectionProps,
   ListBoxLoadMoreItem as AriaListBoxLoadMoreItem,
   type ListBoxLoadMoreItemProps,
+  type Selection,
 } from 'react-aria-components/ListBox'
 
 interface ListBoxProps<T> extends Omit<AriaListBoxProps<T>, 'layout' | 'orientation'> {}
@@ -36,7 +37,7 @@ function ListBox<T>({ children, ...props }: ListBoxProps<T>) {
 }
 
 export const itemStyles = cva(
-  "group relative flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm transition duration-100 will-change-transform forced-color-adjust-none select-none **:contain-content focus-visible:ring-2 focus-visible:ring-ring/50 has-[[slot=label]+[slot=description]]:flex-col has-[[slot=label]+[slot=description]]:items-start has-[[slot=label]+[slot=description]]:gap-0.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group relative flex items-center gap-2 rounded-md py-1.5 ps-2.5 pe-8 text-sm transition duration-100 will-change-transform forced-color-adjust-none select-none **:contain-content focus-visible:ring-2 focus-visible:ring-ring/50 has-[[slot=label]+[slot=description]]:flex-col has-[[slot=label]+[slot=description]]:items-start has-[[slot=label]+[slot=description]]:gap-0.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       isSelected: {
@@ -118,16 +119,12 @@ function DropdownItem(props: ListBoxItemProps) {
 
 export interface DropdownSectionProps<T> extends ListBoxSectionProps<T> {
   title?: string
-  items?: any
 }
 
 function DropdownSection<T>(props: DropdownSectionProps<T>) {
   return (
-    <ListBoxSection
-      className={cn("after:block after:h-1.25 after:content-[''] first:-mt-1.25 last:after:hidden", props.className)}
-      {...props}
-    >
-      <Header className='sticky -top-1.25 z-10 -mx-1 -mt-px truncate border-y border-y-border px-4 py-1 text-sm font-semibold text-muted-foreground backdrop-blur-md supports-[-moz-appearance:none]:bg-background/60 [&+*]:mt-1'>
+    <ListBoxSection {...props}>
+      <Header className='sticky truncate bg-background/60 px-1.5 py-1 text-xs font-medium text-muted-foreground backdrop-blur-md supports-[-moz-appearance:none]:bg-background'>
         {props.title}
       </Header>
       <Collection items={props.items}>{props.children}</Collection>
@@ -149,3 +146,4 @@ ListBox.Section = DropdownSection
 ListBox.LoadMore = ListBoxLoadMoreItem
 
 export { ListBox, ListBoxItem, DropdownItem, DropdownSection, ListBoxLoadMoreItem }
+export type { Selection }

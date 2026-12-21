@@ -1,0 +1,144 @@
+---
+title: Menu
+description: Menus display a list of actions or options that a user can choose.
+references: ['https://react-aria.adobe.com/Menu']
+published: true
+---
+
+<Demo component='menu/menu-demo' />
+
+## Installation
+
+<Install component='dropdown-menu' />
+
+## Usage
+
+```tsx showLineNumbers
+import { Button } from '@/components/ui/button'
+import { Menu } from '@/components/ui/menu'
+```
+
+```tsx showLineNumbers
+<Menu>
+  <Button variant='outline'>Open Menu</Button>
+  <Menu.Content>
+    <Menu.Header>My Account</Menu.Header>
+    <Menu.Section>
+      <Menu.Item>Profile</Menu.Item>
+      <Menu.Item>Billing</Menu.Item>
+    </Menu.Section>
+    <Menu.Separator />
+    <Menu.Section title='Team'>
+      <Menu.Item>Team</Menu.Item>
+      <Menu.Item>Subscription</Menu.Item>
+    </Menu.Section>
+  </Menu.Content>
+</Menu>
+```
+
+## Composition
+
+Use the following composition to build a `Menu`:
+
+```text
+Menu
+├── Button
+└── Menu.Content
+    ├── Menu.Section
+    │   ├── Menu.Item
+    │   └── Menu.Item
+    └── Menu.SubMenu
+        ├── Menu.Item
+        └── Menu.Content
+            └── Menu.Section
+                ├── Menu.Item
+                └── Menu.Item
+```
+
+## Examples
+
+### Basic
+
+A basic menu with labels and separators.
+
+<Demo component='menu/menu-basic' />
+
+### Placement
+
+Use `placement` props to control the menu's position relative to the trigger.
+
+<Demo component='menu/menu-placement' />
+
+### Shortcuts
+
+Add `shortcut` props to show keyboard hints.
+
+<Demo component='menu/menu-with-shortcut' />
+
+### Icons
+
+Combine icons with labels for quick scanning.
+
+<Demo component='menu/menu-with-icon' />
+
+### Submenu
+
+Use `Menu.SubMenu` to nest secondary actions.
+
+<Demo component='menu/menu-submenu' />
+
+### Checkboxes
+
+Add `selectionMode='multiple'` to enable toggles.
+
+<Demo component='menu/menu-checkboxes' />
+
+### Radio
+
+Use `selectionMode='single'` for exclusive choices.
+
+<Demo component='menu/menu-radio' />
+
+### Destructive
+
+Use `variant="destructive"` for irreversible actions.
+
+<Demo component='menu/menu-destructive' />
+
+### Avatar
+
+An account switcher dropdown triggered by an avatar.
+
+<Demo component='menu/menu-avatar' />
+
+### Searchable Menu
+
+Add `isSearchable` to enable search functionality.
+
+<Demo component='menu/menu-searchable' />
+
+### Async Loading
+
+<Demo component='menu/menu-async' />
+
+### Link
+
+Add `href` props to `Menu.Item` to create links within the menu.
+
+<Demo component='menu/menu-link' />
+
+## Long Press
+
+Use `trigger='longPress'` prop to `<Menu>` to trigger the menu on a long press.
+
+<Demo component='menu/menu-longpress' />
+
+## Context Menu
+
+Use `trigger='contextMenu'` prop to `<Menu>` to trigger the menu on a right click.
+
+<Demo component='menu/menu-context' />
+
+## API Reference
+
+See the [React Aria Menu](https://react-aria.adobe.com/Menu#api) for the full API reference.

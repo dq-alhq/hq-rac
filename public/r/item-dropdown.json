@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "item-dropdown",
+  "title": "item-dropdown",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/avatar",
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/item",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/item-dropdown.tsx",
+      "content": "import { IconChevronDown } from '@tabler/icons-react'\n\nimport { Avatar } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Item } from '@/components/ui/item'\nimport { Menu } from '@/components/ui/menu'\n\nconst people = [\n  {\n    username: 'shadcn',\n    avatar: 'https://github.com/shadcn.png',\n    email: 'shadcn@vercel.com',\n  },\n  {\n    username: 'maxleiter',\n    avatar: 'https://github.com/maxleiter.png',\n    email: 'maxleiter@vercel.com',\n  },\n  {\n    username: 'evilrabbit',\n    avatar: 'https://github.com/evilrabbit.png',\n    email: 'evilrabbit@vercel.com',\n  },\n]\n\nexport default () => {\n  return (\n    <Menu className='w-56'>\n      <Button variant='outline'>\n        Select <IconChevronDown />\n      </Button>\n      <Menu.Content>\n        <Menu.Section>\n          {people.map((person) => (\n            <Menu.Item key={person.username} className='p-0'>\n              <Item className='w-full p-2' size='xs'>\n                <Item.Media>\n                  <Avatar className='size-6.5'>\n                    <Avatar.Image className='grayscale' src={person.avatar} />\n                    <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>\n                  </Avatar>\n                </Item.Media>\n                <Item.Content className='gap-0'>\n                  <Item.Title>{person.username}</Item.Title>\n                  <Item.Description className='leading-none'>{person.email}</Item.Description>\n                </Item.Content>\n              </Item>\n            </Menu.Item>\n          ))}\n        </Menu.Section>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

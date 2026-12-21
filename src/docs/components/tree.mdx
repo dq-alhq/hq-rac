@@ -1,0 +1,75 @@
+---
+title: Tree
+description: A tree provides users with a way to navigate nested hierarchical information, with support for keyboard navigation and selection.
+references: ['https://react-aria.adobe.com/Tree#api']
+published: true
+---
+
+<Demo component='tree/tree-demo' />
+
+## Installation
+
+<Install component='tree' />
+
+## Usage
+
+The tree component is a hierarchical list that supports keyboard navigation and selection. It can be used to display nested data in a tree-like structure.
+
+```tsx
+import { Tree } from '@/components/ui/tree'
+```
+
+```tsx
+<Tree aria-label='Files'>
+  <Tree.Item title='Documents'>
+    <Tree.Item title='Project'>
+      <Tree.Item title='Weekly Report' />
+    </Tree.Item>
+  </Tree.Item>
+  <Tree.Item title='Photos'>
+    <Tree.Item title='Image 1' />
+    <Tree.Item title='Image 2' />
+  </Tree.Item>
+</Tree>
+```
+
+## Composition
+
+```text
+Tree
+├── Tree.Item
+│   └── Tree.Item
+│       └── Tree.Item
+└── Tree.Item
+    └── Tree.Item
+```
+
+## Examples
+
+### Multiple selection
+
+To enable multiple selections, set the `selectionMode` prop to `multiple`. This prop has no default value, so it must be explicitly defined.
+
+<Demo component='tree/tree-multiple' />
+
+### Like a folder tree
+
+A tree can be used to represent a folder structure, allowing users to expand and collapse folders to view their contents.
+
+<Demo component='tree/tree-folder' />
+
+### Async Infinite scrolling
+
+The tree can handle large datasets efficiently with infinite scrolling. This allows for loading more data as the user navigates through the tree, improving performance and user experience.
+
+<Demo component='tree/tree-async' />
+
+### Drag and drop
+
+The tree supports drag and drop functionalities if you use the `dragAndDropHooks` prop along with the `useDragAndDrop` hook. You can drop data on the entire tree, individual items, add new items between existing ones, or rearrange items.
+
+<Demo component='tree/tree-drag-drop' />
+
+## API Reference
+
+See the [React Aria Tree](https://react-aria.adobe.com/Tree#api) documentation.

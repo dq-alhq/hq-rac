@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-context",
+  "title": "menu-context",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-context.tsx",
+      "content": "import { Button } from 'react-aria-components'\n\nimport { Menu } from '@/components/ui/menu'\n\nexport default () => {\n  return (\n    <Menu trigger='contextMenu'>\n      <Button aria-label='Actions' className='grid h-48 w-72 place-items-center rounded-lg border p-4'>\n        Context Menu Here\n      </Button>\n      <Menu.Content>\n        <Menu.Item onAction={() => alert('open')}>Open</Menu.Item>\n        <Menu.Item onAction={() => alert('rename')}>Rename…</Menu.Item>\n        <Menu.Item onAction={() => alert('duplicate')}>Duplicate</Menu.Item>\n        <Menu.Item onAction={() => alert('delete')}>Delete…</Menu.Item>\n        <Menu.SubMenu>\n          <Menu.Item>Share</Menu.Item>\n          <Menu.Content>\n            <Menu.Item>Email</Menu.Item>\n            <Menu.Item>SMS</Menu.Item>\n            <Menu.Item>Instagram</Menu.Item>\n          </Menu.Content>\n        </Menu.SubMenu>\n        <Menu.Separator />\n        <Menu.Section selectionMode='multiple' defaultSelectedKeys={['files']} title='Show'>\n          <Menu.Item id='files'>Show files</Menu.Item>\n          <Menu.Item id='folders'>Show folders</Menu.Item>\n        </Menu.Section>\n        <Menu.Item onAction={() => alert('open')}>Open</Menu.Item>\n        <Menu.Item onAction={() => alert('rename')}>Rename…</Menu.Item>\n        <Menu.Item onAction={() => alert('duplicate')}>Duplicate</Menu.Item>\n        <Menu.Item variant='destructive' onAction={() => alert('delete')}>\n          Delete…\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -3,33 +3,25 @@ title: Calendar
 description: A calendar displays one or more date grids and allows users to select a single date.
 references: ['https://react-aria.adobe.com/Calendar']
 published: true
-order: 1
 ---
 
 <Demo component='calendar/calendar-demo' />
 
 ## Installation
+
 <Install component='calendar' />
 
 ## Usage
 
 ```tsx showLineNumbers
-import {
-  getLocalTimeZone,
-  today,
-  type CalendarDate,
-} from "@internationalized/date"
-import { Calendar } from "@/components/ui/calendar"
+import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
+import { Calendar } from '@/components/ui/calendar'
 ```
 
 ```tsx showLineNumbers
-const [date, setDate] = React.useState<CalendarDate | null>(
-  today(getLocalTimeZone())
-)
+const [date, setDate] = React.useState<CalendarDate | null>(today(getLocalTimeZone()))
 
-return (
-  <Calendar value={date} onChange={setDate} />
-)
+return <Calendar value={date} onChange={setDate} />
 ```
 
 ## Examples
@@ -61,6 +53,7 @@ Wrap the `Calendar` component with a `I18nProvider` from `react-aria-components`
 <Demo component='calendar/calendar-international' />
 
 ### Booked dates
+
 <Demo component='calendar/calendar-booked-dates' />
 
 ### Custom Cell Size
@@ -75,10 +68,10 @@ You can customize the size of calendar cells using the `--cell-size` CSS variabl
 
 ```tsx showLineNumbers
 <Calendar
-  mode="single"
+  mode='single'
   selected={date}
   onSelect={setDate}
-  className="rounded-lg border [--cell-size:--spacing(11)] md:[--cell-size:--spacing(12)]"
+  className='rounded-lg border [--cell-size:--spacing(11)] md:[--cell-size:--spacing(12)]'
 />
 ```
 
@@ -86,9 +79,9 @@ Or use fixed values:
 
 ```tsx showLineNumbers
 <Calendar
-  mode="single"
+  mode='single'
   selected={date}
   onSelect={setDate}
-  className="rounded-lg border [--cell-size:2.75rem] md:[--cell-size:3rem]"
+  className='rounded-lg border [--cell-size:2.75rem] md:[--cell-size:3rem]'
 />
 ```

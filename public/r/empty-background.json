@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "empty-background",
+  "title": "empty-background",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/empty"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/empty/empty-background.tsx",
+      "content": "import { IconBell, IconRefresh } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Empty } from '@/components/ui/empty'\n\nexport default () => {\n  return (\n    <Empty className='h-full bg-muted/30'>\n      <Empty.Header>\n        <Empty.Media variant='icon'>\n          <IconBell />\n        </Empty.Media>\n        <Empty.Title>No Notifications</Empty.Title>\n        <Empty.Description className='max-w-xs text-pretty'>\n          You&apos;re all caught up. New notifications will appear here.\n        </Empty.Description>\n      </Empty.Header>\n      <Empty.Content>\n        <Button variant='outline'>\n          <IconRefresh data-icon='inline-start' />\n          Refresh\n        </Button>\n      </Empty.Content>\n    </Empty>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -5,14 +5,12 @@
   "title": "combobox-invalid",
   "dependencies": [],
   "registryDependencies": [
-    "http://localhost:3000/r/button",
-    "http://localhost:3000/r/combobox",
-    "http://localhost:3000/r/field"
+    "http://localhost:3000/r/combobox"
   ],
   "files": [
     {
       "path": "src/components/samples/combobox/combobox-invalid.tsx",
-      "content": "'use client'\n\nimport { Button } from '@/components/ui/button'\nimport { Combobox } from '@/components/ui/combobox'\nimport { Form } from '@/components/ui/field'\n\nconst frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const\n\nexport default () => {\n  return (\n    <Form>\n      <Combobox isInvalid aria-label='Framework'>\n        {frameworks.map((item) => (\n          <Combobox.Item key={item} id={item}>\n            {item}\n          </Combobox.Item>\n        ))}\n      </Combobox>\n      <Button type='submit'>Submit</Button>\n    </Form>\n  )\n}\n",
+      "content": "'use client'\n\nimport { Combobox } from '@/components/ui/combobox'\n\nconst frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const\n\nexport default () => {\n  return (\n    <Combobox isInvalid aria-label='Framework' label='Framework'>\n      {frameworks.map((item) => (\n        <Combobox.Item key={item} id={item}>\n          {item}\n        </Combobox.Item>\n      ))}\n    </Combobox>\n  )\n}\n",
       "type": "registry:component"
     }
   ],

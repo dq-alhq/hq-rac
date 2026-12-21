@@ -1,28 +1,27 @@
 ---
 title: Collapsible (Disclosure)
 description: An interactive component which expands/collapses a panel.
-references: ["https://react-aria.adobe.com/Disclosure"]
+references: ['https://react-aria.adobe.com/Disclosure']
 published: true
 ---
 
-<Demo component="disclosure/collapsible-demo" />
+<Demo component='disclosure/collapsible-demo' />
 
 ## Installation
 
-<Install component="collapsible" />
+<Install component='collapsible' />
 
 ## Usage
 
 ```tsx showLineNumbers
-import { Collapsible } from "@/components/ui/collapsible";
+import { Collapsible } from '@/components/ui/collapsible'
 ```
 
 ```tsx showLineNumbers
 <Collapsible>
   <Collapsible.Trigger>Can I use this in my project?</Collapsible.Trigger>
   <Collapsible.Content>
-    Yes. Free to use for personal and commercial projects. No attribution
-    required.
+    Yes. Free to use for personal and commercial projects. No attribution required.
   </Collapsible.Content>
 </Collapsible>
 ```
@@ -42,17 +41,17 @@ Collapsible
 Use the `isExpanded` and `onExpandedChange` props to control the state.
 
 ```tsx showLineNumbers
-import { useState } from "react";
+import { useState } from 'react'
 
 export function Example() {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(false)
 
   return (
     <Collapsible isExpanded={expanded} onExpandedChange={setExpanded}>
       <Collapsible.Trigger>Toggle</Collapsible.Trigger>
       <Collapsible.Content>Content</Collapsible.Content>
     </Collapsible>
-  );
+  )
 }
 ```
 
@@ -60,19 +59,19 @@ export function Example() {
 
 ### Basic
 
-<Demo component="disclosure/collapsible-basic" />
+<Demo component='disclosure/collapsible-basic' />
 
 ### Settings Panel
 
 Use a trigger button to reveal additional settings.
 
-<Demo component="disclosure/collapsible-settings" />
+<Demo component='disclosure/collapsible-settings' />
 
 ### Disabled
 
 Use the `isDisabled` prop to disable the collapsible.
 
-<Demo component="disclosure/collapsible-disabled" />
+<Demo component='disclosure/collapsible-disabled' />
 
 ## API Reference
 

@@ -1,0 +1,66 @@
+---
+title: List Box
+description: A listbox displays a list of options and allows a user to select one or more of them.
+references: ['https://react-aria.adobe.com/ListBox']
+published: true
+---
+
+<Demo component='list-box/list-box-demo' />
+
+## Installation
+
+<Install component='list-box' />
+
+## Examples
+
+### Description
+
+You can enhance list items by providing additional details using the `Listbox.Description` component.
+
+<Demo component='list-box/list-box-description' />
+
+### Selection
+
+To enable multiple selections, set the `selectionMode` prop to `multiple`. This prop has no default value, so it must be explicitly defined.
+
+<Demo component='list-box/list-box-multiple' />
+
+### Section
+
+Group items in a ListBox using sections for better organization.
+
+<Demo component='list-box/list-box-section' />
+
+### Drag and drop
+
+Enable drag-and-drop functionality in the ListBox by using the `dragAndDropHooks` prop with the `useDragAndDrop` hook. This allows users to rearrange items, insert new entries, or manage data across the list.
+
+<Demo component='list-box/list-box-drag-drop' />
+
+### Async Infinite Scrolling
+
+ListBox can handle large datasets efficiently with infinite scrolling. This allows for loading more data as the user scrolls down, improving performance and user experience.
+
+<Demo component='list-box/list-box-async' />
+
+### Controlled
+
+To enable controlled mode, set the `selectionMode` prop to `single`. This allows you to manage the ListBox selection using the `selectedKey` prop.
+
+<Demo component='list-box/list-box-controlled' />
+
+### Disabled
+
+Disable specific ListBox items to restrict user interaction.
+
+<Demo component='list-box/list-box-disabled' />
+
+You can also disable an item directly by passing the `isDisabled` prop to `ListBoxItem`.
+
+```tsx
+<ListBoxItem isDisabled>Disabled</ListBoxItem>
+```
+
+## API Reference
+
+See the [React Aria ListBox](https://react-aria.adobe.com/ListBox#api) for the full API reference.

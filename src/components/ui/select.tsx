@@ -18,18 +18,19 @@ import {
 } from 'react-aria-components/Select'
 
 import { Autocomplete } from './autocomplete'
-import { Description, FieldError, Label } from './field'
+import { Description, FieldButton, FieldError, Group, Label } from './field'
+import { SearchField } from './field'
 import { DropdownItem, DropdownSection, type DropdownSectionProps } from './list-box'
 import { PopoverContent } from './popover'
-import { SearchField } from './search-field'
+import { Tag, TagGroup } from './tag-group'
 
 const selectStyles = cva(
-  'flex h-8 w-full cursor-default items-center gap-2 rounded-lg border border-input ps-2.5 pe-2 text-start transition [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring/50 dark:bg-input/30',
+  'flex h-8 w-full cursor-default items-center gap-2 rounded-lg border border-input ps-2.5 pe-2 text-start outline-hidden transition [-webkit-tap-highlight-color:transparent] data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50 data-[multiple=true]:h-auto data-[multiple=true]:min-h-8 dark:bg-input/30',
   {
     variants: {
       isDisabled: {
         false:
-          'group-data-invalid:outline group-data-invalid:outline-destructive hover:border-ring data-pressed:bg-input/30 dark:hover:bg-input/50 dark:data-pressed:bg-input/50 forced-colors:group-data-invalid:outline-[Mark]',
+          'group-data-invalid:outline group-data-invalid:outline-destructive hover:border-ring data-pressed:border-ring data-pressed:ring-3 data-pressed:ring-ring/50 dark:hover:bg-input/50 forced-colors:group-data-invalid:outline-[Mark]',
         true: 'opacity-50 forced-colors:text-[GrayText]',
       },
     },
@@ -58,25 +59,58 @@ function Select<T, M extends 'single' | 'multiple' = 'single'>({
       data-slot='field'
       className={composeRenderProps(props.className, (className) =>
         cn(
-          'group relative flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring invalid:*:data-[slot=label]:text-destructive',
+          'group relative flex flex-col gap-1 not-data-invalid:has-hover:**:data-[slot=control]:border-ring',
           className,
         ),
       )}
     >
       {label && <Label>{label}</Label>}
-      <Button data-slot='control' className={selectStyles}>
-        <SelectValue
-          data-slot='value'
-          className='flex-1 text-sm placeholder:text-muted-foreground placeholder-shown:text-muted-foreground'
-        >
-          {({ selectedText, defaultChildren }) => selectedText || defaultChildren}
-        </SelectValue>
-        <IconSelector
-          aria-hidden
-          data-slot='indicator'
-          className='size-4 text-muted-foreground group-disabled:opacity-50 forced-colors:text-[ButtonText] forced-colors:group-disabled:text-[GrayText]'
-        />
-      </Button>
+      {props.selectionMode === 'multiple' ? (
+        <Group className='h-auto min-h-8 items-center py-0.75'>
+          <SelectValue
+            data-slot='value'
+            className='flex-1 text-sm whitespace-nowrap data-placeholder:text-muted-foreground'
+          >
+            {({ state }) => (
+              <TagGroup
+                aria-label='Items'
+                className={state?.selectedItems.length > 0 ? 'inline-flex pl-1.5' : 'hidden'}
+                items={state.selectedItems.filter((item) => item.key != null)}
+                onRemove={(keys) => {
+                  if (Array.isArray(state.value)) {
+                    state.setValue(state.value.filter((k) => !keys.has(k)))
+                  }
+                }}
+              >
+                {(item) => (
+                  <Tag id={item.key} textValue={item.textValue}>
+                    {item.textValue}
+                  </Tag>
+                )}
+              </TagGroup>
+            )}
+          </SelectValue>
+          <FieldButton>
+            <IconSelector
+              aria-hidden
+              data-slot='indicator'
+              className='size-4 text-muted-foreground group-disabled:opacity-50 forced-colors:text-[ButtonText] forced-colors:group-disabled:text-[GrayText]'
+            />
+          </FieldButton>
+        </Group>
+      ) : (
+        <Button data-slot='control' data-multiple={props.selectionMode === 'multiple'} className={selectStyles}>
+          <SelectValue
+            data-slot='value'
+            className='flex-1 text-sm whitespace-nowrap data-placeholder:text-muted-foreground'
+          />
+          <IconSelector
+            aria-hidden
+            data-slot='indicator'
+            className='size-4 text-muted-foreground group-disabled:opacity-50 forced-colors:text-[ButtonText] forced-colors:group-disabled:text-[GrayText]'
+          />
+        </Button>
+      )}
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
       <PopoverContent data-slot='popover' className='min-w-(--trigger-width)'>

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "popover-basic",
+  "title": "popover-basic",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/popover"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/popover/popover-basic.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { FieldGroup, NumberField } from '@/components/ui/field'\nimport { Popover } from '@/components/ui/popover'\n\nexport default () => {\n  return (\n    <Popover>\n      <Button variant='outline'>Open Popover</Button>\n      <Popover.Content>\n        <Popover.Header>\n          <Popover.Title>Dimensions</Popover.Title>\n          <Popover.Description>Set the dimensions for the layer.</Popover.Description>\n        </Popover.Header>\n        <FieldGroup className='gap-4'>\n          <NumberField name='width' formatOptions={{ style: 'percent' }} label='Width' defaultValue={100} />\n          <NumberField name='height' formatOptions={{ style: 'percent' }} label='Height' defaultValue={25} />\n        </FieldGroup>\n      </Popover.Content>\n    </Popover>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

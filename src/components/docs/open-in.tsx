@@ -37,7 +37,7 @@ export function OpenIn({ url, page }: { url: string; page: string }) {
   }
 
   return (
-    <Toolbar>
+    <Toolbar.Group>
       <CopyButton isCopied={copied} isPending={pending} onPress={getMarkdown} size='sm' variant='outline'>
         Copy page
       </CopyButton>
@@ -77,6 +77,6 @@ export function OpenIn({ url, page }: { url: string; page: string }) {
           </Menu.Item>
         </Menu.Content>
       </Menu>
-    </Toolbar>
+    </Toolbar.Group>
   )
 }

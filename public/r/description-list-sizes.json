@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "description-list-sizes",
+  "title": "description-list-sizes",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/card",
+    "http://localhost:3000/r/description-list"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/description-list/description-list-sizes.tsx",
+      "content": "import { Card } from '@/components/ui/card'\nimport { DL } from '@/components/ui/description-list'\n\nexport default () => {\n  return (\n    <div className='w-full space-y-4'>\n      <Card>\n        <Card.Content>\n          <DL variant='xs'>\n            <DL.Item term='Invoice Number' details='INV-12345' />\n            <DL.Item term='Invoice Date' details='September 21, 2024' />\n            <DL.Item term='Due Date' details='October 21, 2024' />\n            <DL.Item term='Customer Name' details='John Doe' />\n            <DL.Item term='Total Amount' details='$1,250.00' />\n            <DL.Item term='Status' details='Pending' />\n          </DL>\n        </Card.Content>\n      </Card>\n\n      <Card>\n        <Card.Content>\n          <DL variant='sm'>\n            <DL.Item term='Invoice Number' details='INV-12345' />\n            <DL.Item term='Invoice Date' details='September 21, 2024' />\n            <DL.Item term='Due Date' details='October 21, 2024' />\n            <DL.Item term='Customer Name' details='John Doe' />\n            <DL.Item term='Total Amount' details='$1,250.00' />\n            <DL.Item term='Status' details='Pending' />\n          </DL>\n        </Card.Content>\n      </Card>\n\n      <Card>\n        <Card.Content>\n          <DL variant='md'>\n            <DL.Item term='Invoice Number' details='INV-12345' />\n            <DL.Item term='Invoice Date' details='September 21, 2024' />\n            <DL.Item term='Due Date' details='October 21, 2024' />\n            <DL.Item term='Customer Name' details='John Doe' />\n            <DL.Item term='Total Amount' details='$1,250.00' />\n            <DL.Item term='Status' details='Pending' />\n          </DL>\n        </Card.Content>\n      </Card>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

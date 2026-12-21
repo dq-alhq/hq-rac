@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "slider-prefix-suffix",
+  "title": "slider-prefix-suffix",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/slider"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/slider/slider-prefix-suffix.tsx",
+      "content": "import { IconVolume, IconVolume4 } from '@tabler/icons-react'\n\nimport { Slider } from '@/components/ui/slider'\n\nexport default () => {\n  return (\n    <div className='flex w-full items-end gap-2'>\n      <IconVolume4 size={20} />\n      <Slider label='Volume' showOutput />\n      <IconVolume size={20} />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

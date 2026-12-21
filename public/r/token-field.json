@@ -2,15 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "token-field",
   "title": "token-field",
-  "dependencies": [
-    "react-aria-components/composeRenderProps",
-    "react-aria-components/TokenField",
-    "tailwind-variants"
-  ],
-  "registryDependencies": [
-    "https://hq-racui.vercel.app/r/field",
-    "https://hq-racui.vercel.app/r/utils"
-  ],
+  "dependencies": ["react-aria-components/composeRenderProps", "react-aria-components/TokenField", "tailwind-variants"],
+  "registryDependencies": ["https://hq-racui.vercel.app/r/field", "https://hq-racui.vercel.app/r/utils"],
   "files": [
     {
       "path": "src/components/ui/token-field.tsx",

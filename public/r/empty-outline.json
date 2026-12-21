@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "empty-outline",
+  "title": "empty-outline",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/empty"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/empty/empty-outline.tsx",
+      "content": "import { IconCloud } from '@tabler/icons-react'\n\nimport { Button } from '@/components/ui/button'\nimport { Empty } from '@/components/ui/empty'\n\nexport default () => {\n  return (\n    <Empty className='border border-dashed'>\n      <Empty.Header>\n        <Empty.Media variant='icon'>\n          <IconCloud />\n        </Empty.Media>\n        <Empty.Title>Cloud Storage Empty.</Empty.Title>\n        <Empty.Description>Upload files to your cloud storage to access them anywhere.</Empty.Description>\n      </Empty.Header>\n      <Empty.Content>\n        <Button size='sm' variant='outline'>\n          Upload Files\n        </Button>\n      </Empty.Content>\n    </Empty>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

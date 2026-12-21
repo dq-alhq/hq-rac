@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toggle-sizes",
+  "title": "toggle-sizes",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toggle/toggle-sizes.tsx",
+      "content": "import { IconSun } from '@tabler/icons-react'\n\nimport { Toggle } from '@/components/ui/toggle'\n\nexport default () => {\n  return (\n    <div className='flex gap-2'>\n      <Toggle size='icon-xs'>\n        <IconSun />\n      </Toggle>\n      <Toggle size='icon-sm'>\n        <IconSun />\n      </Toggle>\n      <Toggle size='icon'>\n        <IconSun />\n      </Toggle>\n      <Toggle size='icon-lg'>\n        <IconSun />\n      </Toggle>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

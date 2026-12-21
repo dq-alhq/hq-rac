@@ -4,9 +4,7 @@
   "name": "range-calendar-demo",
   "title": "range-calendar-demo",
   "dependencies": [],
-  "registryDependencies": [
-    "http://localhost:3000/r/calendar"
-  ],
+  "registryDependencies": ["http://localhost:3000/r/calendar"],
   "files": [
     {
       "path": "src/components/samples/calendar/range-calendar-demo.tsx",

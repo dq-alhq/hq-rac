@@ -9,7 +9,7 @@ export default () => {
       <Button aria-label='Actions' variant='secondary'>
         <IconDots />
       </Button>
-      <Menu.Content isSearchable>
+      <Menu.Content>
         <Menu.Item onAction={() => alert('open')}>Open</Menu.Item>
         <Menu.Item onAction={() => alert('rename')}>Rename…</Menu.Item>
         <Menu.Item onAction={() => alert('duplicate')}>Duplicate</Menu.Item>
@@ -30,19 +30,9 @@ export default () => {
         <Menu.Item onAction={() => alert('open')}>Open</Menu.Item>
         <Menu.Item onAction={() => alert('rename')}>Rename…</Menu.Item>
         <Menu.Item onAction={() => alert('duplicate')}>Duplicate</Menu.Item>
-        <Menu.Item onAction={() => alert('delete')}>Delete…</Menu.Item>
-        <Menu.Item onAction={() => alert('open')}>Open</Menu.Item>
-        <Menu.Item onAction={() => alert('rename')}>Rename…</Menu.Item>
-        <Menu.Item onAction={() => alert('duplicate')}>Duplicate</Menu.Item>
-        <Menu.Item onAction={() => alert('delete')}>Delete…</Menu.Item>
-        <Menu.Item onAction={() => alert('open')}>Open</Menu.Item>
-        <Menu.Item onAction={() => alert('rename')}>Rename…</Menu.Item>
-        <Menu.Item onAction={() => alert('duplicate')}>Duplicate</Menu.Item>
-        <Menu.Item onAction={() => alert('delete')}>Delete…</Menu.Item>
-        <Menu.Item onAction={() => alert('open')}>Open</Menu.Item>
-        <Menu.Item onAction={() => alert('rename')}>Rename…</Menu.Item>
-        <Menu.Item onAction={() => alert('duplicate')}>Duplicate</Menu.Item>
-        <Menu.Item onAction={() => alert('delete')}>Delete…</Menu.Item>
+        <Menu.Item variant='destructive' onAction={() => alert('delete')}>
+          Delete…
+        </Menu.Item>
       </Menu.Content>
     </Menu>
   )

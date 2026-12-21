@@ -14,7 +14,7 @@ const registries: RegistryItem[] = [...uiComponents, ...samples, ...cssUtils, ..
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
   name: 'hq',
-  homepage: 'https://hq-racui.vercel.app',
+  homepage: import.meta.env.VITE_APP_URL ?? 'https://hq-rac.vercel.app',
   items: registries,
 }
 

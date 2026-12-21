@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "toggle-disabled",
+  "title": "toggle-disabled",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/toggle/toggle-disabled.tsx",
+      "content": "import { Toggle } from '@/components/ui/toggle'\n\nexport default () => {\n  return <Toggle isDisabled>Disabled</Toggle>\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

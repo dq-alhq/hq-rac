@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "hq",
-  "homepage": "https://hq-racui.vercel.app",
+  "homepage": "http://localhost:3000",
   "items": [
     {
       "name": "table",
@@ -142,6 +142,7 @@
       "dependencies": [
         "@tabler/icons-react",
         "class-variance-authority",
+        "cn",
         "react-aria-components"
       ],
       "registryDependencies": [
@@ -162,7 +163,9 @@
         "cn",
         "react-aria-components"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/separator"
+      ],
       "files": [
         {
           "path": "src/components/ui/toolbar.tsx",
@@ -301,26 +304,6 @@
       "type": "registry:ui"
     },
     {
-      "name": "color",
-      "title": "color",
-      "dependencies": [
-        "class-variance-authority",
-        "cn",
-        "react-aria-components"
-      ],
-      "registryDependencies": [
-        "http://localhost:3000/r/field",
-        "http://localhost:3000/r/popover"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/color.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "type": "registry:ui"
-    },
-    {
       "name": "wizard",
       "title": "wizard",
       "dependencies": [
@@ -381,6 +364,22 @@
       "type": "registry:ui"
     },
     {
+      "name": "chart",
+      "title": "chart",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "sheet",
       "title": "sheet",
       "dependencies": [
@@ -408,6 +407,24 @@
       "files": [
         {
           "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "item",
+      "title": "item",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/link"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
           "type": "registry:ui"
         }
       ],
@@ -482,6 +499,26 @@
       "files": [
         {
           "path": "src/components/ui/breadcrumbs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "colors",
+      "title": "colors",
+      "dependencies": [
+        "cn",
+        "culori",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/colors.tsx",
           "type": "registry:ui"
         }
       ],
@@ -590,9 +627,9 @@
       ],
       "registryDependencies": [
         "http://localhost:3000/r/autocomplete",
+        "http://localhost:3000/r/field",
         "http://localhost:3000/r/list-box",
-        "http://localhost:3000/r/popover",
-        "http://localhost:3000/r/search-field"
+        "http://localhost:3000/r/popover"
       ],
       "files": [
         {
@@ -677,6 +714,7 @@
       "name": "field",
       "title": "field",
       "dependencies": [
+        "@tabler/icons-react",
         "class-variance-authority",
         "cn",
         "react-aria-components"
@@ -707,6 +745,22 @@
       "type": "registry:ui"
     },
     {
+      "name": "empty",
+      "title": "empty",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "list-box",
       "title": "list-box",
       "dependencies": [
@@ -719,25 +773,6 @@
       "files": [
         {
           "path": "src/components/ui/list-box.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "type": "registry:ui"
-    },
-    {
-      "name": "number-field",
-      "title": "number-field",
-      "dependencies": [
-        "@tabler/icons-react",
-        "cn",
-        "react-aria-components"
-      ],
-      "registryDependencies": [
-        "http://localhost:3000/r/field"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/number-field.tsx",
           "type": "registry:ui"
         }
       ],
@@ -757,7 +792,7 @@
         "http://localhost:3000/r/field",
         "http://localhost:3000/r/list-box",
         "http://localhost:3000/r/popover",
-        "http://localhost:3000/r/search-field"
+        "http://localhost:3000/r/tag-group"
       ],
       "files": [
         {
@@ -809,25 +844,6 @@
       "type": "registry:ui"
     },
     {
-      "name": "search-field",
-      "title": "search-field",
-      "dependencies": [
-        "@tabler/icons-react",
-        "cn",
-        "react-aria-components"
-      ],
-      "registryDependencies": [
-        "http://localhost:3000/r/field"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/search-field.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "type": "registry:ui"
-    },
-    {
       "name": "grid-list",
       "title": "grid-list",
       "dependencies": [
@@ -841,25 +857,6 @@
       "files": [
         {
           "path": "src/components/ui/grid-list.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "type": "registry:ui"
-    },
-    {
-      "name": "text-field",
-      "title": "text-field",
-      "dependencies": [
-        "@tabler/icons-react",
-        "cn",
-        "react-aria-components"
-      ],
-      "registryDependencies": [
-        "http://localhost:3000/r/field"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/text-field.tsx",
           "type": "registry:ui"
         }
       ],
@@ -913,8 +910,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/select",
-        "http://localhost:3000/r/toolbar"
+        "http://localhost:3000/r/select"
       ],
       "files": [
         {
@@ -952,16 +948,18 @@
         "http://localhost:3000/r/toggle",
         "http://localhost:3000/r/link",
         "http://localhost:3000/r/progress",
-        "http://localhost:3000/r/color",
         "http://localhost:3000/r/wizard",
         "http://localhost:3000/r/sidebar",
         "http://localhost:3000/r/kbd",
+        "http://localhost:3000/r/chart",
         "http://localhost:3000/r/sheet",
         "http://localhost:3000/r/alert",
+        "http://localhost:3000/r/item",
         "http://localhost:3000/r/toast",
         "http://localhost:3000/r/accordion",
         "http://localhost:3000/r/checkbox",
         "http://localhost:3000/r/breadcrumbs",
+        "http://localhost:3000/r/colors",
         "http://localhost:3000/r/tabs",
         "http://localhost:3000/r/dialog",
         "http://localhost:3000/r/radio",
@@ -974,17 +972,67 @@
         "http://localhost:3000/r/slider",
         "http://localhost:3000/r/field",
         "http://localhost:3000/r/collapsible",
+        "http://localhost:3000/r/empty",
         "http://localhost:3000/r/list-box",
-        "http://localhost:3000/r/number-field",
         "http://localhost:3000/r/select",
         "http://localhost:3000/r/date-field",
         "http://localhost:3000/r/navigation-tree",
-        "http://localhost:3000/r/search-field",
         "http://localhost:3000/r/grid-list",
-        "http://localhost:3000/r/text-field",
         "http://localhost:3000/r/switch",
         "http://localhost:3000/r/meter",
         "http://localhost:3000/r/calendar"
+      ]
+    },
+    {
+      "name": "tree-drag-drop",
+      "title": "tree-drag-drop",
+      "extends": "none",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/tree"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tree/tree-drag-drop.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tree-folder",
+      "title": "tree-folder",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/tree"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tree/tree-folder.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tree-multiple",
+      "title": "tree-multiple",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tree"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tree/tree-multiple.tsx",
+          "type": "registry:component"
+        }
       ]
     },
     {
@@ -1004,6 +1052,121 @@
       ]
     },
     {
+      "name": "tree-async",
+      "title": "tree-async",
+      "extends": "none",
+      "dependencies": [
+        "react-aria-components",
+        "react-stately"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/tree"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tree/tree-async.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch-invalid",
+      "title": "switch-invalid",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/switch"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/switch/switch-invalid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch-basic",
+      "title": "switch-basic",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/switch"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/switch/switch-basic.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch-controlled",
+      "title": "switch-controlled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/switch"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/switch/switch-controlled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch-disabled",
+      "title": "switch-disabled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/switch"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/switch/switch-disabled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch-description",
+      "title": "switch-description",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/switch"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/switch/switch-description.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch-demo",
+      "title": "switch-demo",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/switch"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/switch/switch-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "card-spacing",
       "title": "card-spacing",
       "extends": "none",
@@ -1012,7 +1175,6 @@
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/card",
         "http://localhost:3000/r/field",
-        "http://localhost:3000/r/text-field",
         "http://localhost:3000/r/toggle"
       ],
       "type": "registry:block",
@@ -1052,8 +1214,7 @@
       "registryDependencies": [
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/card",
-        "http://localhost:3000/r/field",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/field"
       ],
       "type": "registry:block",
       "files": [
@@ -1144,7 +1305,6 @@
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/description-list",
         "http://localhost:3000/r/field",
-        "http://localhost:3000/r/text-field",
         "http://localhost:3000/r/wizard"
       ],
       "type": "registry:block",
@@ -1160,14 +1320,13 @@
       "title": "wizard-non-sequential",
       "extends": "none",
       "dependencies": [
-        "@tabler/icons-react",
-        "react-aria-components"
+        "@tabler/icons-react"
       ],
       "registryDependencies": [
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/description-list",
         "http://localhost:3000/r/field",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/wizard"
       ],
       "type": "registry:block",
       "files": [
@@ -1189,13 +1348,28 @@
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/description-list",
         "http://localhost:3000/r/field",
-        "http://localhost:3000/r/text-field",
         "http://localhost:3000/r/wizard"
       ],
       "type": "registry:block",
       "files": [
         {
           "path": "src/components/samples/wizard/wizard-sequential.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "radio-description",
+      "title": "radio-description",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/radio"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/radio/radio-description.tsx",
           "type": "registry:component"
         }
       ]
@@ -1214,6 +1388,22 @@
       "files": [
         {
           "path": "src/components/samples/radio/radio-forms.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "radio-basic",
+      "title": "radio-basic",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/radio"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/radio/radio-basic.tsx",
           "type": "registry:component"
         }
       ]
@@ -1251,6 +1441,22 @@
       ]
     },
     {
+      "name": "radio-invalid",
+      "title": "radio-invalid",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/radio"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/radio/radio-invalid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "radio-demo",
       "title": "radio-demo",
       "extends": "none",
@@ -1262,6 +1468,22 @@
       "files": [
         {
           "path": "src/components/samples/radio/radio-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "radio-disabled",
+      "title": "radio-disabled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/radio"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/radio/radio-disabled.tsx",
           "type": "registry:component"
         }
       ]
@@ -1303,6 +1525,89 @@
       ]
     },
     {
+      "name": "kbd-input-group",
+      "title": "kbd-input-group",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/kbd"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/kbd/kbd-input-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kbd-button",
+      "title": "kbd-button",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/kbd"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/kbd/kbd-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kbd-demo",
+      "title": "kbd-demo",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/kbd"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/kbd/kbd-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kbd-group",
+      "title": "kbd-group",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/kbd"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/kbd/kbd-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kbd-tooltip",
+      "title": "kbd-tooltip",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/kbd",
+        "http://localhost:3000/r/tooltip"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/kbd/kbd-tooltip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "menu-with-shortcut",
       "title": "menu-with-shortcut",
       "extends": "none",
@@ -1337,6 +1642,78 @@
       "files": [
         {
           "path": "src/components/samples/menu/menu-submenu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menu-placement",
+      "title": "menu-placement",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/menu/menu-placement.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menu-longpress",
+      "title": "menu-longpress",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/menu/menu-longpress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menu-radio",
+      "title": "menu-radio",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/menu/menu-radio.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menu-basic",
+      "title": "menu-basic",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/menu/menu-basic.tsx",
           "type": "registry:component"
         }
       ]
@@ -1418,6 +1795,25 @@
       ]
     },
     {
+      "name": "menu-destructive",
+      "title": "menu-destructive",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/menu/menu-destructive.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "menu-with-icon",
       "title": "menu-with-icon",
       "extends": "none",
@@ -1432,6 +1828,63 @@
       "files": [
         {
           "path": "src/components/samples/menu/menu-with-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menu-checkboxes",
+      "title": "menu-checkboxes",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/menu/menu-checkboxes.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menu-avatar",
+      "title": "menu-avatar",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/avatar",
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/menu/menu-avatar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menu-context",
+      "title": "menu-context",
+      "extends": "none",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/menu/menu-context.tsx",
           "type": "registry:component"
         }
       ]
@@ -1541,6 +1994,23 @@
       ]
     },
     {
+      "name": "checkbox-group-invalid",
+      "title": "checkbox-group-invalid",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/checkbox",
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/checkbox/checkbox-group-invalid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "checkbox-demo",
       "title": "checkbox-demo",
       "extends": "none",
@@ -1645,6 +2115,194 @@
       ]
     },
     {
+      "name": "color-slider",
+      "title": "color-slider",
+      "extends": "none",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors",
+        "http://localhost:3000/r/tabs"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-slider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-area",
+      "title": "color-area",
+      "extends": "none",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors",
+        "http://localhost:3000/r/select",
+        "http://localhost:3000/r/tabs"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-field",
+      "title": "color-field",
+      "extends": "none",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors",
+        "http://localhost:3000/r/tabs"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-field.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-dynamic-label",
+      "title": "color-picker-dynamic-label",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-picker/color-picker-dynamic-label.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-custom",
+      "title": "color-picker-custom",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-picker/color-picker-custom.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "title": "color-picker",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-picker/color-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-with-input",
+      "title": "color-picker-with-input",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-picker/color-picker-with-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-custom",
+      "title": "color-custom",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-custom.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-swatch-picker",
+      "title": "color-swatch-picker",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-swatch-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-wheel",
+      "title": "color-wheel",
+      "extends": "none",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-wheel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-swatch",
+      "title": "color-swatch",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/colors"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/colors/color-swatch.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "date-field-demo",
       "title": "date-field-demo",
       "extends": "none",
@@ -1656,6 +2314,22 @@
       "files": [
         {
           "path": "src/components/samples/date-field/date-field-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "date-field-time",
+      "title": "date-field-time",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/date-field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/date-field/date-field-time.tsx",
           "type": "registry:component"
         }
       ]
@@ -1677,6 +2351,22 @@
       ]
     },
     {
+      "name": "date-field-controlled",
+      "title": "date-field-controlled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/date-field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/date-field/date-field-controlled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "date-picker-demo",
       "title": "date-picker-demo",
       "extends": "none",
@@ -1693,6 +2383,235 @@
       ]
     },
     {
+      "name": "date-field-form",
+      "title": "date-field-form",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/date-field",
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/date-field/date-field-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "date-field-validation",
+      "title": "date-field-validation",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/date-field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/date-field/date-field-validation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "field-number",
+      "title": "field-number",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/field/field-number.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "field-textarea",
+      "title": "field-textarea",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/field/field-textarea.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "field-set",
+      "title": "field-set",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/field/field-set.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "field-search",
+      "title": "field-search",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/field/field-search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "field-text",
+      "title": "field-text",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/field/field-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-example",
+      "title": "chart-example",
+      "extends": "none",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/chart"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/chart/chart-example.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-example-axis",
+      "title": "chart-example-axis",
+      "extends": "none",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/chart"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/chart/chart-example-axis.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-example-legend",
+      "title": "chart-example-legend",
+      "extends": "none",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/chart"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/chart/chart-example-legend.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-example-grid",
+      "title": "chart-example-grid",
+      "extends": "none",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/chart"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/chart/chart-example-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-example-tooltip",
+      "title": "chart-example-tooltip",
+      "extends": "none",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/chart"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/chart/chart-example-tooltip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chart-demo",
+      "title": "chart-demo",
+      "extends": "none",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/card",
+        "http://localhost:3000/r/chart"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/chart/chart-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "navigation-tree-demo",
       "title": "navigation-tree-demo",
       "extends": "none",
@@ -1702,8 +2621,8 @@
       "registryDependencies": [
         "http://localhost:3000/r/autocomplete",
         "http://localhost:3000/r/button",
-        "http://localhost:3000/r/navigation-tree",
-        "http://localhost:3000/r/search-field"
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/navigation-tree"
       ],
       "type": "registry:block",
       "files": [
@@ -1756,9 +2675,9 @@
       "registryDependencies": [
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/checkbox",
+        "http://localhost:3000/r/field",
         "http://localhost:3000/r/radio",
-        "http://localhost:3000/r/sheet",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/sheet"
       ],
       "type": "registry:block",
       "files": [
@@ -1776,8 +2695,7 @@
       "registryDependencies": [
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/field",
-        "http://localhost:3000/r/sheet",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/sheet"
       ],
       "type": "registry:block",
       "files": [
@@ -1832,6 +2750,22 @@
       "files": [
         {
           "path": "src/components/samples/meter/meter-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "meter-basic",
+      "title": "meter-basic",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/meter"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/meter/meter-basic.tsx",
           "type": "registry:component"
         }
       ]
@@ -2074,6 +3008,40 @@
       ]
     },
     {
+      "name": "tag-group-href",
+      "title": "tag-group-href",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tag-group"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tag-group/tag-group-href.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tag-group-controlled",
+      "title": "tag-group-controlled",
+      "extends": "none",
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/tag-group"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tag-group/tag-group-controlled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "tag-group-demo",
       "title": "tag-group-demo",
       "extends": "none",
@@ -2103,6 +3071,22 @@
       "files": [
         {
           "path": "src/components/samples/tag-group/tag-group-selection-actions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tag-group-disabled",
+      "title": "tag-group-disabled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tag-group"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tag-group/tag-group-disabled.tsx",
           "type": "registry:component"
         }
       ]
@@ -2142,6 +3126,40 @@
       ]
     },
     {
+      "name": "combobox-controlled-selection",
+      "title": "combobox-controlled-selection",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/combobox",
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/combobox/combobox-controlled-selection.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "combobox-controlled-input",
+      "title": "combobox-controlled-input",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/combobox",
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/combobox/combobox-controlled-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "combobox-multiple",
       "title": "combobox-multiple",
       "extends": "none",
@@ -2160,6 +3178,24 @@
       ]
     },
     {
+      "name": "combobox-form",
+      "title": "combobox-form",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/combobox",
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/combobox/combobox-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "combobox-basic",
       "title": "combobox-basic",
       "extends": "none",
@@ -2171,24 +3207,6 @@
       "files": [
         {
           "path": "src/components/samples/combobox/combobox-basic.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "combobox-controlled",
-      "title": "combobox-controlled",
-      "extends": "none",
-      "dependencies": [],
-      "registryDependencies": [
-        "http://localhost:3000/r/button",
-        "http://localhost:3000/r/combobox",
-        "http://localhost:3000/r/field"
-      ],
-      "type": "registry:block",
-      "files": [
-        {
-          "path": "src/components/samples/combobox/combobox-controlled.tsx",
           "type": "registry:component"
         }
       ]
@@ -2217,9 +3235,7 @@
       "extends": "none",
       "dependencies": [],
       "registryDependencies": [
-        "http://localhost:3000/r/button",
-        "http://localhost:3000/r/combobox",
-        "http://localhost:3000/r/field"
+        "http://localhost:3000/r/combobox"
       ],
       "type": "registry:block",
       "files": [
@@ -2409,6 +3425,22 @@
       ]
     },
     {
+      "name": "table-bulk",
+      "title": "table-bulk",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/table"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/table/table-bulk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "table-async",
       "title": "table-async",
       "extends": "none",
@@ -2457,6 +3489,25 @@
       "files": [
         {
           "path": "src/components/samples/table/table-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table-searchable",
+      "title": "table-searchable",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/autocomplete",
+        "http://localhost:3000/r/card",
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/table"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/table/table-searchable.tsx",
           "type": "registry:component"
         }
       ]
@@ -2548,6 +3599,422 @@
       ]
     },
     {
+      "name": "skeleton-14",
+      "title": "skeleton-14",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-14.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-08",
+      "title": "skeleton-08",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-08.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-13",
+      "title": "skeleton-13",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-13.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-25",
+      "title": "skeleton-25",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-25.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-23",
+      "title": "skeleton-23",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-23.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-16",
+      "title": "skeleton-16",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-16.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-05",
+      "title": "skeleton-05",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-05.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-12",
+      "title": "skeleton-12",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-12.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-11",
+      "title": "skeleton-11",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-11.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-10",
+      "title": "skeleton-10",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-10.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-22",
+      "title": "skeleton-22",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-22.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-20",
+      "title": "skeleton-20",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-20.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-09",
+      "title": "skeleton-09",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-09.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-01",
+      "title": "skeleton-01",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-24",
+      "title": "skeleton-24",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-24.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-02",
+      "title": "skeleton-02",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-02.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-15",
+      "title": "skeleton-15",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-15.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-03",
+      "title": "skeleton-03",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-03.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-06",
+      "title": "skeleton-06",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-06.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-04",
+      "title": "skeleton-04",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-04.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-21",
+      "title": "skeleton-21",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-21.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-19",
+      "title": "skeleton-19",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-19.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-07",
+      "title": "skeleton-07",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-07.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-18",
+      "title": "skeleton-18",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-18.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-17",
+      "title": "skeleton-17",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/skeleton"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/skeleton/skeleton-17.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slider-range",
+      "title": "slider-range",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/slider"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/slider/slider-range.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "slider-demo",
       "title": "slider-demo",
       "extends": "none",
@@ -2559,6 +4026,203 @@
       "files": [
         {
           "path": "src/components/samples/slider/slider-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slider-step",
+      "title": "slider-step",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/slider"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/slider/slider-step.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slider-vertical",
+      "title": "slider-vertical",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/slider"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/slider/slider-vertical.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slider-prefix-suffix",
+      "title": "slider-prefix-suffix",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/slider"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/slider/slider-prefix-suffix.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slider-controlled",
+      "title": "slider-controlled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/slider"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/slider/slider-controlled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-card",
+      "title": "empty-card",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/empty"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/empty/empty-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-outline",
+      "title": "empty-outline",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/empty"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/empty/empty-outline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-input",
+      "title": "empty-input",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/empty",
+        "http://localhost:3000/r/field"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/empty/empty-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-background",
+      "title": "empty-background",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/empty"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/empty/empty-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-demo",
+      "title": "empty-demo",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/empty"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/empty/empty-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-avatar-group",
+      "title": "empty-avatar-group",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/avatar",
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/empty"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/empty/empty-avatar-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-avatar",
+      "title": "empty-avatar",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/avatar",
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/empty"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/empty/empty-avatar.tsx",
           "type": "registry:component"
         }
       ]
@@ -2687,31 +4351,6 @@
       ]
     },
     {
-      "name": "field-set",
-      "title": "field-set",
-      "extends": "none",
-      "dependencies": [
-        "@tabler/icons-react"
-      ],
-      "registryDependencies": [
-        "http://localhost:3000/r/combobox",
-        "http://localhost:3000/r/date-field",
-        "http://localhost:3000/r/field",
-        "http://localhost:3000/r/number-field",
-        "http://localhost:3000/r/search-field",
-        "http://localhost:3000/r/select",
-        "http://localhost:3000/r/switch",
-        "http://localhost:3000/r/text-field"
-      ],
-      "type": "registry:block",
-      "files": [
-        {
-          "path": "src/components/samples/fields/field-set.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "dialog-scrollable-content",
       "title": "dialog-scrollable-content",
       "extends": "none",
@@ -2791,13 +4430,45 @@
       "registryDependencies": [
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/dialog",
-        "http://localhost:3000/r/field",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/field"
       ],
       "type": "registry:block",
       "files": [
         {
           "path": "src/components/samples/dialog/dialog-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "description-list-sizes",
+      "title": "description-list-sizes",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/card",
+        "http://localhost:3000/r/description-list"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/description-list/description-list-sizes.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "description-list-demo",
+      "title": "description-list-demo",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/description-list"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/description-list/description-list-demo.tsx",
           "type": "registry:component"
         }
       ]
@@ -2953,6 +4624,22 @@
       ]
     },
     {
+      "name": "progress-demo",
+      "title": "progress-demo",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/progress"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/progress/progress-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "progress-controlled",
       "title": "progress-controlled",
       "extends": "none",
@@ -3034,6 +4721,24 @@
       ]
     },
     {
+      "name": "tabs-icons",
+      "title": "tabs-icons",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/tabs"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tabs/tabs-icons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "tabs-selection",
       "title": "tabs-selection",
       "extends": "none",
@@ -3062,8 +4767,7 @@
         "http://localhost:3000/r/checkbox",
         "http://localhost:3000/r/field",
         "http://localhost:3000/r/radio",
-        "http://localhost:3000/r/tabs",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/tabs"
       ],
       "type": "registry:block",
       "files": [
@@ -3083,8 +4787,7 @@
         "http://localhost:3000/r/checkbox",
         "http://localhost:3000/r/field",
         "http://localhost:3000/r/radio",
-        "http://localhost:3000/r/tabs",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/tabs"
       ],
       "type": "registry:block",
       "files": [
@@ -3104,13 +4807,94 @@
         "http://localhost:3000/r/checkbox",
         "http://localhost:3000/r/field",
         "http://localhost:3000/r/radio",
-        "http://localhost:3000/r/tabs",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/tabs"
       ],
       "type": "registry:block",
       "files": [
         {
           "path": "src/components/samples/tabs/tabs-line.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tabs-disabled",
+      "title": "tabs-disabled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/checkbox",
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/radio",
+        "http://localhost:3000/r/tabs"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/tabs/tabs-disabled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-disabled",
+      "title": "toolbar-disabled",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/select",
+        "http://localhost:3000/r/toggle",
+        "http://localhost:3000/r/toolbar"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toolbar/toolbar-disabled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-orientation",
+      "title": "toolbar-orientation",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/toggle",
+        "http://localhost:3000/r/toolbar"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toolbar/toolbar-orientation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-demo",
+      "title": "toolbar-demo",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/select",
+        "http://localhost:3000/r/toggle",
+        "http://localhost:3000/r/toolbar"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toolbar/toolbar-demo.tsx",
           "type": "registry:component"
         }
       ]
@@ -3443,6 +5227,22 @@
       ]
     },
     {
+      "name": "list-box-disabled",
+      "title": "list-box-disabled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/list-box"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/list-box/list-box-disabled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "list-box-drag-drop-between",
       "title": "list-box-drag-drop-between",
       "extends": "none",
@@ -3478,6 +5278,22 @@
       ]
     },
     {
+      "name": "list-box-section",
+      "title": "list-box-section",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/list-box"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/list-box/list-box-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "list-box-demo",
       "title": "list-box-demo",
       "extends": "none",
@@ -3489,6 +5305,22 @@
       "files": [
         {
           "path": "src/components/samples/list-box/list-box-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "list-box-multiple",
+      "title": "list-box-multiple",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/list-box"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/list-box/list-box-multiple.tsx",
           "type": "registry:component"
         }
       ]
@@ -3507,6 +5339,22 @@
       "files": [
         {
           "path": "src/components/samples/list-box/list-box-drag-drop.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "list-box-controlled",
+      "title": "list-box-controlled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/list-box"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/list-box/list-box-controlled.tsx",
           "type": "registry:component"
         }
       ]
@@ -3563,6 +5411,244 @@
       "files": [
         {
           "path": "src/components/samples/popover/popover-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "popover-basic",
+      "title": "popover-basic",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/popover"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/popover/popover-basic.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-variant",
+      "title": "item-variant",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-variant.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-link",
+      "title": "item-link",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-link.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-size",
+      "title": "item-size",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-size.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-group",
+      "title": "item-group",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/avatar",
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "muted-item-group",
+      "title": "muted-item-group",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/muted-item-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-image",
+      "title": "item-image",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-demo",
+      "title": "item-demo",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "outline-item-group",
+      "title": "outline-item-group",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/outline-item-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-dropdown",
+      "title": "item-dropdown",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/avatar",
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/item",
+        "http://localhost:3000/r/menu"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-dropdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-avatar",
+      "title": "item-avatar",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/avatar",
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-avatar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-header",
+      "title": "item-header",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-icon",
+      "title": "item-icon",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/item"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/item/item-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -3633,8 +5719,7 @@
         "http://localhost:3000/r/button",
         "http://localhost:3000/r/card",
         "http://localhost:3000/r/collapsible",
-        "http://localhost:3000/r/field",
-        "http://localhost:3000/r/number-field"
+        "http://localhost:3000/r/field"
       ],
       "type": "registry:block",
       "files": [
@@ -3681,8 +5766,159 @@
       ]
     },
     {
-      "name": "toggle-group-spacing",
-      "title": "toggle-group-spacing",
+      "name": "select-multiple",
+      "title": "select-multiple",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-multiple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "select-with-icon",
+      "title": "select-with-icon",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-with-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "select-disabled",
+      "title": "select-disabled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-disabled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "select-form",
+      "title": "select-form",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/button",
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "select-searchable",
+      "title": "select-searchable",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-searchable.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "select-controlled",
+      "title": "select-controlled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-controlled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "select-demo",
+      "title": "select-demo",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "select-section",
+      "title": "select-section",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "select-with-avatar",
+      "title": "select-with-avatar",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/avatar",
+        "http://localhost:3000/r/select"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/select/select-with-avatar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-sizes",
+      "title": "toggle-sizes",
       "extends": "none",
       "dependencies": [
         "@tabler/icons-react"
@@ -3693,7 +5929,91 @@
       "type": "registry:block",
       "files": [
         {
-          "path": "src/components/samples/toggle/toggle-group-spacing.tsx",
+          "path": "src/components/samples/toggle/toggle-sizes.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-disabled",
+      "title": "toggle-disabled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/toggle"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toggle/toggle-disabled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-controlled",
+      "title": "toggle-controlled",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/toggle"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toggle/toggle-controlled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-disabled",
+      "title": "toggle-group-disabled",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/toggle"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toggle/toggle-group-disabled.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-vertical",
+      "title": "toggle-group-vertical",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/toggle"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toggle/toggle-group-vertical.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-sizes",
+      "title": "toggle-group-sizes",
+      "extends": "none",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/toggle"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toggle/toggle-group-sizes.tsx",
           "type": "registry:component"
         }
       ]
@@ -3746,6 +6066,24 @@
       "files": [
         {
           "path": "src/components/samples/toggle/toggle-demo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-controlled",
+      "title": "toggle-group-controlled",
+      "extends": "none",
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/toggle"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "src/components/samples/toggle/toggle-group-controlled.tsx",
           "type": "registry:component"
         }
       ]
@@ -3897,8 +6235,8 @@
       ],
       "registryDependencies": [
         "http://localhost:3000/r/autocomplete",
-        "http://localhost:3000/r/list-box",
-        "http://localhost:3000/r/search-field"
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/list-box"
       ],
       "type": "registry:block",
       "files": [
@@ -3915,8 +6253,8 @@
       "dependencies": [],
       "registryDependencies": [
         "http://localhost:3000/r/autocomplete",
-        "http://localhost:3000/r/list-box",
-        "http://localhost:3000/r/search-field"
+        "http://localhost:3000/r/field",
+        "http://localhost:3000/r/list-box"
       ],
       "type": "registry:block",
       "files": [
@@ -3936,9 +6274,9 @@
       ],
       "registryDependencies": [
         "http://localhost:3000/r/autocomplete",
+        "http://localhost:3000/r/field",
         "http://localhost:3000/r/menu",
-        "http://localhost:3000/r/popover",
-        "http://localhost:3000/r/text-field"
+        "http://localhost:3000/r/popover"
       ],
       "type": "registry:block",
       "files": [
@@ -3976,7 +6314,7 @@
       "dependencies": [],
       "registryDependencies": [
         "http://localhost:3000/r/autocomplete",
-        "http://localhost:3000/r/search-field",
+        "http://localhost:3000/r/field",
         "http://localhost:3000/r/table"
       ],
       "type": "registry:block",
@@ -3997,8 +6335,7 @@
       "registryDependencies": [
         "http://localhost:3000/r/autocomplete",
         "http://localhost:3000/r/field",
-        "http://localhost:3000/r/grid-list",
-        "http://localhost:3000/r/search-field"
+        "http://localhost:3000/r/grid-list"
       ],
       "type": "registry:block",
       "files": [
@@ -4428,19 +6765,19 @@
       "files": [
         {
           "path": "src/components/blocks/dashboard-01/page.tsx",
-          "content": "import { Skeleton } from \"@/components/ui/skeleton\"\n\nexport default function Page() {\n  return (\n    <div className=\"flex flex-1 flex-col gap-4 p-4\">\n      <div className=\"grid auto-rows-min gap-4 md:grid-cols-3\">\n        <Skeleton className=\"aspect-video\" />\n        <Skeleton className=\"aspect-video\" />\n        <Skeleton className=\"aspect-video\" />\n      </div>\n      <Skeleton className=\"min-h-screen flex-1 md:min-h-min\" />\n    </div>\n  )\n}\n",
+          "content": "import { Skeleton } from '@/components/ui/skeleton'\n\nexport default function Page() {\n  return (\n    <div className='flex flex-1 flex-col gap-4 p-4'>\n      <div className='grid auto-rows-min gap-4 md:grid-cols-3'>\n        <Skeleton className='aspect-video' />\n        <Skeleton className='aspect-video' />\n        <Skeleton className='aspect-video' />\n      </div>\n      <Skeleton className='min-h-screen flex-1 md:min-h-min' />\n    </div>\n  )\n}\n",
           "type": "registry:page",
           "target": "app/dashboard/page.tsx"
         },
         {
           "path": "src/components/blocks/dashboard-01/layout.tsx",
-          "content": "import type { CSSProperties, PropsWithChildren } from \"react\"\nimport { AppHeader } from \"@/components/blocks/dashboard-01/components/app-header\"\nimport { AppSidebar } from \"@/components/blocks/dashboard-01/components/app-sidebar\"\nimport { SidebarInset, SidebarProvider } from \"@/components/ui/sidebar\"\n\nexport default function Layout({ children }: PropsWithChildren) {\n  return (\n    <SidebarProvider\n      style={\n        {\n          \"--sidebar-width\": \"calc(var(--spacing) * 72)\",\n          \"--header-height\": \"calc(var(--spacing) * 12)\"\n        } as CSSProperties\n      }\n    >\n      <AppSidebar />\n      <SidebarInset>\n        <AppHeader />\n        {children}\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}\n",
+          "content": "import type { CSSProperties, PropsWithChildren } from 'react'\n\nimport { AppHeader } from '@/components/blocks/dashboard-01/components/app-header'\nimport { AppSidebar } from '@/components/blocks/dashboard-01/components/app-sidebar'\nimport { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'\n\nexport default function Layout({ children }: PropsWithChildren) {\n  return (\n    <SidebarProvider\n      style={\n        {\n          '--sidebar-width': 'calc(var(--spacing) * 72)',\n          '--header-height': 'calc(var(--spacing) * 12)',\n        } as CSSProperties\n      }\n    >\n      <AppSidebar />\n      <SidebarInset>\n        <AppHeader />\n        {children}\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}\n",
           "type": "registry:page",
           "target": "app/dashboard/layout.tsx"
         },
         {
           "path": "src/components/blocks/dashboard-01/components/nav-main.tsx",
-          "content": "'use client'\n\nimport { IconCirclePlus, IconMail } from '@tabler/icons-react';\n\nimport { Sidebar } from '@/components/ui/sidebar';\n\nimport type { NavItem } from './data';\n\nexport function NavMain({ items }: { items: NavItem[] }) {\n  return (\n    <Sidebar.Group>\n      <Sidebar.Item textValue='Quick Create' key='quick-create' href='#'>\n        <Sidebar.ItemContent>\n          <Sidebar.Link>\n            <IconCirclePlus />\n            <span>Quick Create</span>\n          </Sidebar.Link>\n          <Sidebar.ItemAction>\n            <IconMail />\n            <span className='sr-only'>Inbox</span>\n          </Sidebar.ItemAction>\n        </Sidebar.ItemContent>\n      </Sidebar.Item>\n      {items.map((item) => (\n        <Sidebar.Item textValue={item.title} key={item.title} href={item.items ? undefined : item.url}>\n          <Sidebar.ItemContent>\n            <Sidebar.Link>\n              {item.icon && <item.icon />}\n              <span>{item.title}</span>\n            </Sidebar.Link>\n          </Sidebar.ItemContent>\n          {item.items?.map((subItem) => (\n            <Sidebar.Item textValue={subItem.title} key={subItem.title} href={subItem.url}>\n              <Sidebar.ItemContent>\n                <Sidebar.Link>\n                  {subItem.icon && <subItem.icon />}\n                  <span>{subItem.title}</span>\n                </Sidebar.Link>\n              </Sidebar.ItemContent>\n            </Sidebar.Item>\n          ))}\n        </Sidebar.Item>\n      ))}\n    </Sidebar.Group>\n  )\n}\n",
+          "content": "'use client'\n\nimport { IconCirclePlus, IconMail } from '@tabler/icons-react'\n\nimport { Sidebar } from '@/components/ui/sidebar'\n\nimport type { NavItem } from './data'\n\nexport function NavMain({ items }: { items: NavItem[] }) {\n  return (\n    <Sidebar.Group>\n      <Sidebar.Item textValue='Quick Create' key='quick-create' href='#'>\n        <Sidebar.ItemContent>\n          <Sidebar.Link>\n            <IconCirclePlus />\n            <span>Quick Create</span>\n          </Sidebar.Link>\n          <Sidebar.ItemAction>\n            <IconMail />\n            <span className='sr-only'>Inbox</span>\n          </Sidebar.ItemAction>\n        </Sidebar.ItemContent>\n      </Sidebar.Item>\n      {items.map((item) => (\n        <Sidebar.Item textValue={item.title} key={item.title} href={item.items ? undefined : item.url}>\n          <Sidebar.ItemContent>\n            <Sidebar.Link>\n              {item.icon && <item.icon />}\n              <span>{item.title}</span>\n            </Sidebar.Link>\n          </Sidebar.ItemContent>\n          {item.items?.map((subItem) => (\n            <Sidebar.Item textValue={subItem.title} key={subItem.title} href={subItem.url}>\n              <Sidebar.ItemContent>\n                <Sidebar.Link>\n                  {subItem.icon && <subItem.icon />}\n                  <span>{subItem.title}</span>\n                </Sidebar.Link>\n              </Sidebar.ItemContent>\n            </Sidebar.Item>\n          ))}\n        </Sidebar.Item>\n      ))}\n    </Sidebar.Group>\n  )\n}\n",
           "type": "registry:component"
         },
         {
@@ -4510,7 +6847,7 @@
       "files": [
         {
           "path": "src/components/blocks/landing-page-01/page.tsx",
-          "content": "import { Skeleton } from \"@/components/ui/skeleton\"\n\nexport default function NavbarDemo() {\n  return (\n    <div className=\"flex flex-1 flex-col gap-4 p-4\">\n      <div className=\"grid auto-rows-min gap-4 md:grid-cols-3\">\n        <Skeleton className=\"aspect-video\" />\n        <Skeleton className=\"aspect-video\" />\n        <Skeleton className=\"aspect-video\" />\n      </div>\n      <Skeleton className=\"min-h-screen flex-1 md:min-h-full\" />\n    </div>\n  )\n}\n",
+          "content": "import { Skeleton } from '@/components/ui/skeleton'\n\nexport default function NavbarDemo() {\n  return (\n    <div className='flex flex-1 flex-col gap-4 p-4'>\n      <div className='grid auto-rows-min gap-4 md:grid-cols-3'>\n        <Skeleton className='aspect-video' />\n        <Skeleton className='aspect-video' />\n        <Skeleton className='aspect-video' />\n      </div>\n      <Skeleton className='min-h-screen flex-1 md:min-h-full' />\n    </div>\n  )\n}\n",
           "type": "registry:page",
           "target": "app/dashboard/page.tsx"
         },

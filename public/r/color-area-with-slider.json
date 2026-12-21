@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-area-with-slider",
+  "title": "color-area-with-slider",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-area/color-area-with-slider.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\nimport { parseColor } from 'react-aria-components/ColorArea'\n\nimport { ColorArea, ColorSlider } from '@/components/ui/colors'\n\nexport default function ColorAreaWithSliderDemo() {\n  const [color, setColor] = useState(parseColor('hsl(50, 100%, 50%)'))\n\n  return (\n    <div className='flex w-full flex-col gap-y-2'>\n      <ColorArea onChange={setColor} value={color} xChannel='saturation' yChannel='lightness' />\n      <ColorSlider label='Color' channel='hue' defaultValue='hsl(0, 100%, 50%)' onChange={setColor} value={color} />\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

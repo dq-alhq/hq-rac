@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "select-form",
+  "title": "select-form",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/field",
+    "http://localhost:3000/r/select"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/select/select-form.tsx",
+      "content": "'use client'\n\nimport { Button } from '@/components/ui/button'\nimport { Form } from '@/components/ui/field'\nimport { Select } from '@/components/ui/select'\n\nconst software = [\n  { id: 1, name: 'Photoshop' },\n  { id: 2, name: 'Illustrator' },\n  { id: 3, name: 'InDesign' },\n  { id: 4, name: 'After Effects' },\n  { id: 5, name: 'Premiere Pro' },\n]\n\nexport default () => {\n  return (\n    <Form\n      className='w-full'\n      onSubmit={(e) => {\n        e.preventDefault()\n        const formData = new FormData(e.currentTarget)\n        alert(`${formData.get('software')} ${formData.getAll('softwares')}`)\n      }}\n    >\n      <Select name='software' isRequired placeholder='Select a software' label='Multimedia software' items={software}>\n        {(item) => (\n          <Select.Item id={item.id} textValue={item.name}>\n            {item.name}\n          </Select.Item>\n        )}\n      </Select>\n      <Select\n        name='softwares'\n        isRequired\n        selectionMode='multiple'\n        placeholder='Select softwares'\n        label='Multimedia softwares'\n        items={software}\n      >\n        {(item) => (\n          <Select.Item id={item.id} textValue={item.name}>\n            {item.name}\n          </Select.Item>\n        )}\n      </Select>\n      <Button type='submit'>Submit</Button>\n    </Form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

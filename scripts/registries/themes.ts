@@ -8,14 +8,14 @@ import { parseCssToThemeProps } from '../generate-theme-presets'
 const themesDir = path.join(process.cwd(), 'src', 'lib', 'themes', 'presets')
 
 async function getThemes() {
-    const themes: string[] = []
-    const files = await fs.readdir(themesDir)
-    for (const file of files) {
-        if (file.endsWith('.css')) {
-            themes.push(file)
-        }
+  const themes: string[] = []
+  const files = await fs.readdir(themesDir)
+  for (const file of files) {
+    if (file.endsWith('.css')) {
+      themes.push(file)
     }
-    return themes
+  }
+  return themes
 }
 
 const themeRegistries: RegistryItem[] = []
@@ -23,14 +23,14 @@ const themeRegistries: RegistryItem[] = []
 const themes = await getThemes()
 
 for (const theme of themes) {
-    const content = await fs.readFile(path.join(themesDir, theme), 'utf8').then(parseCssToThemeProps)
+  const content = await fs.readFile(path.join(themesDir, theme), 'utf8').then(parseCssToThemeProps)
 
-    themeRegistries.push({
-        name: theme.replace('.css', ''),
-        title: theme.replace('.css', ''),
-        cssVars: content,
-        type: 'registry:theme',
-    })
+  themeRegistries.push({
+    name: theme.replace('.css', ''),
+    title: theme.replace('.css', ''),
+    cssVars: content,
+    type: 'registry:theme',
+  })
 }
 
 export { themeRegistries }

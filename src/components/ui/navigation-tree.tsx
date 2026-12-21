@@ -55,17 +55,19 @@ function NavContent(props: { children?: ReactNode }) {
         <>
           {level > 1 && <div className='absolute -left-2 h-8.5 w-px shrink-0 bg-border' />}
           {props.children}
-          <Button
-            slot='chevron'
-            isDisabled={!hasChildItems}
-            className='flex size-8 shrink-0 cursor-default items-center justify-center rounded-lg border-0 bg-transparent p-0 -outline-offset-2 [-webkit-tap-highlight-color:transparent]'
-          >
-            <IconChevronRight
-              aria-hidden
-              data-expanded={isExpanded ? '' : undefined}
-              className='size-4 transition-transform duration-200 ease-in-out data-expanded:rotate-90'
-            />
-          </Button>
+          {hasChildItems && (
+            <Button
+              slot='chevron'
+              isDisabled={!hasChildItems}
+              className='flex size-8 shrink-0 cursor-default items-center justify-center rounded-lg border-0 bg-transparent p-0 -outline-offset-2 [-webkit-tap-highlight-color:transparent]'
+            >
+              <IconChevronRight
+                aria-hidden
+                data-expanded={isExpanded ? '' : undefined}
+                className='size-4 transition-transform duration-200 ease-in-out data-expanded:rotate-90'
+              />
+            </Button>
+          )}
         </>
       )}
     </AriaNavigationTreeItemContent>

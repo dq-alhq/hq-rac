@@ -1,0 +1,60 @@
+---
+title: Toast
+description: A non-intrusive, auto-dismissable notification component used to display brief status updates, alerts, or confirmation messages.
+references: ['https://react-aria.adobe.com/Toast']
+published: true
+status: alpha
+---
+
+<Demo component='toast/toast-demo' />
+
+## Installation
+
+<Install component='toast' />
+
+## Usage
+
+```tsx
+import { toast } from '@/components/ui/toast'
+```
+
+```tsx
+toast('Event created', { description: 'Sunday, December 3 at 9:00 AM' })
+```
+
+## Action
+
+Pass button props with `actionProps` to render an action.
+
+```tsx
+const id = toast('Delete items?', {
+  description: 'This action cannot be undone.',
+  actionLabel: (
+    <>
+      <IconArrowBackUp /> Undo
+    </>
+  ),
+  onAction: () => {
+    undone = true
+    toast.dismiss(id)
+    toast.success('Items restored.')
+  },
+  onClose: () => {
+    if (!undone) {
+      toast.success('Items deleted successfully!')
+    }
+  },
+})
+```
+
+<Demo component='toast/toast-action' />
+
+## Timeout
+
+To set a timeout on a toast, use the `timeout` prop. Set it to `0` to disable the timeout.
+
+<Demo component='toast/toast-timeout' />
+
+## API Reference
+
+See the [React Aria Toast](https://react-aria.adobe.com/Toast#api) for details.

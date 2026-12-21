@@ -10,7 +10,7 @@ export default () => {
       <Button aria-label='Settings' variant='secondary' size='icon'>
         <IconSettings />
       </Button>
-      <Popover.Content className='flex flex-col gap-2 p-4' showArrow>
+      <Popover.Content className='gap-2 p-4' showArrow>
         <Switch defaultSelected>Wi-Fi</Switch>
         <Switch defaultSelected>Bluetooth</Switch>
         <Switch>Mute</Switch>

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "switch-basic",
+  "title": "switch-basic",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/switch"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/switch/switch-basic.tsx",
+      "content": "import { Switch } from '@/components/ui/switch'\n\nexport default () => {\n  return <Switch>Dark Mode</Switch>\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

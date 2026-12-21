@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "combobox-form",
+  "title": "combobox-form",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/combobox",
+    "http://localhost:3000/r/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/combobox/combobox-form.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Combobox } from '@/components/ui/combobox'\nimport { Form } from '@/components/ui/field'\n\nconst distros = [\n  { id: 'ubuntu', name: 'Ubuntu' },\n  { id: 'debian', name: 'Debian' },\n  { id: 'linux-mint', name: 'Linux Mint' },\n  { id: 'fedora', name: 'Fedora' },\n  { id: 'arch-linux', name: 'Arch Linux' },\n  { id: 'manjaro', name: 'Manjaro' },\n  { id: 'pop-os', name: 'Pop!_OS' },\n  { id: 'zorin-os', name: 'Zorin OS' },\n  { id: 'elementary-os', name: 'elementary OS' },\n  { id: 'kali-linux', name: 'Kali Linux' },\n  { id: 'linux-mint-debian-edition', name: 'LMDE' },\n  { id: 'opensuse-leap', name: 'openSUSE Leap' },\n  { id: 'opensuse-tumbleweed', name: 'openSUSE Tumbleweed' },\n  { id: 'endeavouros', name: 'EndeavourOS' },\n  { id: 'garuda-linux', name: 'Garuda Linux' },\n  { id: 'rocky-linux', name: 'Rocky Linux' },\n  { id: 'alma-linux', name: 'AlmaLinux' },\n  { id: 'centos-stream', name: 'CentOS Stream' },\n  { id: 'red-hat-enterprise-linux', name: 'Red Hat Enterprise Linux' },\n  { id: 'alpine-linux', name: 'Alpine Linux' },\n  { id: 'nixos', name: 'NixOS' },\n  { id: 'void-linux', name: 'Void Linux' },\n  { id: 'gentoo', name: 'Gentoo Linux' },\n  { id: 'slackware', name: 'Slackware' },\n  { id: 'mx-linux', name: 'MX Linux' },\n  { id: 'anti-x', name: 'antiX' },\n  { id: 'parrot-os', name: 'Parrot OS' },\n  { id: 'tails', name: 'Tails' },\n  { id: 'deepin', name: 'Deepin' },\n  { id: 'raspberry-pi-os', name: 'Raspberry Pi OS' },\n]\n\nexport default () => {\n  return (\n    <Form\n      onSubmit={(e) => {\n        e.preventDefault()\n        const formData = new FormData(e.currentTarget)\n        alert(`Favorite Distro: ${formData.get('distro')}, Favorite Distros: ${formData.getAll('distros')}`)\n      }}\n    >\n      <Combobox name='distro' items={distros} label='Favorite Distros' placeholder='Select a distro'>\n        {(distro) => (\n          <Combobox.Item key={distro.id} textValue={distro.name}>\n            {distro.name}\n          </Combobox.Item>\n        )}\n      </Combobox>\n      <Combobox\n        name='distros'\n        selectionMode='multiple'\n        items={distros}\n        label='Favorite Distros'\n        placeholder='Select distros'\n      >\n        {(distro) => (\n          <Combobox.Item key={distro.id} textValue={distro.name}>\n            {distro.name}\n          </Combobox.Item>\n        )}\n      </Combobox>\n      <Button type='submit'>Submit</Button>\n    </Form>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

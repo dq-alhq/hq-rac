@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-swatch-picker",
+  "title": "color-swatch-picker",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-swatch-picker.tsx",
+      "content": "import { ColorSwatchPicker, ColorSwatchPickerItem } from '@/components/ui/colors'\n\nexport default function ColorSwatchPickerHexDemo() {\n  return (\n    <ColorSwatchPicker>\n      <ColorSwatchPickerItem color={'#FF0000'} />\n      <ColorSwatchPickerItem color={'#00FF00'} />\n      <ColorSwatchPickerItem color={'#0000FF'} />\n      <ColorSwatchPickerItem color={'#000000'} />\n      <ColorSwatchPickerItem color={'#FFFFFF'} />\n    </ColorSwatchPicker>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

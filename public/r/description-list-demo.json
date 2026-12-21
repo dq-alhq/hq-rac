@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "description-list-demo",
+  "title": "description-list-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/description-list"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/description-list/description-list-demo.tsx",
+      "content": "import { DL } from '@/components/ui/description-list'\n\nexport default () => {\n  return (\n    <DL>\n      <DL.Item term='Invoice Number' details='INV-12345' />\n      <DL.Item term='Invoice Date' details='September 21, 2024' />\n      <DL.Item term='Due Date' details='October 21, 2024' />\n      <DL.Item term='Customer Name' details='John Doe' />\n      <DL.Item term='Total Amount' details='$1,250.00' />\n      <DL.Item term='Status' details='Pending' />\n    </DL>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "menu-checkboxes",
+  "title": "menu-checkboxes",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button",
+    "http://localhost:3000/r/menu"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/menu/menu-checkboxes.tsx",
+      "content": "import { IconBold, IconDots, IconItalic, IconStrikethrough, IconUnderline } from '@tabler/icons-react'\nimport { useState } from 'react'\n\nimport { Button } from '@/components/ui/button'\nimport { Menu, type Selection } from '@/components/ui/menu'\n\nexport default () => {\n  const [selected, setSelected] = useState<Selection>(new Set([]))\n  return (\n    <Menu>\n      <Button aria-label='Actions' variant='secondary'>\n        <IconDots />\n      </Button>\n      <Menu.Content selectionMode='multiple' selectedKeys={selected} onSelectionChange={setSelected}>\n        <Menu.Item id='bold'>\n          <IconBold />\n          Bold\n        </Menu.Item>\n        <Menu.Item id='italic'>\n          <IconItalic />\n          Italic\n        </Menu.Item>\n        <Menu.Item id='underline'>\n          <IconUnderline />\n          Underline\n        </Menu.Item>\n        <Menu.Item id='strikethrough'>\n          <IconStrikethrough />\n          Strikethrough\n        </Menu.Item>\n      </Menu.Content>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "item-size",
+  "title": "item-size",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/item"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/item/item-size.tsx",
+      "content": "import { IconInbox } from '@tabler/icons-react'\n\nimport { Item } from '@/components/ui/item'\n\nexport default () => {\n  return (\n    <div className='flex w-full max-w-md flex-col gap-6'>\n      <Item variant='outline'>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Default Size</Item.Title>\n          <Item.Description>The standard size for most use cases.</Item.Description>\n        </Item.Content>\n      </Item>\n      <Item size='sm' variant='outline'>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Small Size</Item.Title>\n          <Item.Description>A compact size for dense layouts.</Item.Description>\n        </Item.Content>\n      </Item>\n      <Item size='xs' variant='outline'>\n        <Item.Media variant='icon'>\n          <IconInbox />\n        </Item.Media>\n        <Item.Content>\n          <Item.Title>Extra Small Size</Item.Title>\n          <Item.Description>The most compact size available.</Item.Description>\n        </Item.Content>\n      </Item>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

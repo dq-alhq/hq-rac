@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-swatch-picker-hsb-demo",
+  "title": "color-swatch-picker-hsb-demo",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-swatch-picker/color-swatch-picker-hsb-demo.tsx",
+      "content": "import { ColorSwatch, ColorSwatchPicker, ColorSwatchPickerItem } from \"@/components/ui/colors\"\n\nexport default function ColorSwatchPickerHSBDemo() {\n  return (\n    <ColorSwatchPicker>\n      <ColorSwatchPickerItem color={\"hsb(0, 100%, 50%)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n      <ColorSwatchPickerItem color={\"hsb(120, 100%, 50%)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n      <ColorSwatchPickerItem color={\"hsb(240, 100%, 50%)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n      <ColorSwatchPickerItem color={\"hsb(0, 0%, 0%)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n      <ColorSwatchPickerItem color={\"hsb(0, 0%, 100%)\"}>\n        <ColorSwatch />\n      </ColorSwatchPickerItem>\n    </ColorSwatchPicker>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

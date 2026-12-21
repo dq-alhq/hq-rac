@@ -19,18 +19,19 @@ import {
 
 const Accordion = (props: DisclosureGroupProps) => (
   <DisclosureGroup
-    className={composeRenderProps(props.className, (className) => cn('flex w-full flex-col', className))}
     {...props}
+    className={composeRenderProps(props.className, (className) => cn('flex w-full flex-col', className))}
   />
 )
 
 const AccordionItem = (props: DisclosureProps) => (
-  <Disclosure className={cn(props.className, 'not-last:border-b')} {...props} />
+  <Disclosure {...props} className={cn('not-last:border-b', props.className)} />
 )
 
 const AccordionTrigger = ({ children, ...props }: Omit<ButtonProps, 'children'> & { children: ReactNode }) => (
   <Heading className='flex'>
     <Button
+      {...props}
       className={composeRenderProps(props.className, (className) =>
         cn(
           "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 **:[svg]:shrink-0",
@@ -39,7 +40,6 @@ const AccordionTrigger = ({ children, ...props }: Omit<ButtonProps, 'children'> 
       )}
       data-slot='accordion-trigger'
       slot='trigger'
-      {...props}
     >
       {children}
       <IconChevronDown className='pointer-events-none ml-auto shrink-0 text-muted-foreground transition-transform group-aria-expanded/accordion-trigger:rotate-180' />
@@ -47,13 +47,20 @@ const AccordionTrigger = ({ children, ...props }: Omit<ButtonProps, 'children'> 
   </Heading>
 )
 
-const AccordionContent = (props: DisclosurePanelProps) => (
+const AccordionContent = ({ className, children, ...props }: DisclosurePanelProps) => (
   <DisclosurePanel
-    className={composeRenderProps(props.className, (className) =>
-      cn('h-(--disclosure-panel-height) overflow-clip text-sm transition-[height] duration-200', className),
-    )}
     {...props}
-  />
+    className='h-(--disclosure-panel-height) overflow-clip text-sm transition-[height] duration-200'
+  >
+    <div
+      className={cn(
+        'pt-0 pb-2.5 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  </DisclosurePanel>
 )
 
 Accordion.Content = AccordionContent

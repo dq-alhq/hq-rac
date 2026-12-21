@@ -2,14 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-field",
   "title": "number-field",
-  "dependencies": [
-    "@tabler/icons-react",
-    "cn",
-    "react-aria-components"
-  ],
-  "registryDependencies": [
-    "http://localhost:3000/r/field"
-  ],
+  "dependencies": ["@tabler/icons-react", "cn", "react-aria-components"],
+  "registryDependencies": ["http://localhost:3000/r/field"],
   "files": [
     {
       "path": "src/components/ui/number-field.tsx",

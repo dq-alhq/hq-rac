@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Form } from '@/components/ui/field'
-import { TextField } from '@/components/ui/text-field'
+import { TextField } from '@/components/ui/field'
 import { ToggleGroup } from '@/components/ui/toggle'
 
 const spacingOptions = [

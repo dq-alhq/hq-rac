@@ -27,6 +27,7 @@ import {
   ColumnResizer,
   type TableLoadMoreItemProps,
   TableLoadMoreItem as AriaTableLoadMoreItem,
+  type Selection,
 } from 'react-aria-components/Table'
 
 import { Checkbox } from './checkbox'
@@ -82,7 +83,7 @@ function Column(props: ColumnProps) {
       {...props}
       className={cn(
         props.className,
-        'box-border cursor-default text-start text-sm font-semibold focus-within:z-20 last:**:data-[slot=resizer]:hidden [&:hover]:z-20',
+        'box-border cursor-default text-start text-sm font-semibold focus-within:z-20 [&:hover]:z-20',
       )}
     >
       {composeRenderProps(props.children, (children, { allowsSorting, sortDirection }) => (
@@ -126,9 +127,9 @@ function TableHeader<T>(props: TableHeaderProps<T>) {
         'sticky top-0 z-10 h-8 rounded-t-lg border-b bg-muted/50 backdrop-blur-md supports-[-moz-appearance:none]:bg-muted forced-colors:bg-[Canvas]',
       )}
     >
-      {allowsDragging && <Column />}
+      {allowsDragging && <AriaColumn />}
       {selectionBehavior === 'toggle' && (
-        <AriaColumn width={36} minWidth={36} className='box-border cursor-default p-2 text-start text-sm font-semibold'>
+        <AriaColumn className='box-border max-w-10 cursor-default px-2 text-start text-sm font-semibold'>
           {selectionMode === 'multiple' && <Checkbox slot='selection' />}
         </AriaColumn>
       )}
@@ -138,7 +139,12 @@ function TableHeader<T>(props: TableHeaderProps<T>) {
 }
 
 function TableBody<T>(props: TableBodyProps<T>) {
-  return <AriaTableBody {...props} className='data-empty:text-center data-empty:text-sm data-empty:italic' />
+  return (
+    <AriaTableBody
+      {...props}
+      className='**:data-drop-target:h-4 **:data-drop-target:rounded **:data-drop-target:outline-2 **:data-drop-target:-outline-offset-2 data-empty:text-center data-empty:text-sm data-empty:italic'
+    />
+  )
 }
 
 function TableFooter<T>(props: TableFooterProps<T>) {
@@ -152,22 +158,22 @@ function Row<T>({ id, columns, children, ...otherProps }: RowProps<T>) {
     <AriaRow
       id={id}
       {...otherProps}
-      className='group/row relative cursor-default text-sm text-foreground -outline-offset-2 select-none last:rounded-b-lg hover:bg-muted disabled:opacity-50 data-href:cursor-pointer data-pressed:bg-muted data-selected:bg-accent/10 data-selected:hover:bg-accent/20 data-selected:data-pressed:bg-accent/20'
+      className='group/row relative cursor-default text-sm text-foreground -outline-offset-2 select-none last:rounded-b-lg hover:bg-muted disabled:opacity-50 data-href:cursor-pointer data-href:hover:text-accent data-pressed:bg-muted data-selected:bg-accent/10 data-selected:hover:bg-accent/20 data-selected:data-pressed:bg-accent/20'
     >
       {allowsDragging && (
-        <Cell>
+        <AriaCell className='border-b px-2 group-last/row:border-b-0 group-data-selected/row:border-accent/20 group-last/row:first:rounded-bl-lg group-last/row:last:rounded-br-lg'>
           <Button
             slot='drag'
             className="[[draggable=true]]:cursor-grab [[draggable=true]]:[-webkit-user-drag:element] [[draggable=true]]:not-[@media_((hover:hover)_and_(pointer:fine))]:before:absolute [[draggable=true]]:not-[@media_((hover:hover)_and_(pointer:fine))]:before:inset-0 [[draggable=true]]:not-[@media_((hover:hover)_and_(pointer:fine))]:before:content-[''] [[draggable=true]]:data-pressed:cursor-grabbing"
           >
             <IconGripHorizontal aria-hidden className='size-4 text-muted-foreground forced-colors:text-[ButtonText]' />
           </Button>
-        </Cell>
+        </AriaCell>
       )}
       {selectionBehavior === 'toggle' && (
-        <Cell>
+        <AriaCell className='border-b px-2 group-last/row:border-b-0 group-data-selected/row:border-accent/20 group-last/row:first:rounded-bl-lg group-last/row:last:rounded-br-lg'>
           <Checkbox slot='selection' />
-        </Cell>
+        </AriaCell>
       )}
       <Collection items={columns}>{children}</Collection>
     </AriaRow>
@@ -175,6 +181,13 @@ function Row<T>({ id, columns, children, ...otherProps }: RowProps<T>) {
 }
 
 function Cell(props: CellProps) {
+  const textValue =
+    props.textValue ||
+    (typeof props.children === 'string'
+      ? props.children
+      : Array.isArray(props.children)
+        ? props.children.find((child): child is string => typeof child === 'string')
+        : undefined)
   return (
     <AriaCell
       {...props}
@@ -182,6 +195,7 @@ function Cell(props: CellProps) {
       style={({ hasChildItems, isTreeColumn, level }) => ({
         paddingInlineStart: isTreeColumn ? 4 + (hasChildItems ? 0 : 20) + (level - 1) * 16 : undefined,
       })}
+      textValue={textValue}
     >
       {composeRenderProps(props.children, (children, { hasChildItems, isTreeColumn, isExpanded }) => (
         <>
@@ -191,9 +205,9 @@ function Cell(props: CellProps) {
               className='shrink-0 cursor-default border-0 bg-transparent p-0 pr-1 align-middle [-webkit-tap-highlight-color:transparent]'
             >
               <IconChevronRight
-                data-expanded={isExpanded}
                 aria-hidden
-                className='size-4.5 text-muted-foreground transition-transform duration-200 ease-in-out data-expanded:rotate-90'
+                data-expanded={isExpanded}
+                className='size-4 text-muted-foreground transition-transform duration-200 ease-in-out data-[expanded=true]:rotate-90'
               />
             </Button>
           )}
@@ -224,3 +238,4 @@ Table.Head = Column
 Table.LoadMore = TableLoadMoreItem
 
 export { Table, Column, TableHeader, TableBody, TableFooter, Row, Cell, TableLoadMoreItem }
+export type { Selection }

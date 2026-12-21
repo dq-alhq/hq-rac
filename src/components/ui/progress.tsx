@@ -40,8 +40,15 @@ function ProgressBar({ label, showOutput, ...props }: ProgressBarProps) {
             </div>
           )}
           <div className='relative h-2 max-w-full overflow-hidden rounded-full bg-input outline-1 -outline-offset-1 outline-transparent'>
+            <style>{`
+                    @keyframes progress-slide {
+                      0% { inset-inline-start: 0% }
+                      50% { inset-inline-start: 100% }
+                      100% { inset-inline-start: 0% }
+                    }
+                  `}</style>
             <div
-              className={`absolute top-0 h-full rounded-full bg-primary forced-colors:bg-[Highlight] ${isIndeterminate ? 'left-full animate-in duration-1000 ease-out repeat-infinite slide-in-from-left-[20rem]' : 'left-0'}`}
+              className={`absolute top-0 h-full rounded-full bg-primary transition-[width] forced-colors:bg-[Highlight] ${isIndeterminate ? 'animate-[progress-slide_2000ms_ease-in-out_infinite]' : 'left-0'}`}
               style={{ width: (isIndeterminate ? 40 : percentage) + '%' }}
             />
           </div>

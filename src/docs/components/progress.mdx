@@ -1,0 +1,85 @@
+---
+title: Progress
+description: Progress show either determinate or indeterminate progress of an operation over time.
+references: ['https://react-aria.adobe.com/ProgressBar#api']
+published: true
+---
+
+<Demo component='progress/progress-demo' />
+
+## Installation
+
+<Install component='progress' />
+
+## Examples
+
+## Usage
+
+### Progress Bar
+
+```tsx showLineNumbers
+import { ProgressBar } from '@/components/ui/progress'
+```
+
+```tsx showLineNumbers
+<ProgressBar value={33} />
+```
+
+### Progress Circle
+
+```tsx showLineNumbers
+import { ProgressCircle } from '@/components/ui/progress'
+```
+
+```tsx showLineNumbers
+<ProgressCircle value={33} />
+```
+
+### Progress List
+
+```tsx showLineNumbers
+import { ProgressList } from '@/components/ui/progress'
+```
+
+```tsx showLineNumbers
+<ProgressList aria-label='Checkout'>
+  <ProgressList.Item id='cart'>Cart</ProgressList.Item>
+  <ProgressList.Item id='shipping'>Shipping</ProgressList.Item>
+  <ProgressList.Item id='payment'>Payment</ProgressList.Item>
+  <ProgressList.Item id='review'>Review</ProgressList.Item>
+</ProgressList>
+```
+
+### With label and value
+
+Use `label` and `showOutput` to add a label and value display.
+
+```tsx showLineNumbers
+import { ProgressBar } from '@/components/ui/progress'
+
+;<ProgressBar label='Usage' value={56} showOutput />
+```
+
+## Examples
+
+### Progress Bar
+
+<Demo component='progress/progress-bar' />
+
+### Progress Circle
+
+<Demo component='progress/progress-circle' />
+
+### Progress List
+
+<Demo component='progress/progress-list' />
+
+### Controlled
+
+`<ProgressBar>` and `<ProgressCircle>` can be controlled using the `value` prop.
+
+<Demo component='progress/progress-controlled' />
+
+## API Reference
+
+See the [React Aria Progress](https://react-aria.adobe.com/ProgressBar#api) documentation.

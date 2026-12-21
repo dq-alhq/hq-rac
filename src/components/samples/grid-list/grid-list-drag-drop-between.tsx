@@ -186,11 +186,10 @@ function Column({ list, status }: ColumnProps) {
       </header>
       <GridList
         aria-label={status}
-        className='h-80 gap-2 rounded-xl border'
+        className='gap-2 rounded-xl border'
         dragAndDropHooks={dragAndDropHooks}
         items={items}
         renderEmptyState={() => 'No tasks.'}
-        selectionMode='multiple'
       >
         {(item) => (
           <GridList.Item textValue={item.title}>
@@ -198,7 +197,7 @@ function Column({ list, status }: ColumnProps) {
               <span className='font-semibold'>{item.title}</span>
               <span className='text-sm text-muted-foreground'>{item.description}</span>
               <div className='flex items-center gap-2'>
-                <img src={item.avatar} alt={item.assignee} className='h-6 w-6 rounded-full object-cover' />
+                <img src={item.avatar} alt={item.assignee} className='size-6 rounded-full object-cover' />
                 <span className='text-sm text-muted-foreground'>{item.assignee}</span>
               </div>
             </div>

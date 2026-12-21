@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "color-field-controlled",
+  "title": "color-field-controlled",
+  "dependencies": [
+    "react-aria-components"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/colors"
+  ],
+  "files": [
+    {
+      "path": "src/components/samples/colors/color-field/color-field-controlled.tsx",
+      "content": "'use client'\n\nimport { useState } from 'react'\nimport { type Color, parseColor } from 'react-aria-components/ColorField'\n\nimport { ColorField } from '@/components/ui/colors'\n\nexport default function ColorFieldDemo() {\n  const [color, setColor] = useState<Color | null>(parseColor('hsl(0, 100%, 50%)'))\n  return (\n    <div className='flex flex-col gap-2'>\n      <ColorField label='Color' onChange={setColor} value={color} />\n      <pre className='text-xs'>{JSON.stringify({ color }, null, 2)}</pre>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}
