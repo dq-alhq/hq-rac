@@ -18,7 +18,7 @@ function getDeps(content: string) {
   const replacement = [
     { from: 'motion/react', to: 'motion' },
     { from: 'recharts', to: 'recharts' },
-    { from: 'react-aria-components', to: 'react-aria-components' },
+    { from: 'react-aria', to: 'react-aria-components' },
   ]
 
   const deps = content

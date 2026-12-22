@@ -5,8 +5,7 @@
   "dependencies": [
     "@tabler/icons-react",
     "cn",
-    "react-aria-components",
-    "react-aria/chain"
+    "react-aria-components"
   ],
   "registryDependencies": [
     "http://localhost:3000/r/button"

@@ -4,7 +4,7 @@
   "name": "calendar-controlled",
   "title": "calendar-controlled",
   "dependencies": [
-    "react-aria/useDateFormatter"
+    "react-aria-components"
   ],
   "registryDependencies": [
     "http://localhost:3000/r/calendar"
