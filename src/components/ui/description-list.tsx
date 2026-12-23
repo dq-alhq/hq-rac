@@ -30,9 +30,9 @@ const ListItem = ({ term, details, ...props }: FragmentProps & { term: string; d
 const DT = ({ className, ref, ...props }: ComponentProps<'dt'>) => {
   return (
     <dt
+      {...props}
       ref={ref}
       className={cn('col-start-1 border-t text-muted-foreground first:border-none', className)}
-      {...props}
     />
   )
 }

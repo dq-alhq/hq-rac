@@ -21,10 +21,10 @@ export interface DisclosureProps extends AriaDisclosureProps {
 function Collapsible(props: DisclosureProps) {
   return (
     <AriaDisclosure
+      {...props}
       className={composeRenderProps(props.className, (className) =>
         cn('group/collapsible disabled:**:text-muted-foreground', className),
       )}
-      {...props}
     />
   )
 }

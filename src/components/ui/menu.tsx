@@ -64,13 +64,19 @@ function MenuContent<T>(
       <AriaMenuContent
         renderEmptyState={() => 'No items found...'}
         {...props}
-        className='overflow-auto p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)] data-empty:pb-2 data-empty:text-center data-empty:text-sm data-empty:text-muted-foreground'
+        className={cn(
+          'overflow-auto p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)] data-empty:pb-2 data-empty:text-center data-empty:text-sm data-empty:text-muted-foreground',
+          props.className,
+        )}
       />
     </Autocomplete>
   ) : (
     <AriaMenuContent
       {...props}
-      className='overflow-auto p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)] data-empty:pb-2 data-empty:text-center data-empty:text-sm data-empty:text-muted-foreground'
+      className={cn(
+        'overflow-auto p-1 outline-hidden [clip-path:inset(0_0_0_0_round_.75rem)] data-empty:pb-2 data-empty:text-center data-empty:text-sm data-empty:text-muted-foreground',
+        props.className,
+      )}
     />
   )
 }

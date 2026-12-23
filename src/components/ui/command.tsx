@@ -49,7 +49,7 @@ function Command<T>(props: CommandProps<T>) {
       data-slot='popover'
       showCloseButton={false}
     >
-      <MenuContent isSearchable {...props} renderEmptyState={() => 'No results found.'} />
+      <MenuContent isSearchable {...props} className='max-h-[50vh]' renderEmptyState={() => 'No results found.'} />
     </DialogContent>
   )
 }

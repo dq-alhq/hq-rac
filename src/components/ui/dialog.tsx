@@ -71,40 +71,40 @@ const DialogHeader = ({ className, ...props }: ComponentProps<'div'>) => (
 
 const DialogFooter = ({ className, ...props }: ComponentProps<'div'>) => (
   <div
+    {...props}
     className={cn(
       '-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end',
       className,
     )}
     data-slot='dialog-footer'
-    {...props}
   />
 )
 
 const DialogTitle = ({ className, ...props }: Omit<ComponentProps<typeof Heading>, 'slot'>) => (
   <Heading
+    {...props}
     className={cn('text-base leading-none font-medium', className)}
     data-slot='dialog-title'
     slot='title'
-    {...props}
   />
 )
 
 const DialogDescription = ({ className, ...props }: Omit<ComponentProps<'div'>, 'slot'>) => (
   <p
+    {...props}
     className={cn(
       'text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',
       className,
     )}
     data-slot='dialog-description'
-    {...props}
   />
 )
 
 const DialogBody = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
   <div
+    {...props}
     className={cn('isolate -mx-4 -mb-4 flex-1 overflow-auto rounded-b-xl border-t p-4 will-change-scroll', className)}
     data-slot='dialog-body'
-    {...props}
   />
 )
 

@@ -43,16 +43,13 @@ const TableContext = createContext<TableProps>({
 
 const useTableContext = () => use(TableContext)
 
-function Table(props: TableProps) {
+function Table({ className, ...props }: TableProps) {
   return (
     <TableContext.Provider value={{ allowResize: props.allowResize }}>
       {props.allowResize ? (
         <ResizableTableContainer
           onScroll={props.onScroll}
-          className={cn(
-            'relative box-border max-h-80 w-full overflow-auto rounded-lg border border-border',
-            props.className,
-          )}
+          className={cn('relative box-border max-h-80 w-full overflow-auto rounded-lg border border-border', className)}
         >
           <AriaTable
             {...props}
@@ -61,10 +58,7 @@ function Table(props: TableProps) {
         </ResizableTableContainer>
       ) : (
         <div
-          className={cn(
-            'relative box-border max-h-80 w-full overflow-auto rounded-lg border border-border',
-            props.className,
-          )}
+          className={cn('relative box-border max-h-80 w-full overflow-auto rounded-lg border border-border', className)}
         >
           <AriaTable
             {...props}
@@ -82,8 +76,8 @@ function Column(props: ColumnProps) {
     <AriaColumn
       {...props}
       className={cn(
-        props.className,
         'box-border cursor-default text-start text-sm font-semibold focus-within:z-20 [&:hover]:z-20',
+        props.className,
       )}
     >
       {composeRenderProps(props.children, (children, { allowsSorting, sortDirection }) => (
@@ -123,8 +117,8 @@ function TableHeader<T>(props: TableHeaderProps<T>) {
     <AriaTableHeader
       {...props}
       className={cn(
-        props.className,
         'sticky top-0 z-10 h-8 rounded-t-lg border-b bg-muted/50 backdrop-blur-md supports-[-moz-appearance:none]:bg-muted forced-colors:bg-[Canvas]',
+        props.className,
       )}
     >
       {allowsDragging && <AriaColumn />}
@@ -142,23 +136,29 @@ function TableBody<T>(props: TableBodyProps<T>) {
   return (
     <AriaTableBody
       {...props}
-      className='**:data-drop-target:h-4 **:data-drop-target:rounded **:data-drop-target:outline-2 **:data-drop-target:-outline-offset-2 data-empty:text-center data-empty:text-sm data-empty:italic'
+      className={cn(
+        '**:data-drop-target:h-4 **:data-drop-target:rounded **:data-drop-target:outline-2 **:data-drop-target:-outline-offset-2 data-empty:text-center data-empty:text-sm data-empty:italic',
+        props.className,
+      )}
     />
   )
 }
 
 function TableFooter<T>(props: TableFooterProps<T>) {
-  return <AriaTableFooter {...props} className='bg-muted font-bold' />
+  return <AriaTableFooter {...props} className={cn('bg-muted font-bold', props.className)} />
 }
 
-function Row<T>({ id, columns, children, ...otherProps }: RowProps<T>) {
+function Row<T>({ id, columns, children, className, ...otherProps }: RowProps<T>) {
   const { selectionBehavior, allowsDragging } = useTableOptions()
 
   return (
     <AriaRow
       id={id}
       {...otherProps}
-      className='group/row relative cursor-default text-sm text-foreground -outline-offset-2 select-none last:rounded-b-lg hover:bg-muted disabled:opacity-50 data-href:cursor-pointer data-href:hover:text-accent data-pressed:bg-muted data-selected:bg-accent/10 data-selected:hover:bg-accent/20 data-selected:data-pressed:bg-accent/20'
+      className={cn(
+        'group/row relative cursor-default text-sm text-foreground -outline-offset-2 select-none last:rounded-b-lg hover:bg-muted disabled:opacity-50 data-href:cursor-pointer data-href:hover:text-accent data-pressed:bg-muted data-selected:bg-accent/10 data-selected:hover:bg-accent/20 data-selected:data-pressed:bg-accent/20',
+        className,
+      )}
     >
       {allowsDragging && (
         <AriaCell className='border-b px-2 group-last/row:border-b-0 group-data-selected/row:border-accent/20 group-last/row:first:rounded-bl-lg group-last/row:last:rounded-br-lg'>
@@ -191,7 +191,10 @@ function Cell(props: CellProps) {
   return (
     <AriaCell
       {...props}
-      className='relative box-border truncate border-b p-2 -outline-offset-2 [-webkit-tap-highlight-color:transparent] group-last/row:border-b-0 group-data-selected/row:border-accent/20 group-last/row:first:rounded-bl-lg group-last/row:last:rounded-br-lg [:is(:has(+[data-selected])_*)]:border-accent/20'
+      className={cn(
+        'relative box-border truncate border-b p-2 -outline-offset-2 [-webkit-tap-highlight-color:transparent] group-last/row:border-b-0 group-data-selected/row:border-accent/20 group-last/row:first:rounded-bl-lg group-last/row:last:rounded-br-lg [:is(:has(+[data-selected])_*)]:border-accent/20',
+        props.className,
+      )}
       style={({ hasChildItems, isTreeColumn, level }) => ({
         paddingInlineStart: isTreeColumn ? 4 + (hasChildItems ? 0 : 20) + (level - 1) * 16 : undefined,
       })}

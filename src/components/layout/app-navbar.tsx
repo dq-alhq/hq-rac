@@ -7,6 +7,7 @@ import { siteConfig } from '@/config/site'
 import { IconApp } from '../icons'
 import { ThemeToggle } from '../theme-toggle'
 import { LinkButton } from '../ui/button'
+import CommandPalette from './command-palette'
 
 export default function AppNavbar() {
   return (
@@ -27,6 +28,7 @@ export default function AppNavbar() {
             </div>
           </div>
           <div className='flex items-center gap-x-1.5'>
+            <CommandPalette />
             <LinkButton size='icon' variant='outline' href={siteConfig.repo.url} rel='noopener' target='_blank'>
               <IconBrandGithub />
             </LinkButton>

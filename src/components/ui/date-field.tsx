@@ -55,11 +55,11 @@ const segmentStyles = cva(
 function DateInput(props: Omit<DateInputProps, 'children'>) {
   return (
     <AriaDateInput
+      {...props}
       className={cn(
         'h-8 min-w-37.5 cursor-text scrollbar-none overflow-x-auto px-3 text-sm leading-8 whitespace-nowrap disabled:cursor-default',
         props.className,
       )}
-      {...props}
     >
       {(segment) => <DateSegment segment={segment} className={segmentStyles} />}
     </AriaDateInput>

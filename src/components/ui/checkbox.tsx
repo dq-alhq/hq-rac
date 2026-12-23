@@ -29,11 +29,11 @@ export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'childr
 export function CheckboxGroup(props: CheckboxGroupProps) {
   return (
     <AriaCheckboxGroup
+      {...props}
       data-orientation={props.orientation ?? 'vertical'}
       className={composeRenderProps(props.className, (className) =>
         cn('group flex flex-col gap-1 data-invalid:*:data-[slot=label]:text-destructive', className),
       )}
-      {...props}
     >
       {props.label && <Label>{props.label}</Label>}
       <div className='flex gap-2 group-data-[orientation=horizontal]:gap-4 group-data-[orientation=vertical]:flex-col'>

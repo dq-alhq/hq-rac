@@ -109,8 +109,8 @@ const groupStyles = cva(
 function Group(props: GroupProps) {
   return (
     <AriaGroup
-      data-slot='control'
       {...props}
+      data-slot='control'
       className={composeRenderProps(props.className, (className, renderProps) =>
         groupStyles({ ...renderProps, className }),
       )}
@@ -149,8 +149,8 @@ function FieldButton(props: AriaButtonProps) {
 function FieldText(props: ComponentProps<'span'>) {
   return (
     <span
-      role='presentation'
       {...props}
+      role='presentation'
       onClick={(e) => {
         e.currentTarget.parentElement?.querySelector('input')?.focus()
       }}
@@ -181,17 +181,8 @@ const FieldSet = ({ className, ...props }: ComponentProps<'fieldset'>) => (
   />
 )
 
-const Legend = ({
-  className,
-  variant = 'legend',
-  ...props
-}: ComponentProps<'legend'> & { variant?: 'legend' | 'label' }) => (
-  <legend
-    className={cn('mb-1.5 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base', className)}
-    data-slot='field-legend'
-    data-variant={variant}
-    {...props}
-  />
+const Legend = ({ className, ...props }: ComponentProps<'legend'>) => (
+  <legend {...props} className={cn('mb-1.5 text-base font-medium', className)} data-slot='field-legend' />
 )
 
 const FieldGroup = ({ className, ...props }: ComponentProps<'div'>) => (
