@@ -1,7 +1,7 @@
-import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
-import { applyStyle } from '@/lib/dom'
+import { applyStyle } from '@/lib/dom';
 
 type FontStore = {
   fontSans: string
@@ -34,7 +34,7 @@ export const useFont = () => {
   const updateFontSans = useFontStore((s) => s.setFontSans)
 
   const setFontSans = (key: string) => {
-    applyStyle('font-sans', key)
+    applyStyle('font-sans', `${key}, sans-serif`)
     updateFontSans(key)
   }
 
@@ -42,7 +42,7 @@ export const useFont = () => {
   const updateFontMono = useFontStore((s) => s.setFontMono)
 
   const setFontMono = (key: string) => {
-    applyStyle('font-mono', key)
+    applyStyle('font-mono', `${key}, monospace`)
     updateFontMono(key)
   }
 

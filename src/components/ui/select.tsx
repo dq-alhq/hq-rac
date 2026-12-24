@@ -1,28 +1,27 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { ReactNode } from 'react';
 
-import { IconSelector } from '@tabler/icons-react'
-import { cva } from 'class-variance-authority'
-import { cn } from 'cn'
-import { composeRenderProps } from 'react-aria-components/composeRenderProps'
+import { IconCirclePlus, IconSelector } from '@tabler/icons-react';
+import { cva } from 'class-variance-authority';
+import { cn } from 'cn';
+import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import {
-  Select as AriaSelect,
-  type Key,
-  type SelectProps as AriaSelectProps,
-  Button,
-  ListBox,
-  type ListBoxItemProps,
-  SelectValue,
-  type ValidationResult,
-} from 'react-aria-components/Select'
+    Select as AriaSelect,
+    type SelectProps as AriaSelectProps,
+    Button,
+    type Key,
+    ListBox,
+    type ListBoxItemProps,
+    SelectValue,
+    type ValidationResult,
+} from 'react-aria-components/Select';
 
-import { Autocomplete } from './autocomplete'
-import { Description, FieldButton, FieldError, Group, Label } from './field'
-import { SearchField } from './field'
-import { DropdownItem, DropdownSection, type DropdownSectionProps } from './list-box'
-import { PopoverContent } from './popover'
-import { Tag, TagGroup } from './tag-group'
+import { Autocomplete } from './autocomplete';
+import { Description, FieldButton, FieldError, Group, Label, SearchField } from './field';
+import { DropdownItem, DropdownSection, type DropdownSectionProps } from './list-box';
+import { PopoverContent } from './popover';
+import { Tag, TagGroup } from './tag-group';
 
 const selectStyles = cva(
   'flex h-8 w-full cursor-default items-center gap-2 rounded-lg border border-input ps-2.5 pe-2 text-start outline-hidden transition [-webkit-tap-highlight-color:transparent] data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50 data-[multiple=true]:h-auto data-[multiple=true]:min-h-8 dark:bg-input/30',
@@ -74,7 +73,7 @@ function Select<T, M extends 'single' | 'multiple' = 'single'>({
             {({ state }) => (
               <TagGroup
                 aria-label='Items'
-                className={state?.selectedItems.length > 0 ? 'inline-flex pl-1.5' : 'hidden'}
+                className={state?.selectedItems.length > 0 ? 'inline-flex ps-1' : 'hidden'}
                 items={state.selectedItems.filter((item) => item.key != null)}
                 onRemove={(keys) => {
                   if (Array.isArray(state.value)) {
@@ -91,7 +90,7 @@ function Select<T, M extends 'single' | 'multiple' = 'single'>({
             )}
           </SelectValue>
           <FieldButton>
-            <IconSelector
+            <IconCirclePlus
               aria-hidden
               data-slot='indicator'
               className='size-4 text-muted-foreground group-disabled:opacity-50 forced-colors:text-[ButtonText] forced-colors:group-disabled:text-[GrayText]'
@@ -113,7 +112,7 @@ function Select<T, M extends 'single' | 'multiple' = 'single'>({
       )}
       {description && <Description>{description}</Description>}
       <FieldError>{errorMessage}</FieldError>
-      <PopoverContent data-slot='popover' className='min-w-(--trigger-width)'>
+      <PopoverContent data-slot='popover' placement='bottom end' className={props.selectionMode === 'multiple' ? 'min-w-62.5' : 'min-w-(--trigger-width)'}>
         {props.isSearchable ? (
           <Autocomplete>
             <SearchField
@@ -147,5 +146,5 @@ function SelectSection<T>(props: DropdownSectionProps<T>) {
 Select.Item = SelectItem
 Select.Section = SelectSection
 
-export { Select, SelectItem, SelectSection }
-export type { Key }
+export { Select, SelectItem, SelectSection };
+export type { Key };

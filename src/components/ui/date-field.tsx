@@ -1,36 +1,36 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { ReactNode } from 'react';
 
-import { IconCalendar } from '@tabler/icons-react'
-import { cva } from 'class-variance-authority'
-import { cn } from 'cn'
+import { IconCalendar } from '@tabler/icons-react';
+import { cva } from 'class-variance-authority';
+import { cn } from 'cn';
 import {
-  DateField as AriaDateField,
-  type DateFieldProps as AriaDateFieldProps,
-  DateInput as AriaDateInput,
-  type DateInputProps,
-  DateSegment,
-  type DateValue,
-  type ValidationResult,
-} from 'react-aria-components/DateField'
+    DateField as AriaDateField,
+    type DateFieldProps as AriaDateFieldProps,
+    DateInput as AriaDateInput,
+    type DateInputProps,
+    DateSegment,
+    type DateValue,
+    type ValidationResult,
+} from 'react-aria-components/DateField';
 import {
-  DatePicker as AriaDatePicker,
-  type DatePickerProps as AriaDatePickerProps,
-} from 'react-aria-components/DatePicker'
+    DatePicker as AriaDatePicker,
+    type DatePickerProps as AriaDatePickerProps,
+} from 'react-aria-components/DatePicker';
 import {
-  DateRangePicker as AriaDateRangePicker,
-  type DateRangePickerProps as AriaDateRangePickerProps,
-} from 'react-aria-components/DateRangePicker'
+    DateRangePicker as AriaDateRangePicker,
+    type DateRangePickerProps as AriaDateRangePickerProps,
+} from 'react-aria-components/DateRangePicker';
 import {
-  TimeField as AriaTimeField,
-  type TimeFieldProps as AriaTimeFieldProps,
-  type TimeValue,
-} from 'react-aria-components/TimeField'
+    TimeField as AriaTimeField,
+    type TimeFieldProps as AriaTimeFieldProps,
+    type TimeValue,
+} from 'react-aria-components/TimeField';
 
-import { Calendar, RangeCalendar } from './calendar'
-import { Description, FieldButton, FieldError, FieldText, Group, Label } from './field'
-import { PopoverContent } from './popover'
+import { Calendar, RangeCalendar } from './calendar';
+import { Description, FieldButton, FieldError, FieldText, Group, Label } from './field';
+import { PopoverContent } from './popover';
 
 const segmentStyles = cva(
   'type-literal:p-0 type-literal:text-muted-foreground group-has-aria-[valuenow]:type-literal:text-foreground inline rounded-xs p-0.5 whitespace-nowrap caret-transparent forced-color-adjust-none [-webkit-tap-highlight-color:transparent] forced-colors:text-[ButtonText]',
@@ -57,7 +57,7 @@ function DateInput(props: Omit<DateInputProps, 'children'>) {
     <AriaDateInput
       {...props}
       className={cn(
-        'h-8 min-w-37.5 cursor-text scrollbar-none overflow-x-auto px-3 text-sm leading-8 whitespace-nowrap disabled:cursor-default',
+        'h-8 cursor-text scrollbar-none overflow-x-auto px-3 text-sm leading-8 whitespace-nowrap disabled:cursor-default',
         props.className,
       )}
     >
@@ -143,9 +143,9 @@ function DatePicker<T extends DateValue>({ label, description, errorMessage, ...
       )}
     >
       {label && <Label>{label}</Label>}
-      <Group className='w-auto min-w-52 cursor-text'>
+      <Group>
         {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
-        <DateInput className='min-w-37.5 flex-1 px-3 text-sm' />
+        <DateInput className='min-w-37.5 flex-1' />
         <FieldButton>
           <IconCalendar aria-hidden />
         </FieldButton>
@@ -177,16 +177,16 @@ function DateRangePicker<T extends DateValue>({ label, description, errorMessage
       )}
     >
       {label && <Label>{label}</Label>}
-      <Group className='w-auto min-w-52 cursor-text disabled:cursor-default'>
+      <Group>
         {props.prefix && <FieldText className='-me-1'>{props.prefix}</FieldText>}
-        <DateInput slot='start' className='ps-3 pe-2 text-sm' />
+        <DateInput slot='start' className='ps-3 pe-2' />
         <span
           aria-hidden='true'
           className='text-muted-foreground group-disabled:opacity-50 group-has-aria-[valuenow]:text-foreground forced-colors:text-[ButtonText] forced-colors:group-disabled:text-[GrayText]'
         >
           -
         </span>
-        <DateInput slot='end' className='flex-1 ps-2 pe-3 text-sm' />
+        <DateInput slot='end' className='ps-2 pe-1 flex-1' />
         <FieldButton>
           <IconCalendar aria-hidden />
         </FieldButton>
@@ -200,4 +200,4 @@ function DateRangePicker<T extends DateValue>({ label, description, errorMessage
   )
 }
 
-export { DateField, DatePicker, DateRangePicker, TimeField }
+export { DateField, DatePicker, DateRangePicker, TimeField };

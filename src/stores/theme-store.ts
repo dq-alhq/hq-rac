@@ -1,10 +1,11 @@
-import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
-import type { Preset, Theme, ThemeStyleProps, ThemeVar } from '@/types/themes'
+import type { Preset, Theme, ThemeStyleProps, ThemeVar } from '@/types/themes';
 
-import { applyStyle } from '@/lib/dom'
-import { type ThemeName, themes } from '@/lib/themes/generated'
+import { applyStyle } from '@/lib/dom';
+import { type ThemeName, themes } from '@/lib/themes/generated';
+import { useFont } from './font-store';
 
 type ThemeStore = {
   name: string
@@ -56,6 +57,7 @@ export const useThemeStore = create<ThemeStore>()(
 )
 
 export const useTheme = () => {
+  const { setFontMono,setFontSans} = useFont()
   const name = useThemeStore((s) => s.name)
   const preset = useThemeStore((s) => s.preset)
   const theme = useThemeStore((s) => s.theme)
@@ -69,6 +71,12 @@ export const useTheme = () => {
     const themePresets = themes[key as ThemeName]
     setName(key as string)
     updatePreset(themePresets)
+    if (themePresets.light['font-sans']) {
+      setFontSans(themePresets.light['font-sans'])
+    }
+    if (themePresets.light['font-mono']) {
+      setFontMono(themePresets.light['font-mono'])
+    }
     syncTheme(themePresets[theme])
   }
 
@@ -81,7 +89,7 @@ export const useTheme = () => {
     updateTheme(theme)
     syncTheme(preset[theme])
     for (const [key, value] of Object.entries(preset[theme])) {
-      updateVar({ key, value, theme })
+      updateVar({ key: key as keyof ThemeStyleProps, value, theme })
     }
   }
 

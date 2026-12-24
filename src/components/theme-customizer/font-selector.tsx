@@ -1,10 +1,10 @@
-import { Select } from '@/components/ui/select'
-import { fontMono, fontSans, fontSerif } from '@/lib/fonts'
-import { useFont } from '@/stores/font-store'
+import { Select } from '@/components/ui/select';
+import { fontMono, fontSans, fontSerif } from '@/lib/fonts';
+import { useFont } from '@/stores/font-store';
 
-const FONT_SANS = fontSans.map((font) => ({ value: `'${font}', sans-serif`, label: font }))
-const FONT_SERIF = fontSerif.map((font) => ({ value: `'${font}', serif`, label: font }))
-const FONT_MONO = fontMono.map((font) => ({ value: `'${font}', monospace`, label: font }))
+const FONT_SANS = fontSans.map((font) => ({ value: `'${font}'`, label: font }))
+const FONT_SERIF = fontSerif.map((font) => ({ value: `'${font}'`, label: font }))
+const FONT_MONO = fontMono.map((font) => ({ value: `'${font}'`, label: font }))
 
 export function FontSansSelector() {
   const { fontSans: selectedFont, setFontSans: onFontChange } = useFont()
@@ -16,7 +16,7 @@ export function FontSansSelector() {
   ]
 
   return (
-    <Select label='Font Sans' items={grouped} onChange={(v) => v && onFontChange(v as string)} value={selectedFont}>
+    <Select isSearchable label='Font Sans' items={grouped} onChange={(v) => v && onFontChange(v as string)} value={selectedFont.split(',')[0]}>
       {(group) => (
         <Select.Section items={group.items} title={group.value} id={group.value}>
           {(item) => (
@@ -45,7 +45,8 @@ export function FontMonoSelector() {
       label='Font Mono'
       items={FONT_MONO}
       onChange={(v) => v && handleValueChange(v as string)}
-      value={selectedFont}
+      value={selectedFont.split(',')[0]}
+      isSearchable
     >
       {(item) => (
         <Select.Item style={{ fontFamily: item.value }} id={item.value}>

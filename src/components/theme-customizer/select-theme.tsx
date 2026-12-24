@@ -1,15 +1,15 @@
 'use client'
 
-import { IconArrowsShuffle } from '@tabler/icons-react'
-import { useCallback, useMemo } from 'react'
+import { IconArrowsShuffle } from '@tabler/icons-react';
+import { useCallback, useMemo } from 'react';
 
-import type { ThemeStyleProps } from '@/types/themes'
+import type { ThemeStyleProps } from '@/types/themes';
 
-import { Button } from '@/components/ui/button'
-import { Select } from '@/components/ui/select'
-import { titleCase } from '@/lib/str'
-import { type ThemeName, themes } from '@/lib/themes/generated'
-import { useTheme } from '@/stores/theme-store'
+import { Button } from '@/components/ui/button';
+import { Select } from '@/components/ui/select';
+import { titleCase } from '@/lib/str';
+import { type ThemeName, themes } from '@/lib/themes/generated';
+import { useTheme } from '@/stores/theme-store';
 
 const getThemeColor = (themeName: string, color: keyof ThemeStyleProps) => {
   const theme = themeName === 'default' ? themes.default : themes[themeName as ThemeName]
@@ -42,7 +42,7 @@ const SelectThemePreset = () => {
         <IconArrowsShuffle />
         Random
       </Button>
-      <Select label='Theme Preset' items={items} onChange={(v) => setPreset(v as string)} value={name}>
+      <Select isSearchable label='Theme Preset' items={items} onChange={(v) => setPreset(v as string)} value={name}>
         {(theme) => (
           <Select.Item key={theme.value} id={theme.value}>
             <div className='relative grid aspect-square size-5 grid-cols-2 grid-rows-2 gap-0 overflow-hidden rounded-[inherit] border p-0'>

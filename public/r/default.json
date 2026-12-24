@@ -35,7 +35,9 @@
       "sidebar-accent": "oklch(0.546 0.245 262.881)",
       "sidebar-accent-foreground": "oklch(0.97 0.014 254.604)",
       "sidebar-border": "oklch(0.92 0.004 286.32)",
-      "sidebar-ring": "oklch(0.546 0.245 262.881 / 50%)"
+      "sidebar-ring": "oklch(0.546 0.245 262.881 / 50%)",
+      "font-sans": "'Inter'",
+      "font-mono": "'JetBrains Mono'"
     },
     "dark": {
       "background": "oklch(0.141 0.005 285.823)",

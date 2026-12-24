@@ -1,24 +1,23 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { ReactNode } from 'react';
 
-import { IconChevronDown } from '@tabler/icons-react'
-import { cn } from 'cn'
+import { IconChevronDown } from '@tabler/icons-react';
+import { cn } from 'cn';
 import {
-  ComboBox as AriaComboBox,
-  type ComboBoxProps as AriaComboBoxProps,
-  ComboBoxValue,
-  ListBox,
-  type ListBoxItemProps,
-  type ValidationResult,
-  type Key,
-} from 'react-aria-components/ComboBox'
+    ComboBox as AriaComboBox,
+    type ComboBoxProps as AriaComboBoxProps,
+    ComboBoxValue,
+    type Key,
+    ListBox,
+    type ListBoxItemProps,
+    type ValidationResult,
+} from 'react-aria-components/ComboBox';
 
-import { Description, FieldError, Group, Input, Label } from './field'
-import { FieldButton } from './field'
-import { DropdownItem, DropdownSection, type DropdownSectionProps } from './list-box'
-import { PopoverContent } from './popover'
-import { Tag, TagGroup } from './tag-group'
+import { Description, FieldButton, FieldError, Group, Input, Label } from './field';
+import { DropdownItem, DropdownSection, type DropdownSectionProps } from './list-box';
+import { PopoverContent } from './popover';
+import { Tag, TagGroup } from './tag-group';
 
 export interface ComboBoxProps<T, M extends 'single' | 'multiple'> extends Omit<AriaComboBoxProps<T, M>, 'children'> {
   label?: string
@@ -44,7 +43,7 @@ function Combobox<T, M extends 'single' | 'multiple' = 'single'>({
       className={cn('group flex flex-col gap-1', props.className)}
     >
       {label && <Label>{label}</Label>}
-      <Group className={props.selectionMode === 'multiple' ? 'h-auto min-h-8 items-center py-0.75' : ''}>
+      <Group className={cn('group-data-open:ring-3 group-data-open:border-ring group-data-open:ring-ring/50',props.selectionMode === 'multiple' ? 'h-auto min-h-8 items-center py-0.75' : '')}>
         {props.selectionMode === 'multiple' ? (
           <>
             <ComboBoxValue<T> className='flex w-full flex-wrap items-center'>
@@ -52,7 +51,7 @@ function Combobox<T, M extends 'single' | 'multiple' = 'single'>({
                 <>
                   <TagGroup
                     aria-label='Items'
-                    className={state?.selectedItems.length > 0 ? 'inline-flex pl-1.5' : 'hidden'}
+                    className={state?.selectedItems.length > 0 ? 'inline-flex ps-1' : 'hidden'}
                     items={state.selectedItems.filter((item) => item.key != null)}
                     onRemove={(keys) => {
                       if (Array.isArray(state.value)) {
@@ -113,5 +112,5 @@ function ComboboxSection<T>(props: DropdownSectionProps<T>) {
 Combobox.Item = ComboboxItem
 Combobox.Section = ComboboxSection
 
-export { Combobox, ComboboxItem, ComboboxSection }
-export type { Key }
+export { Combobox, ComboboxItem, ComboboxSection };
+export type { Key };
